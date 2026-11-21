@@ -1,0 +1,43 @@
+/* Sirf Subject-wise Backlog Summary ke 6 boxes ko exact equal size dene ke liye */
+.backlog-6-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.backlog-6-grid > * {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 76px !important;
+    height: auto !important;
+    padding: 8px 4px !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+.backlog-6-grid > * > *:first-child {
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    margin-bottom: 4px !important;
+}
+
+.backlog-6-grid > * > *:last-child {
+    font-size: 0.92rem !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+}
