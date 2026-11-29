@@ -4500,6 +4500,7 @@ window.requestArjunaNotifications = function() {
 
 // In-App Notification Banner Show Karne ka Function
 window.showArjunaInAppNotification = function(title, message, type = 'info') {
+    if (window.arjunaSaathiSay) { window.arjunaSaathiSay(String(title) + '. ' + String(message)); return; }
     let oldBanner = document.getElementById('arjunaInAppBanner');
     if (oldBanner) oldBanner.remove();
 
@@ -4695,19 +4696,6 @@ setInterval(() => {
 window.addEventListener('DOMContentLoaded', () => {
     window.requestArjunaNotifications();
     
-    // App khulte hi welcome notification
-    setTimeout(() => {
-        window.showArjunaInAppNotification(
-            "🌟 Welcome to Arjuna JEE", 
-            "Hello aspirant, welcome in JEE journey! What's today's task?", 
-            'success'
-        );
-        if ("Notification" in window && Notification.permission === "granted") {
-            new Notification("🌟 Welcome to Arjuna JEE", {
-                body: "Hello aspirant, welcome in JEE journey! What's today's task?"
-            });
-        }
-    }, 1000);
 });
 
 /* ==========================================================================
@@ -5389,7 +5377,7 @@ window.sendAIChatMessage = function() {
     let backlogList = JSON.parse(localStorage.getItem('arjunaHUD_backlog') || '[]');
     let totalBacklogCount = backlogList.filter(b => b.status === 'pending').reduce((sum, item) => sum + (parseInt(item.count) || 1), 0);
 
-    let botReply = `Is sawaal ka jawab mere paas abhi nahi hai. Backlog, syllabus, rank, practice, test ya Galti Book ke baare me pooch sakte ho, ya + dabake options dekho.`;
+    let botReply = `Ye mujhe abhi nahi pata. Mujhe sikhane ke liye likho: yaad rakho: sawaal = jawab`;
 
     setTimeout(() => {
         chatContainer.innerHTML += `

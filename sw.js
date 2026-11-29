@@ -6,10 +6,10 @@ try {
     // Offline or CDN blocked: app shell caching will still run
 }
 
-const CACHE = 'arjuna-v13';
+const CACHE = 'arjuna-v14-v3';
 const ASSETS = [
-    './', 'index.html', 'app.js', 'login.js', 'fcm-sender.js', 'bg3d.js', 'home.js', 'intro.js', 'alarm.js', 'focus.js', 'mascots.js', 'widgets.js', 'backlog-fix.js',
-    'style.css', 'anime.css', 'backlog-fix.css', 'manifest.json', 'icon-192.png', 'icon-512.png'
+    './', 'index.html', 'app.js', 'login.js', 'fcm-sender.js', 'push-register.js', 'bg3d.js', 'home.js', 'intro.js', 'alarm.js', 'focus.js', 'mascots.js', 'widgets.js', 'backlog-fix.js',
+    'style.css','saathi.css','saathi.js','sync.js','leaderboard.js','saathi-voice.js','perf.js','themes.js','voice-assistant.js','leaderboard.js','formula-intro.js','ai-phy.svg','ai-chem.svg','ai-math.svg','arjuna-ai.svg','arjuna-ai-fab.svg','logo.svg','arjuna-ai.png', 'anime.css', 'backlog-fix.css', 'manifest.json', 'icon-192.png', 'icon-512.png'
 ];
 
 let messaging = null;
@@ -30,15 +30,26 @@ if (typeof firebase !== 'undefined' && firebase.apps) {
             messaging.onBackgroundMessage((payload) => {
                 const data = payload && payload.data ? payload.data : {};
                 const notif = payload && payload.notification ? payload.notification : {};
-                const title = notif.title || data.title || 'Arjuna JEE Reminder';
+                const rawTitle = notif.title || data.title || 'Arjuna JEE Reminder';
+                const rawBody = notif.body || data.body || 'Apna study target aur backlog check karein.';
+                const txt = (data.type || '') + ' ' + rawTitle + ' ' + rawBody;
+                const kind = /backlog/i.test(txt) ? 'backlog' : (/lecture|class|\blec\b/i.test(txt) ? 'lecture' : '');
+                const title = kind ? (kind === 'backlog' ? 'Backlog ka time!' : 'Class ka time!') : rawTitle;
+                const body = kind ? (kind === 'backlog' ? 'Jaldi karo! Backlog clear karo. JEE ki padhai me mehnat karni padti hai.' : 'Jaldi karo! Aaj class hai. JEE aspirant ko mehnat karni padti hai.') : rawBody;
                 const options = {
-                    body: notif.body || data.body || 'Apna study target aur backlog check karein.',
+                    body: body,
                     icon: notif.icon || data.icon || './icon-192.png',
                     badge: './icon-192.png',
                     tag: data.tag || title,
                     renotify: true,
-                    data: Object.assign({}, data, { url: data.url || './?go=todo' })
+                    data: Object.assign({}, data, { url: data.url || './?go=todo', kind: kind })
                 };
+                if (kind) {
+                    options.requireInteraction = true;
+                    options.vibrate = [600, 300, 600, 300, 600, 300, 600];
+                    options.actions = [{ action: 'attend', title: 'I am attending' }];
+                    options.data.url = './?go=todo&alarm=' + kind;
+                }
                 return self.registration.showNotification(title, options);
             });
         }
@@ -82,13 +93,15 @@ self.addEventListener('fetch', (e) => {
 
 self.addEventListener('notificationclick', (event) => {
     event.notification.close();
+    if (event.action === 'attend') { return; }
+    const kind = (event.notification && event.notification.data && event.notification.data.kind) || '';
     const targetUrl = (event.notification && event.notification.data && event.notification.data.url) || './?go=todo';
     event.waitUntil(
         clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
             for (let i = 0; i < list.length; i++) {
                 const client = list[i];
                 if ('focus' in client) {
-                    return client.focus().then((c) => { (c || client).postMessage({ type: 'arjuna-go', url: targetUrl }); return c; });
+                    return client.focus().then((c) => { (c || client).postMessage({ type: 'arjuna-go', url: targetUrl, kind: kind }); return c; });
                 }
             }
             return clients.openWindow(targetUrl);

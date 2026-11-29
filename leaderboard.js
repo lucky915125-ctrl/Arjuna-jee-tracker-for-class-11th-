@@ -1,0 +1,66 @@
+/* Asli leaderboard: jo students app use karte hain unka XP, streak aur padhai ke ghante Firestore 'leaderboard' collection se. */
+(function () {
+    var d = document, TAB = 'xp', rows = [], unsub = null, db = null, lastHash = '', started = false;
+    function J(k, f) { try { return JSON.parse(localStorage.getItem(k)) || f; } catch (e) { return f; } }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function wk() { var x = new Date(), t = new Date(Date.UTC(x.getFullYear(), x.getMonth(), x.getDate())), n = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - n); var y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return t.getUTCFullYear() + '-W' + Math.ceil(((t - y) / 864e5 + 1) / 7); }
+    function stats() {
+        var g = J('arjunaHUD_gamification', {}), sh = J('arjunaHUD_studyHours', {}), f = J('arjunaHUD_focus', {}), xp = +g.xp || 0;
+        var hw = Object.keys(sh).reduce(function (s, k) { return s + (+sh[k] || 0); }, 0);
+        return { name: (localStorage.getItem('arjunaStudentName') || 'Student').trim().slice(0, 30), xp: xp, level: Math.floor(xp / 500) + 1, streak: +g.streak || 0, hoursWeek: Math.round(hw * 10) / 10, focusHours: Math.round((+f.minutes || 0) / 6) / 10, week: wk(), updatedAt: Date.now() };
+    }
+    function user() { try { return window.firebase && firebase.auth && firebase.auth().currentUser; } catch (e) { return null; } }
+    function fdb() { if (db) return db; try { if (!firebase.apps.length && window.ARJUNA_FB_CFG) firebase.initializeApp(window.ARJUNA_FB_CFG); db = firebase.firestore(); } catch (e) {} return db; }
+    function show() { return localStorage.getItem('arjuna_lb_show') !== '0'; }
+    function publish(force) {
+        var u = user(), f = fdb(); if (!u || !f) return;
+        if (!show()) { f.collection('leaderboard').doc(u.uid).delete().catch(function () {}); lastHash = ''; return; }
+        var s = stats(), h = [s.name, s.xp, s.streak, s.hoursWeek, s.focusHours].join('|'); if (!force && h === lastHash) return;
+        f.collection('leaderboard').doc(u.uid).set(s).then(function () { lastHash = h; }).catch(function (e) { console.warn('leaderboard publish', e && e.code); });
+    }
+    function box() { return d.getElementById('leaderboardListContainer'); }
+    function msg(t) { var c = box(); if (c) c.innerHTML = '<div class="im-empty">' + t + '</div>'; }
+    function list() {
+        var w = wk();
+        return rows.map(function (v) { return { id: v.id, name: v.name || 'Student', xp: +v.xp || 0, streak: +v.streak || 0, level: +v.level || 1, hw: v.week === w ? (+v.hoursWeek || 0) : 0, ft: +v.focusHours || 0 }; });
+    }
+    function render() {
+        var c = box(); if (!c) return; var u = user();
+        var L = list(), key = TAB === 'hours' ? 'hw' : TAB, me = u ? u.uid : '';
+        L.sort(function (a, b) { return (b[key] - a[key]) || (b.xp - a.xp); });
+        var idx = L.findIndex(function (x) { return x.id === me; }), n = L.length, s = stats();
+        function met(x) { return TAB === 'hours' ? x.hw + ' h' : TAB === 'streak' ? x.streak + ' din' : x.xp + ' XP'; }
+        function row(x, i) { return '<div class="im-row' + (x.id === me ? ' me' : '') + (i === 0 ? ' t1' : '') + '"><span class="rk">' + (i + 1) + '</span><div class="nm">' + esc(x.name) + (x.id === me ? ' (Aap)' : '') + '<small>Level ' + x.level + ' · ' + x.streak + ' din streak · ' + x.hw + ' h is hafte</small></div><span class="xp">' + met(x) + '</span></div>'; }
+        var days = 8 - (new Date().getDay() || 7);
+        var pos = n > 1 && idx > -1 ? (n - 1 - idx) / (n - 1) * 100 : 50;
+        var head = '<div class="lv"><div class="hex"><b>' + s.level + '</b></div><div style="font-weight:800;margin-top:8px;color:var(--cyan-glow)">LEVEL ' + s.level + '</div><div style="width:100%;margin-top:8px"><div style="height:6px;border-radius:3px;background:rgba(165,150,255,.25)"><i style="display:block;height:100%;width:' + ((s.xp % 500) / 5) + '%;border-radius:3px;background:linear-gradient(90deg,var(--ac1,#A596FF),var(--ac2,#FF85B8))"></i></div><small style="color:var(--text-sub)">Agle level tak ' + (500 - s.xp % 500) + ' XP</small></div></div>' +
+            '<div class="z"><div style="color:var(--text-sub)">Weekly ranking reset hogi</div><div style="font-weight:800;font-size:18px">' + days + ' DIN</div><div style="display:flex;justify-content:space-between;margin-top:10px;font-size:13px"><span style="color:var(--ac2,#FF85B8)">Neeche</span><span style="color:var(--ac3,#FFC857)">Top</span></div><div class="bar"><i style="left:' + pos + '%"></i></div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-sub)"><span>' + n + '</span><span>Students</span><span>1</span></div><div style="margin-top:8px;color:var(--cyan-glow);font-weight:700">' + (idx > -1 ? 'Aapka rank: ' + (idx + 1) + ' / ' + n + (idx > 0 ? '<div style="font-weight:500;font-size:12px;color:var(--text-sub);margin-top:2px">Rank ' + idx + ' ke liye ' + Math.max(1, Math.ceil(L[idx - 1][key] - L[idx][key])) + (TAB === 'hours' ? ' ghante' : TAB === 'streak' ? ' din' : ' XP') + ' aur chahiye</div>' : '<div style="font-weight:500;font-size:12px;color:var(--text-sub);margin-top:2px">Aap sabse upar ho! Bane raho.</div>') : show() ? 'Aapka rank: abhi load ho raha hai' : 'Aap leaderboard se hidden ho') + '</div></div>';
+        var hd = d.getElementById('imRankHead'), v = d.getElementById('view-leaderboard');
+        if (v && !hd) { hd = d.createElement('div'); hd.id = 'imRankHead'; v.insertBefore(hd, v.firstChild); }
+        if (hd) hd.innerHTML = head;
+        var tabs = '<div class="lbt">' + [['xp', 'XP'], ['hours', 'Is hafte ke ghante'], ['streak', 'Streak']].map(function (t) { return '<button type="button" data-lt="' + t[0] + '" class="' + (TAB === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
+        var pod = '';
+        if (n >= 3) { pod = '<div class="pod">' + [1, 0, 2].map(function (k) { var x = L[k]; return '<div class="pd p' + (k + 1) + '"><span class="rk">' + (k + 1) + '</span><b>' + esc(x.name.split(' ')[0]) + '</b><small>' + met(x) + '</small></div>'; }).join('') + '</div>'; }
+        var tg = '<label class="lbs"><input type="checkbox" id="lbShow" ' + (show() ? 'checked' : '') + '> Leaderboard me mera naam dikhao</label>';
+        var top = L.slice(0, 50), out = top.map(row).join('');
+        if (idx >= 50) out += '<div class="im-empty">...</div>' + row(L[idx], idx);
+        c.innerHTML = tabs + pod + '<div class="lbc">' + n + ' students ne app use kiya</div><div style="display:flex;flex-direction:column;gap:8px">' + (n ? out : '<div class="im-empty">Abhi koi student nahi. Sabse pehle aap bano!</div>') + '</div>' + tg;
+    }
+    function subscribe() {
+        if (unsub) return; var f = fdb(), u = user();
+        if (!f || !u) return msg('Real leaderboard ke liye Email ya Google se login karo (Guest ka data online nahi jata).');
+        publish(true);
+        unsub = f.collection('leaderboard').limit(200).onSnapshot(function (s) { rows = s.docs.map(function (x) { var v = x.data(); v.id = x.id; return v; }); render(); }, function (e) { unsub = null; msg('Leaderboard load nahi hua (' + ((e && e.code) || 'error') + '). Firestore rules me leaderboard allow karo.'); });
+    }
+    d.addEventListener('click', function (e) { var b = e.target.closest('[data-lt]'); if (b) { TAB = b.dataset.lt; render(); } });
+    d.addEventListener('change', function (e) { if (e.target.id === 'lbShow') { localStorage.setItem('arjuna_lb_show', e.target.checked ? '1' : '0'); publish(true); render(); } });
+    function hook() {
+        var o = window.updateLeaderboardTabView; if (typeof o !== 'function' || o.imlb) return;
+        var w = function () { var r = o.apply(this, arguments); try { if (rows.length) render(); else msg('Students load ho rahe hain...'); subscribe(); } catch (e) { console.error(e); } return r; };
+        w.imlb = 1; window.updateLeaderboardTabView = w;
+        if (typeof window.openXpLeaderboardModal === 'function') window.openXpLeaderboardModal = function () { if (window.switchTab) window.switchTab('leaderboard'); };
+    }
+    function boot() { hook(); setTimeout(hook, 800); setTimeout(hook, 2500); setTimeout(function () { publish(true); }, 6000); setInterval(function () { publish(false); }, 180000); }
+    addEventListener('load', boot); if (document.readyState === 'complete') boot();
+    document.addEventListener('visibilitychange', function () { if (document.hidden) publish(false); });
+})();

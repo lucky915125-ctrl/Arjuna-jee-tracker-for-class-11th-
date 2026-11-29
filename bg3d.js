@@ -79,7 +79,7 @@
             var vw = document.body.getAttribute('data-view'), lg = document.getElementById('view-login');
             if (!(vw === 'app-hub' || (lg && lg.style.display !== 'none'))) { if (cv.style.opacity !== '0') cv.style.opacity = '0'; return; }
             if (cv.style.opacity === '0') cv.style.opacity = '';
-            if (lite && now - last < 33) return; last = now;
+            if (now - last < 33) return; last = now;
             var t = (now - t0) / 1000 * M;
             items.forEach(function (it) {
                 var tgt = sel === 'all' ? 1 : (it.s === sel ? 1.35 : 0); it.k += (tgt - it.k) * .08;

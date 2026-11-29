@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-IN">
 <head>
+    <script>try{if(localStorage.getItem("arjunaStudentName"))document.documentElement.classList.add("has-session")}catch(e){}</script>
+    <style>html.has-session #view-login,html.has-session #introWrap{display:none!important}</style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>ARJUNA JEE 2027</title>
@@ -9,22 +11,24 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- External JS Libraries -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     
     <!-- Firebase SDKs for Automatic Live Sync -->
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-messaging-compat.js"></script>
     
     <!-- Local Stylesheet & Manifest -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="backlog-fix.css">
     <link rel="stylesheet" href="anime.css">
+<link rel="stylesheet" href="saathi.css">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind:wght@400;500;600&display=swap">
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind:wght@400;500;600&display=swap">
     <meta name="theme-color" content="#0E0F12">
 
     <!-- Service Worker Registration for Background Notifications -->
@@ -38,7 +42,9 @@
       }
     </script>
 <script>try{var t=localStorage.getItem("arjunaHUD_theme");document.documentElement.setAttribute("data-theme",t==="white"?"light":"dark")}catch(e){}</script>
-</head>
+<link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://cdnjs.cloudflare.com"><link rel="preconnect" href="https://www.gstatic.com">
+<script>try{var __t=localStorage.getItem("arjuna_theme_v2");if(__t==="white"||__t==="saffron"){var __e=document.documentElement;__e.classList.add("th-"+__t);__e.setAttribute("data-theme","light")}}catch(e){}</script>
+<link rel="icon" href="logo.svg" type="image/svg+xml"></head>
 
 
 <body data-ui="calm">
@@ -1171,18 +1177,29 @@
 </div>
 
 
-    <script src="app.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="bg3d.js"></script>
-    <script src="home.js"></script>
-    <script src="intro.js"></script>
-    <script src="alarm.js"></script>
-    <script src="focus.js"></script>
-    <script src="mascots.js"></script>
-    <script src="widgets.js"></script>
-    <script src="login.js"></script>
-    <script src="backlog-fix.js"></script>
-    <script src="fcm-sender.js"></script>
+    <script defer src="perf.js"></script>
+    <script defer src="saathi-voice.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script defer src="bg3d.js"></script>
+    <script defer src="home.js"></script>
+    <script defer src="themes.js"></script>
+    <script defer src="saathi.js"></script>
+    <script defer src="formula-intro.js"></script>
+<script defer src="intro.js"></script>
+    <script defer src="alarm.js"></script>
+    <script defer src="focus.js"></script>
+    <script defer src="mascots.js"></script>
+    <script defer src="widgets.js"></script>
+    <script defer src="login.js"></script>
+    <script defer src="sync.js"></script>
+    <script defer src="leaderboard.js"></script>
+    <script defer src="voice-assistant.js"></script>
+    
+    <script defer src="backlog-fix.js"></script>
+    <script defer src="fcm-sender.js"></script>
+    <script>window.ARJUNA_VAPID_KEY = window.ARJUNA_VAPID_KEY || "BJjV1XLW8mfa__Yl8sfD2YS62idriCoVwKAE5o27_JEnq9QJ-RMBp-MBbRmgt6sgvwCfFD12SM7DmR_AKIepuTE"; /* Firebase Console, Cloud Messaging, Web Push certificates ki Key pair yahan paste karo */</script>
+    <script defer src="push-register.js"></script>
 
 </body>
 </html>
