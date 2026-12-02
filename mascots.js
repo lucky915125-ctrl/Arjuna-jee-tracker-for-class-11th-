@@ -20,16 +20,16 @@
         '<path d="M34 104 Q60 94 86 104 L92 140 H28 Z" fill="#fff"/><path d="M50 100 L60 114 L70 100 Z" fill="#FF7EB6"/>' +
         FACE('#C86BFF', '<path d="M54 79 Q60 89 66 79 Z" fill="#C74B63"/>') +
         '<path d="M26 62 Q24 28 60 24 Q96 28 94 62 L88 44 L80 56 L72 40 L62 54 L52 40 L44 56 L34 44 Z" fill="#FF7EB6"/>' +
-        '<ellipse cx="46" cy="38" rx="9" ry="7" fill="#8FE3FF" opacity=".85" stroke="#FFC857" stroke-width="3"/><ellipse cx="74" cy="38" rx="9" ry="7" fill="#8FE3FF" opacity=".85" stroke="#FFC857" stroke-width="3"/><path d="M55 38 H65" stroke="#FFC857" stroke-width="3"/>' +
+        '<ellipse cx="46" cy="38" rx="9" ry="7" fill="#8FE3FF" opacity=".85" stroke="#FFC247" stroke-width="3"/><ellipse cx="74" cy="38" rx="9" ry="7" fill="#8FE3FF" opacity=".85" stroke="#FFC247" stroke-width="3"/><path d="M55 38 H65" stroke="#FFC247" stroke-width="3"/>' +
         '<path d="M86 94 H98 L97 106 L106 124 Q108 131 101 131 H83 Q76 131 79 124 L87 106 Z" fill="#fff" fill-opacity=".8" stroke="#FF7EB6" stroke-width="1.6"/><path d="M80 120 H105 L106 124 Q108 131 101 131 H83 Q76 131 79 124Z" fill="#7CFFB2"/>' +
         '<circle class="mc-bub" cx="90" cy="118" r="2.2" fill="#fff"/><circle class="mc-bub" style="animation-delay:.8s" cx="97" cy="120" r="1.8" fill="#fff"/><circle class="mc-bub" style="animation-delay:1.5s" cx="93" cy="116" r="1.5" fill="#fff"/>', 'Chemistry mascot Kai');
 
     var math = wrap(
-        '<path d="M24 56 Q24 22 60 22 Q96 22 96 56 L98 92 Q98 100 90 100 L88 70 H32 L30 100 Q22 100 22 92 Z" fill="#FFC857"/>' +
+        '<path d="M24 56 Q24 22 60 22 Q96 22 96 56 L98 92 Q98 100 90 100 L88 70 H32 L30 100 Q22 100 22 92 Z" fill="#FFC247"/>' +
         '<path d="M34 104 Q60 94 86 104 L92 140 H28 Z" fill="#3A2F8F"/><path d="M52 104 L60 109 L52 115 Z M68 104 L60 109 L68 115 Z" fill="#FF7EB6"/><circle cx="60" cy="109" r="2.4" fill="#FF7EB6"/>' +
-        FACE('#7A5CFF') + '<path d="M27 56 Q30 28 60 27 Q90 28 93 56 Q80 46 60 48 Q40 46 27 56Z" fill="#FFC857"/>' +
+        FACE('#7A5CFF') + '<path d="M27 56 Q30 28 60 27 Q90 28 93 56 Q80 46 60 48 Q40 46 27 56Z" fill="#FFC247"/>' +
         '<g fill="rgba(255,255,255,.18)" stroke="#6B5BFF" stroke-width="2.4"><circle cx="47" cy="66" r="10.5"/><circle cx="73" cy="66" r="10.5"/></g><path d="M57.5 66 H62.5" stroke="#6B5BFF" stroke-width="2.4"/>' +
-        '<text class="mc-pulse" x="98" y="40" font-size="28" font-weight="800" fill="#FFC857" text-anchor="middle" font-family="Georgia,serif">\u03C0</text><text class="mc-pulse" style="animation-delay:.7s" x="16" y="48" font-size="22" font-weight="800" fill="#FF7EB6" text-anchor="middle" font-family="Georgia,serif">\u222B</text>', 'Maths mascot Mei');
+        '<text class="mc-pulse" x="98" y="40" font-size="28" font-weight="800" fill="#FFC247" text-anchor="middle" font-family="Georgia,serif">\u03C0</text><text class="mc-pulse" style="animation-delay:.7s" x="16" y="48" font-size="22" font-weight="800" fill="#FF7EB6" text-anchor="middle" font-family="Georgia,serif">\u222B</text>', 'Maths mascot Mei');
 
     window.ArjunaMascots = { phy: phy, chem: chem, math: math };
 })();

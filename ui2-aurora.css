@@ -1,0 +1,51 @@
+/* AURORA theme: deep teal night + mint / periwinkle / coral / amber. #ar2.au par chalta hai. */
+#ar2.au {
+  --bg: #060e17; --card: #0f1b28; --line: rgba(160,200,230,.12);
+  --blue: #6c8cff; --red: #ff6b81; --gold: #ffc857; --green: #34e3b0;
+  --text: #eaf4ff; --sub: #8fa6bd; --grad: linear-gradient(135deg,#34e3b0 0%,#6c8cff 100%);
+  background:
+    radial-gradient(520px 420px at 0% 82%, rgba(124,92,255,.24), transparent 70%),
+    radial-gradient(900px 520px at 75% -8%, #0e4a55, transparent 70%), #060e17;
+}
+#ar2.au .card, #ar2.au .sq, #ar2.au .subt, #ar2.au .tl button, #ar2.au .chl button, #ar2.au .m, #ar2.au .qa button, #ar2.au .trk, #ar2.au .fm2, #ar2.au .ar-lb .im-row, #ar2.au .ar-lb .pd {
+  background: linear-gradient(160deg,#14263a 0%,#0c1824 100%); border-color: var(--line);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 14px 34px rgba(0,0,0,.45);
+}
+#ar2.au .squad > .sq { background: linear-gradient(160deg,#14263a,#0c1824) !important; border: 1px solid var(--line) !important; border-top-width: 3px !important; color: var(--text) !important; }
+#ar2.au .squad > .sq.P { border-top-color: #ff6b81 !important; } #ar2.au .squad > .sq.C { border-top-color: #6c8cff !important; } #ar2.au .squad > .sq.M { border-top-color: #ffc857 !important; }
+#ar2.au .hero2 { background: linear-gradient(135deg,#0f5a5c 0%,#133a56 52%,#2b2268 100%); }
+#ar2.au .hero2 .glow { background: radial-gradient(circle,rgba(52,227,176,.35),transparent 70%); } #ar2.au .hero2 .jee { color: #cfe9ee; } #ar2.au .hero2 .jee b { color: var(--gold); }
+#ar2.au .chip.on, #ar2.au .fm2.on, #ar2.au nav button.on, #ar2.au .btn, #ar2.au .aipill .pm { color: #04141c !important; }
+#ar2.au .chip.on { background: var(--grad) !important; } #ar2.au .btn { background: var(--grad) !important; box-shadow: 0 8px 24px rgba(52,227,176,.3) !important; }
+#ar2.au .btn.ghost { background: none !important; color: var(--red) !important; border: 1.5px solid var(--red) !important; box-shadow: none !important; }
+#ar2.au .fm2.on small { color: #04141c; } #ar2.au nav button.on { box-shadow: 0 8px 24px rgba(52,227,176,.35); }
+#ar2.au .chip.xp { color: #ffc857 !important; border-color: rgba(255,200,87,.45) !important; } #ar2.au .chip.st { color: #ff6b81 !important; border-color: rgba(255,107,129,.5) !important; }
+#ar2.au nav { background: #081420; border-color: rgba(160,200,230,.18); }
+#ar2.au .bar i { background: linear-gradient(90deg,#34e3b0,#6c8cff); } #ar2.au .bar i.bgP { background: #ff6b81; } #ar2.au .bar i.bgC { background: #6c8cff; } #ar2.au .bar i.bgM { background: #ffc857; }
+#ar2.au .bars i, #ar2.au .wk i { background: #3d57c9; } #ar2.au .bars i:last-child { background: #ff6b81; } #ar2.au .wk .mx i { background: linear-gradient(180deg,#ff6b81,#6c8cff); }
+#ar2.au .ring circle[stroke="#2f7bff"] { stroke: #34e3b0; } #ar2.au .ring circle[stroke="#ff3b54"] { stroke: #ff6b81; } #ar2.au .ring circle[stroke="#ffc247"] { stroke: #ffc857; }
+#ar2.au .fring #fRing { stroke: #34e3b0; } #ar2.au .fring svg { filter: drop-shadow(0 0 26px rgba(52,227,176,.4)); }
+#ar2.au .tcard { background: linear-gradient(160deg,#16607a,#0f2f4a); border-left-color: #34e3b0; } #ar2.au .stack:before { background: #0f3f55; } #ar2.au .stack:after { background: #0f3f55; }
+#ar2.au .tcard .meta { color: #b5dbe8; } #ar2.au .tag { color: #34e3b0; } #ar2.au .ldn button, #ar2.au .mini button { border-color: #34e3b0; color: #b9f5e3; }
+#ar2.au .ldn button.d, #ar2.au .mini button.d { background: #34e3b0; border-color: #34e3b0; color: #03231b; box-shadow: 0 0 18px rgba(52,227,176,.5); } #ar2.au .tcard .bar i { background: #34e3b0; }
+#ar2.au .fc { background: linear-gradient(180deg,#12495f,#0a1722); border-color: rgba(52,227,176,.3); }
+#ar2.au .sid { background: linear-gradient(160deg,#16607a,#12284a); }
+#ar2.au .stg button { border-color: #1f4a5a; color: #7ee7d0; background: #061420; } #ar2.au .stg button.d { border-color: #34e3b0; color: #34e3b0; background: linear-gradient(160deg,#0f4a42,#0a2326); }
+#ar2.au .hm i { background: #08141f; } #ar2.au .hm .l1 { background: #0f3a3f; } #ar2.au .hm .l2 { background: #1a7f73; } #ar2.au .hm .l3 { background: #34e3b0; }
+#ar2.au .hx.b { background: linear-gradient(160deg,#34e3b0,#6c8cff); color: #04141c; } #ar2.au .hx.l { background: #0a1724; }
+#ar2.au .orb, #ar2.au .aipill .po { background: radial-gradient(circle at 35% 30%,#d9fff3,#34e3b0 38%,#6c8cff 72%,#ff6b81); box-shadow: 0 0 60px rgba(52,227,176,.5), 0 0 40px rgba(108,140,255,.3); }
+#ar2.au .aipill { background: rgba(8,20,32,.86); border-color: rgba(52,227,176,.5); box-shadow: 0 14px 34px rgba(0,0,0,.55), 0 0 28px rgba(52,227,176,.3); }
+#ar2.au .m.u { background: linear-gradient(90deg,#1d6f6a,#3f4fa8); } #ar2.au .qs button { background: #0f1f2f; color: #bff3e4; }
+#ar2.au .qa span { background: linear-gradient(135deg,rgba(52,227,176,.3),rgba(108,140,255,.3)); }
+#ar2.au .stp button.v { background: rgba(52,227,176,.12); border-color: rgba(52,227,176,.45); }
+#ar2.au .trk.on { background: rgba(52,227,176,.1); border-color: #34e3b0; } #ar2.au .ctl button.on { background: rgba(52,227,176,.25); border-color: #34e3b0; } #ar2.au .ctl .pl { background: var(--grad); color: #04141c; box-shadow: 0 10px 28px rgba(52,227,176,.4); }
+#ar2.au .trk .ti { color: #04141c; } #ar2.au .minipl { background: rgba(8,20,32,.9); } #ar2.au .minipl > button:not(.mi) { color: #04141c; }
+#ar2.au .rng::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(52,227,176,.5); }
+#ar2.au .sheet .box { background: #0c1824; } #ar2.au .sinp, #ar2.au .sheet input, #ar2.au .sheet select, #ar2.au .inp input { background: #08121c !important; }
+#ar2.au .fab { background: linear-gradient(135deg,#ffc857,#ff6b81); color: #1a0a0d; box-shadow: 0 10px 28px rgba(255,107,129,.45); } #ar2.au .inp button { background: linear-gradient(135deg,#ffc857,#ff6b81); box-shadow: 0 10px 28px rgba(255,107,129,.4); }
+#ar2.au .tag2 { color: #34e3b0; } #ar2.au .splash { background: radial-gradient(90% 60% at 50% 40%, #0e4a55, #060e17 72%); }
+#ar2.au .dot.C { background: #6c8cff; color: #6c8cff; } #ar2.au .prow { border-left-color: #34e3b0; }
+#ar2.au .fm2.on { background: var(--grad); border-color: transparent; } #ar2.au .fm2.on b, #ar2.au .fm2.on small { color: #04141c; }
+#ar2.au .qstrip { background: linear-gradient(135deg,rgba(52,227,176,.16),rgba(108,140,255,.12)), linear-gradient(160deg,#14263a,#0c1824); border-color: rgba(52,227,176,.4); }
+#ar2.au .cbtn.rd { background: var(--grad); color: #04141c; box-shadow: 0 6px 18px rgba(52,227,176,.3); } #ar2.au .mbox { background: linear-gradient(160deg,#134a56,#0c1830); box-shadow: 0 0 60px rgba(52,227,176,.35); } #ar2.au .toast { background: rgba(8,20,32,.96); }
+#ar2.au .pl-blk, #ar2.au .pl-bi { background: linear-gradient(160deg,#14263a,#0c1824); } #ar2.au .pl-d.on { color: #04141c; } #ar2.au .pl-ln i { background: #6c8cff; } #ar2.au .pl-rg div { background: #0c1824; }

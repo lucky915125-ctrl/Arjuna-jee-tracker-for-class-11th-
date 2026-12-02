@@ -1,12 +1,12 @@
 /* ===== Arjuna Anime Night: deep night sky, glass cards, three subject colours ===== */
-:root,body[data-ui]{--bg-color:#0F0C29;--surface:rgba(255,255,255,.07);--surface-2:rgba(255,255,255,.11);--hair:rgba(255,255,255,.14);--card-bg:rgba(255,255,255,.07);--text-main:#F5F3FF;--text-sub:#B9B4DD;--accent:#A596FF;--cyan-glow:#A596FF;--purple-glow:#A596FF;--success-color:#A596FF;--warning-color:#FFC857;--ln:rgba(255,255,255,.06)}
+:root,body[data-ui]{--bg-color:#0F0C29;--surface:rgba(255,255,255,.07);--surface-2:rgba(255,255,255,.11);--hair:rgba(255,255,255,.14);--card-bg:rgba(255,255,255,.07);--text-main:#F4F6FF;--text-sub:#8E98C0;--accent:#2F7BFF;--cyan-glow:#2F7BFF;--purple-glow:#2F7BFF;--success-color:#2F7BFF;--warning-color:#FFC247;--ln:rgba(255,255,255,.06)}
 body[data-ui]{--danger-color:#FF7EB6!important}
 body.theme-white,body.theme-white[data-ui]{--bg-color:#F3F0FF!important;--surface:rgba(255,255,255,.92)!important;--surface-2:#ECE8FF!important;--hair:rgba(23,18,58,.12)!important;--card-bg:#fff!important;--text-main:#17123A!important;--text-sub:#5C5788!important;--accent:#5B47E0!important;--cyan-glow:#5B47E0!important;--purple-glow:#5B47E0!important;--success-color:#5B47E0!important;--warning-color:#9A6A00!important;--danger-color:#C2255C!important;--ln:rgba(23,18,58,.07)}
 html,body[data-ui]{background-color:#0C0A2B!important}
 body[data-ui]{background-image:linear-gradient(180deg,#171244 0%,#0C0A2B 55%,#080720 100%)!important;background-attachment:fixed!important;color:var(--text-main)}
 html::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(1.6px 1.6px at 12% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 28% 62%,#cfc8ff,transparent),radial-gradient(1.6px 1.6px at 46% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 63% 38%,#ffd9ec,transparent),radial-gradient(1.6px 1.6px at 78% 72%,#fff,transparent),radial-gradient(1.2px 1.2px at 90% 24%,#cfe8ff,transparent),radial-gradient(1.2px 1.2px at 8% 84%,#fff,transparent),radial-gradient(1.6px 1.6px at 55% 90%,#fff,transparent);animation:twinkle 5s ease-in-out infinite alternate}
 @keyframes twinkle{from{opacity:.35}to{opacity:.95}}
-html::after{content:'';position:fixed;left:-25%;top:-15%;width:90vmax;height:90vmax;z-index:0;pointer-events:none;background:radial-gradient(circle,rgba(165,150,255,.2),transparent 60%);animation:nebula 24s ease-in-out infinite alternate}
+html::after{content:'';position:fixed;left:-25%;top:-15%;width:90vmax;height:90vmax;z-index:0;pointer-events:none;background:radial-gradient(circle,rgba(47,123,255,.2),transparent 60%);animation:nebula 24s ease-in-out infinite alternate}
 @keyframes nebula{to{transform:translate(32vw,24vh) scale(1.2)}}
 html[data-theme="light"]{background-color:#F3F0FF!important}
 html[data-theme="light"]::before,html[data-theme="light"]::after{display:none}
@@ -21,7 +21,7 @@ body.theme-white[data-ui] .app-header{background:rgba(243,240,255,.85)!important
 body[data-ui] #floatingNavigationDock.bnav{background:rgba(15,12,41,.8)!important;-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;border-top:1px solid var(--hair)!important}
 body.theme-white[data-ui] #floatingNavigationDock.bnav{background:rgba(255,255,255,.9)!important}
 .app-header [onclick*="leaderboard"]{display:none!important}
-.feat-ico{background:rgba(165,150,255,.18)!important;color:var(--accent)!important;border:1px solid var(--hair)!important}
+.feat-ico{background:rgba(47,123,255,.18)!important;color:var(--accent)!important;border:1px solid var(--hair)!important}
 body.theme-white .btn-action:not([style]),body.theme-white .hero-go,body.theme-white .focus-go,body.theme-white .fd-go,body.theme-white .al-go{background:#5B47E0!important;color:#fff!important}
 body.theme-white .bnav-i.on{color:#5B47E0}
 body.theme-white .bnav-i.on i{background:rgba(91,71,224,.14)}

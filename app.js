@@ -1,3 +1,4 @@
+window.LVL_XP = 5000; // ek level ke liye XP (yahin se badlo)
 window.escAI=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})};
 /* ==========================================================================
    ARJUNA JEE TRACKER & ERROR BOOK - MASTER JS ENGINE (FULL intact & Fixed)
@@ -77,7 +78,7 @@ function saveBatchConfig() {
 const syllabusData = {
     physics: [
         { name: "Units & Measurements", topics: "Dimensional Analysis, Errors, Vernier & Screw Gauge" },
-        { name: "Mathematics tool", topics: "Calculus" },
+        { name: "Mathematical tool", topics: "Calculus" },
         { name: "Motion in a Straight Line", topics: "Calculus in Kinematics, Graphs, Relative Motion 1D" },
         { name: "Motion in a Plane", topics: "Projectiles, Relative Motion 2D, Circular Motion" },
         { name: "Laws of Motion", topics: "Newton's Laws, Friction, Pseudo Force, Pulleys" },
@@ -86,40 +87,53 @@ const syllabusData = {
         { name: "Center of mass & collision", topics: "mass moment, Collisions" },
         { name: "Rotational Motion", topics: "Moment of Inertia, Torque, Angular Momentum, Rolling" },
         { name: "Gravitation", topics: "Kepler's Laws, Potential, Escape Velocity" },
-        { name: "Fluids & Solids", topics: "Young's Modulus, Pascal's Law, Bernoulli's Principle, Viscosity" },
-        { name: "Thermodynamics", topics: "1st & 2nd Laws, Carnot Engine, Heat Capacity" },
+        { name: "kinetic Theory & Thermodynamics", topics: "1st & 2nd Laws, Carnot Engine, Heat Capacity " },
+        { name: "Mechanical properties of solids", topics: "Young's Modulus, Pascal's Law, Bernoulli's Principle, Viscosity" },
+         { name: "Mechanical properties of fluids", topics: "Young's Modulus, Pascal's Law, Bernoulli's Principle, Viscosity" },
+          { name: "Thermal properties of matter", topics: "Young's Modulus, Pascal's Law, Bernoulli's Principle, Viscosity" },
+           { name: "Simple Harmonic Motion ", topics: "Young's Modulus" },
         { name: "Waves & Oscillations", topics: "SHM Equation, Pendulum, Doppler Effect, Organ Pipes" }
     ],
     chemistry: [
-        { name: "Basic Concepts of Chem", topics: "Mole Concept, Stoichiometry, Concentration Terms" },
-        { name: "Structure of Atom", topics: "Bohr Model, Quantum Numbers, Photoelectric Effect" },
-        { name: "Periodicity", topics: "Ionization Enthalpy, Electron Gain, Atomic Radius" },
-        { name: "Chemical Bonding", topics: "VSEPR Theory, Hybridization, MOT, Dipole Moment" },
-        { name: "State of matter", topics: "ideal gas equations, charles laws, boyles law" },
-        { name: "Thermodynamics (Chem)", topics: "Enthalpy, Entropy, Gibbs Free Energy, Hess Law" },
-        { name: "Equilibrium", topics: "Kc & Kp, Le Chatelier Principle, pH, Buffer" },
-        { name: "Redox Reactions", topics: "Oxidation Numbers, Balancing, Titrations" },
-        { name: "Organic Chem Basics", topics: "IUPAC Nomenclature, Isomerism, GOC" },
+        { name: "Basic Concepts of Chemistry (PC)", topics: "Mole Concept, Stoichiometry, Concentration Terms" },
+        { name: "Structure of Atom (PC)", topics: "Bohr Model, Quantum Numbers, Photoelectric Effect" },
+        { name: "Periodic Table (IOC)", topics: "Ionization Enthalpy, Electron Gain, Atomic Radius" },
+        { name: "Chemical Bonding (IOC)", topics: "VSEPR Theory, Hybridization, MOT, Dipole Moment" },
+        { name: "State of matter (PC)", topics: "ideal gas equations, charles laws, boyles law" },
+        { name: "Thermodynamics ( Physical Chemistry)", topics: "Enthalpy, Entropy, Gibbs Free Energy, Hess Law" },
+        { name: "Equilibrium (PC)", topics: "Kc & Kp, Le Chatelier Principle, pH, Buffer" },
+        { name: " Chemical Equilibrium (PC)", topics: "Kc & Kp, Le Chatelier Principle, pH, Buffer" },
+        { name: "Redox Reactions (PC)", topics: "Oxidation Numbers, Balancing, Titrations" },
+        { name: "Some basic principles and Techniques IUPAC Naming (OC)", topics: "IUPAC Nomenclature, Isomerism, GOC" },
+        { name: "Some basic principles and Techniques IUPAC GOC (OC)", topics: "IUPAC Nomenclature, Isomerism, GOC" },
         { name: "Hydrocarbons", topics: "Alkanes, Alkenes, Alkynes, Aromatic Substitution" },
-        { name: "Hydrogen & S-Block", topics: "Preparation of H2, Hydrides, Alkali & Alkaline Earth Metals" }
+        { name: " Purification and Analysis of organic compounds (OC)", topics: "IUPAC Nomenclature, Isomerism, GOC" },
+        { name: "Environmental chemistry (OC)", topics: "IUPAC Nomenclature, Isomerism, GOC" },
+        { name: "P-Block", topics: "Preparation of H2, Hydrides, Alkali & Alkaline Earth Metals" }
+        
     ],
     maths: [
         { name: "Basic mathematics", topics: "identity, logarithm, modulus" },
-        { name: "Sets & Functions", topics: "Venn Diagrams, Domain & Range, Types of Functions" },
+        { name: "Sets Theory", topics: "Venn Diagrams, Domain & Range, Types of Functions" },
         { name: "Quadratic equation", topics: "sum of roots, newton formula" },
-        { name: "relation function", topics: "one one type, many one type" },
-        { name: "Trigonometry", topics: "Compound Angles, Trig Equations, General Solutions" },
+        { name: "Sequences & Series", topics: "AP, GP, AGP, Sum of Special Series" },
+        { name: "Trigonometry function", topics: "Compound Angles, Trig Equations, General Solutions" },
         { name: "Trigonometry equations", topics:"Trig Equations, General Solutions" },
-        { name: "Complex Numbers", topics: "Iota Properties, Modulus & Argument, Quadratic Roots" },
+        { name: "relation function", topics: "one one type, many one type" },
         { name: "Permutations & Combinations", topics: "Fundamental Principle, Circular Permutation" },
         { name: "Binomial Theorem", topics: "General Term, Middle Term, Coefficients" },
-        { name: "Sequences & Series", topics: "AP, GP, AGP, Sum of Special Series" },
         { name: "Straight Lines", topics: "Slope Forms, Distance Formula, Pair of Lines" },
-        { name: "Conic Sections", topics: "Parabola, Ellipse, Hyperbola, Tangents" },
+        { name: "Circle", topics: "Slope Forms, Distance Formula, Pair of Lines" },
+        { name: "Conic Sections ; Parabola", topics: "Parabola, Ellipse, Hyperbola, Tangents" },
+         { name: "Conic Sections ; Ellipse", topics: "Parabola, Ellipse, Hyperbola, Tangents" },
+          { name: "Conic Sections ; Hyperbola", topics: "Parabola, Ellipse, Hyperbola, Tangents" },
+        { name: "Complex Numbers", topics: "Iota Properties, Modulus & Argument, Quadratic Roots" },
         { name: "Limits & Derivatives", topics: "Standard Limits, L'Hopital Rule, First Principle" },
+        { name: "Statistics", topics: "Conditional Probability, Bayes Theorem, Independent Events" },
         { name: "Probability", topics: "Conditional Probability, Bayes Theorem, Independent Events" },
         { name: "linear inequality", topics: "wavy curve method" },
-        { name: "Mathematical Reasoning", topics: "Statements, Logical Connectives, Quantifiers" }
+        { name: "Introduction to 3d geometry ", topics: "wavy curve method" },
+        { name: "Solution of triangle", topics: "Statements, Logical Connectives, Quantifiers" }
     ]
 };
 // Sabse upar global scope me yeh declare karein:
@@ -3267,7 +3281,7 @@ const orbitSet2 = [
 
 const orbitSet3 = [
     { name: 'Revision', icon: 'fas fa-sync', tab: 'revision', color: 'linear-gradient(135deg, #10b981, #047857)' },
-    { name: 'Heatmap', icon: 'fas fa-fire', tab: 'heatmap', color: 'linear-gradient(135deg, #f59e0b, #0E0F12)' },
+    { name: 'Heatmap', icon: 'fas fa-fire', tab: 'heatmap', color: 'linear-gradient(135deg, #f59e0b, #030610)' },
     { name: 'Cards', icon: 'fas fa-lightbulb', tab: 'flashcards', color: 'linear-gradient(135deg, #ec4899, #db2777)' },
     { name: 'Lofi', icon: 'fas fa-headphones', tab: 'lofi', color: 'linear-gradient(135deg, #8b5cf6, #6d28d9)' },
     { name: 'Report', icon: 'fas fa-chart-line', tab: 'report-card', color: 'linear-gradient(135deg, #06b6d4, #0891b2)' },
@@ -3506,7 +3520,7 @@ function updateGamificationUI() {
     const rankElem = document.getElementById('userRankName');
     
     const xp = arjunaGamification.xp || 0;
-    const level = Math.floor(xp / 500) + 1;
+    const level = Math.floor(xp / (window.LVL_XP || 5000)) + 1;
          
     let rank = "Arjuna Novice";
     if (level >= 3) rank = "JEE Challenger";
@@ -4262,7 +4276,7 @@ window.updateLeaderboardTabView = function() {
         }
     } catch(e) {}
 
-    let currentLevel = Math.floor(gamification.xp / 500) + 1;
+    let currentLevel = Math.floor(gamification.xp / (window.LVL_XP || 5000)) + 1;
     let rankTitle = "Arjuna Beginner";
     if (gamification.xp >= 2000000) rankTitle = "IIT Bombay Mechatronics Elite 🚀";
     else if (gamification.xp >= 100000) rankTitle = "Arjuna Cyber Scholar ⚡";

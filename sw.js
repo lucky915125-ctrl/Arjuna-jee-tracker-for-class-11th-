@@ -6,10 +6,10 @@ try {
     // Offline or CDN blocked: app shell caching will still run
 }
 
-const CACHE = 'arjuna-v14-v3';
+const CACHE = 'arjuna-v26-planner';
 const ASSETS = [
     './', 'index.html', 'app.js', 'login.js', 'fcm-sender.js', 'push-register.js', 'bg3d.js', 'home.js', 'intro.js', 'alarm.js', 'focus.js', 'mascots.js', 'widgets.js', 'backlog-fix.js',
-    'style.css','saathi.css','saathi.js','sync.js','leaderboard.js','saathi-voice.js','perf.js','themes.js','voice-assistant.js','leaderboard.js','formula-intro.js','ai-phy.svg','ai-chem.svg','ai-math.svg','arjuna-ai.svg','arjuna-ai-fab.svg','logo.svg','arjuna-ai.png', 'anime.css', 'backlog-fix.css', 'manifest.json', 'icon-192.png', 'icon-512.png'
+    'style.css','arjuna-theme.css','ui2.css','ui2-dhanush.css','ui2-aurora.css','ui2.js','saathi.css','saathi.js','sync.js','leaderboard.js','saathi-voice.js','perf.js','voice-assistant.js','leaderboard.js','formula-intro.js','ai-phy.svg','ai-chem.svg','ai-math.svg','arjuna-ai.svg','arjuna-ai-fab.svg','logo.svg','arjuna-ai.png', 'anime.css', 'backlog-fix.css', 'manifest.json', 'icon-192.png', 'icon-512.png'
 ];
 
 let messaging = null;

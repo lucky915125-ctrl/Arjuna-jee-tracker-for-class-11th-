@@ -37,7 +37,7 @@
         var tm = s.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), o = document.createElement('div');
         o.id = 'alarmOverlay'; o.setAttribute('role', 'alertdialog'); o.setAttribute('aria-label', 'Lecture alarm');
         o.innerHTML = '<div class="al-card"><div class="al-ring" aria-hidden="true"><i class="fas fa-bell"></i></div><div class="al-eyebrow"></div><div class="al-title"></div><div class="al-meta"></div><button class="al-go" type="button">Shuru karo</button><div class="al-row"><button class="al-sec" data-a="snooze" type="button">5 min baad</button><button class="al-sec" data-a="stop" type="button">Band karo</button></div></div>';
-        o.querySelector('.al-eyebrow').textContent = s - Date.now() > 30000 ? 'Lecture shuru hone wala hai' : 'Lecture ka time ho gaya';
+        o.querySelector('.al-eyebrow').textContent = (!t.category || t.category === 'Lecture') ? (s - Date.now() > 30000 ? 'Lecture shuru hone wala hai' : 'Lecture ka time ho gaya') : (s - Date.now() > 30000 ? 'Plan shuru hone wala hai' : 'Plan ka time ho gaya');
         o.querySelector('.al-title').textContent = nameOf(t);
         o.querySelector('.al-meta').textContent = (t.sub ? t.sub + ' \u00b7 ' : '') + tm;
         function close() { stopSound(); o.remove(); }
@@ -48,7 +48,7 @@
         if (!window.__arjunaMsgReminders && 'Notification' in window && Notification.permission === 'granted') {
             var opt = { body: (t.sub ? t.sub + ': ' : '') + nameOf(t) + ' \u00b7 ' + tm, tag: 'arjuna-alarm', requireInteraction: true, vibrate: [300, 150, 300, 150, 600], icon: 'icon-192.png', badge: 'icon-192.png' };
             var reg = navigator.serviceWorker && navigator.serviceWorker.getRegistration ? navigator.serviceWorker.getRegistration() : Promise.resolve(null);
-            reg.then(function (r) { if (r) r.showNotification('Lecture alarm', opt); else new Notification('Lecture alarm', opt); }).catch(function () {});
+            reg.then(function (r) { if (r) r.showNotification('Arjuna reminder', opt); else new Notification('Arjuna reminder', opt); }).catch(function () {});
         }
     }
 
@@ -60,9 +60,10 @@
         tasks().forEach(function (t) {
             if (done(t) || document.getElementById('alarmOverlay')) return;
             var s = when(t); if (!s) return;
-            var start = s.getTime(), key = t.id + '|' + c.lead, sn = snooze[t.id];
+            var lead = t.rem === 0 ? null : (t.rem > 0 ? t.rem : c.lead); if (lead == null) return;
+            var start = s.getTime(), key = t.id + '|' + lead, sn = snooze[t.id];
             if (sn) { if (now >= sn && now < start + 30 * 60000) { delete snooze[t.id]; ring(t, s); } return; }
-            if (!fired[key] && now >= start - c.lead * 60000 && now < start + 15 * 60000) {
+            if (!fired[key] && now >= start - lead * 60000 && now < start + 15 * 60000) {
                 fired[key] = now; try { localStorage.setItem(FIRED, JSON.stringify(fired)); } catch (e) {}
                 ring(t, s);
             }

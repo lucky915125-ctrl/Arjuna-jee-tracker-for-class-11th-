@@ -17,7 +17,7 @@
     /* ---- confetti ---- */
     function confetti(cv) {
         if (reduce) return;
-        var x = cv.getContext('2d'), w = cv.width = innerWidth, h = cv.height = innerHeight, C = ['#A596FF', '#A596FF', '#F5F3FF', '#F5F3FF', '#F5F3FF'], P = [], i;
+        var x = cv.getContext('2d'), w = cv.width = innerWidth, h = cv.height = innerHeight, C = ['#2F7BFF', '#2F7BFF', '#F4F6FF', '#F4F6FF', '#F4F6FF'], P = [], i;
         for (i = 0; i < 130; i++) { var a = -Math.PI / 2 + (Math.random() - .5) * 1.5, v = 7 + Math.random() * 9; P.push({ x: w / 2, y: h * .42, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6.28, vr: (Math.random() - .5) * .4, s: 5 + Math.random() * 6, c: C[i % C.length] }); }
         var t0 = performance.now();
         (function f(now) {

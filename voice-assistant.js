@@ -60,9 +60,6 @@
         var sb = sub(s);
         var s0 = s;
         if (/(voice|assistant|mic|sunna)\s*(band|off)/.test(s)) { on = false; localStorage.setItem(K, '0'); setUI(); state = 'wake'; try { rec && rec.stop(); } catch (e) {} return say('Voice assistant band kar diya. Mic button se dobara chalu karna.'); }
-        if (/saffron|kesari|kesariya/.test(s) && window.arjunaSetTheme) { window.arjunaSetTheme('saffron'); return say('Saffron theme laga diya.'); }
-        if (/white\s*(theme|mode)|safed/.test(s) && window.arjunaSetTheme) { window.arjunaSetTheme('white'); return say('White theme laga diya.'); }
-        if (/dark\s*(theme|mode)|kaala/.test(s) && window.arjunaSetTheme) { window.arjunaSetTheme('dark'); return say('Dark theme laga diya.'); }
         if (/(dark|light)\s*mode|theme\s*(badlo|change)|theme badal/.test(s)) { if (window.cycleAppTheme) window.cycleAppTheme(); return say('Theme badal diya.'); }
         if (/(awaaz|voice reply|bolna)\s*(band|off)|chup rahna/.test(s)) { localStorage.setItem('arjuna_saathi_voice', 'off'); return toast('Awaaz band. Ab sirf likha aayega.'); }
         if (/(awaaz|voice reply|bolna)\s*(chalu|on)/.test(s)) { localStorage.setItem('arjuna_saathi_voice', 'on'); return say('Awaaz chalu.'); }
@@ -143,7 +140,7 @@
     }
     d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'visible' && on) begin(); else if (rec) { try { rec.stop(); } catch (e) {} } });
     var st = d.createElement('style');
-    st.textContent = '#imWake{position:fixed;right:90px;bottom:98px;width:40px;height:40px;border-radius:50%;border:1px solid var(--ac1,#A596FF);background:rgba(20,23,42,.85);color:var(--ac1,#A596FF);z-index:9990;font-size:15px;display:flex;align-items:center;justify-content:center}#imWake.on{background:linear-gradient(135deg,var(--ac1,#A596FF),var(--ac2,#FF85B8));color:#0E0F12;border-color:transparent;animation:imWk 1.6s infinite}@keyframes imWk{50%{box-shadow:0 0 0 9px rgba(165,150,255,.28)}}';
+    st.textContent = '#imWake{position:fixed;right:90px;bottom:98px;width:40px;height:40px;border-radius:50%;border:1px solid #2F7BFF;background:rgba(20,23,42,.85);color:#2F7BFF;z-index:9990;font-size:15px;display:flex;align-items:center;justify-content:center}#imWake.on{background:linear-gradient(135deg,#2F7BFF,#FF3B54);color:#030610;border-color:transparent;animation:imWk 1.6s infinite}@keyframes imWk{50%{box-shadow:0 0 0 9px rgba(47,123,255,.28)}}';
     d.head.appendChild(st);
     if (d.readyState === 'complete') mk(); else addEventListener('load', mk);
 })();

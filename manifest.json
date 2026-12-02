@@ -1,34 +1,74 @@
 {
   "name": "Arjuna JEE Study App",
   "short_name": "ArjunaJEE",
-  "description": "JEE preparation app with daily plan, backlog clearing, practice, focus mode, flashcards and AI help.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
-  "orientation": "portrait",
-  "lang": "en",
-  "dir": "ltr",
-  "categories": ["education", "productivity"],
-  "background_color": "#0F0C29",
-  "theme_color": "#0F0C29",
-  "prefer_related_applications": false,
-  "launch_handler": { "client_mode": "navigate-existing" },
+  "background_color": "#030610",
+  "theme_color": "#030610",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Aaj ka Plan", "short_name": "Plan", "url": "./?go=todo",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
-    { "name": "Backlog Clear", "short_name": "Backlog", "url": "./?go=backlog",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
-    { "name": "Practice Zone", "short_name": "Practice", "url": "./?go=practice",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
-    { "name": "Focus Mode", "short_name": "Focus", "url": "./?go=focus",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+    {
+      "name": "Aaj ka Plan",
+      "short_name": "Plan",
+      "url": "./?go=todo",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Backlog Clear",
+      "short_name": "Backlog",
+      "url": "./?go=backlog",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Practice Zone",
+      "short_name": "Practice",
+      "url": "./?go=practice",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Focus Mode",
+      "short_name": "Focus",
+      "url": "./?go=focus",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

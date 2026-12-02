@@ -3,7 +3,7 @@
     var K = 'arjuna_perf';
     function on() { return localStorage.getItem(K) !== '0'; }
     function apply() { if (document.body) document.body.classList.toggle('perf', on()); else document.documentElement.classList.toggle('perf', on()); document.documentElement.classList.toggle('perf', on()); }
-    try { if (!localStorage.getItem('arjuna_perf_v2')) { localStorage.setItem('arjuna_perf_v2', '1'); if (on()) localStorage.setItem('arjunaBg', 'off'); } } catch (e) {}
+    try { if (localStorage.getItem('arjunaBg') === null && on()) localStorage.setItem('arjunaBg', 'off'); } catch (e) {}
     apply(); document.addEventListener('DOMContentLoaded', apply);
     function card() {
         var v = document.getElementById('view-settings'); if (!v || document.getElementById('perfCard')) return;
