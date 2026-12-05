@@ -1,0 +1,23 @@
+#ar2 #ds-body { color:var(--text); padding-bottom:190px; }
+#ds-body .ds-top { display:flex; justify-content:space-between; align-items:flex-start; margin:6px 0 14px; }
+#ds-body h1 { font-size:30px; font-weight:900; margin:0; }
+#ds-body .ds-sub { color:var(--sub); font-size:13px; margin-top:4px; }
+#ds-body .ds-ico { width:42px; height:42px; border-radius:14px; background:#16203a; border:1px solid rgba(255,255,255,.1); color:var(--text); }
+#ds-body .ds-drop { display:grid; place-items:center; min-height:150px; border:2px dashed #2ee6a6; border-radius:18px; background:#0e1a2c; color:var(--sub); font-size:15px; cursor:pointer; overflow:hidden; }
+#ds-body .ds-drop img { width:100%; max-height:260px; object-fit:contain; }
+#ds-body .ds-q { width:100%; min-height:70px; margin-top:12px; padding:12px; border-radius:14px; background:#131a2e; color:var(--text); border:1px solid rgba(255,255,255,.1); font-size:14px; }
+#ds-body .ds-chips { display:flex; gap:8px; margin:12px 0; flex-wrap:wrap; }
+#ds-body .ds-chip { padding:8px 14px; border-radius:999px; background:#131a2e; border:1px solid rgba(255,255,255,.1); color:var(--text); font-weight:700; font-size:13px; }
+#ds-body .ds-chip.on { background:linear-gradient(90deg,#34e3b0,#2f7bff); color:#04121a; border:0; }
+#ds-body .ds-lbl { font-size:11px; letter-spacing:1.4px; text-transform:uppercase; color:var(--sub); font-weight:800; margin:14px 0 8px; }
+#ds-body .ds-card { display:block; width:100%; text-align:left; background:#131a2e; border:1.5px solid rgba(255,255,255,.08); border-radius:16px; padding:12px 14px; margin-bottom:10px; color:var(--text); font-size:14px; line-height:1.5; }
+#ds-body .ds-card b { display:block; margin-bottom:4px; }
+#ds-body .ds-card.g { border-color:#34e3b0; }
+#ds-body .ds-card.y { border-color:#ffc857; }
+#ds-body .ds-card.dim { opacity:.6; }
+#ds-body .ds-btn small { color:var(--sub); font-weight:500; }
+#ds-body .ds-link { background:none; border:0; color:#34e3b0; font-weight:800; padding:0; }
+#ds-body .ds-main { width:100%; margin-top:10px; padding:15px; border:0; border-radius:16px; background:linear-gradient(90deg,#34e3b0,#2f7bff); color:#04121a; font-weight:900; font-size:15px; }
+#ds-body .ds-main:disabled { opacity:.4; }
+#ds-body .ds-note { color:var(--sub); font-size:13px; margin:8px 0; }
+#ds-body .ds-err { color:#ff8fa3; font-size:13px; margin:8px 0; }

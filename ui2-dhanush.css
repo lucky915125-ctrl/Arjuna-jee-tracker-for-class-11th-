@@ -110,3 +110,6 @@
 #ar2.dh .pl-mini { background: #fffdf7; border: 2px solid #14213d; color: #14213d; } #ar2.dh .pl-rg div { background: #fffdf7; } #ar2.dh .pl-stp .v { background: #ffe9a8; border: 2px solid #14213d; } #ar2.dh .pl-stp button { background: #fffdf7; border: 2px solid #14213d; color: #14213d; }
 #ar2.dh .pl-in { background: #fffdf7 !important; color: #14213d !important; border: 2px solid #14213d !important; color-scheme: light; } #ar2.dh .pl-conf { background: #d9f3e5; border-color: #14213d; } #ar2.dh .pl-conf.bad { background: #ffe9a8; } #ar2.dh .pl-warn { background: #ffe9a8; border-color: #14213d; } #ar2.dh .pl-warn.ok { background: #d9f3e5; }
 #ar2.dh .pl-sw i { background: rgba(20,33,61,.25); } #ar2.dh .pl-ok { background: #d9f3e5; border: 2px solid #14213d; color: #14724a; } #ar2.dh .pl-tm, #ar2.dh .pl-sb b { color: #14213d; }
+
+#ar2.dh .minipl { background: #fffdf7 !important; border: 2px solid #14213d !important; box-shadow: 4px 4px 0 #14213d !important; color: #14213d; }
+#ar2.dh .c3 b { color: #14213d !important; }

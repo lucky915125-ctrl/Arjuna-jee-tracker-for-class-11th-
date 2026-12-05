@@ -377,3 +377,9 @@ html.ar2-on.ar2-old body > .container { display: block !important; padding: calc
 #ar2 .stats b { font-size: 20px; white-space: nowrap; }
 #ar2 .pl-sb span { width: 70px; } #ar2 .pl-sb b { width: 60px; white-space: nowrap; font-size: 12px; }
 #ar2 .pl-big { white-space: nowrap; }
+
+/* fix: ring percent theme ke hisaab se dikhe (dark/light dono) */
+#ar2 .ring .in b { color: var(--text); }
+#ar2 .c3 b { color: var(--text) !important; }
+/* fix: mini player opaque, niche ka content us se na dikhe */
+#ar2 .minipl { background: #0c1022 !important; backdrop-filter: none; }

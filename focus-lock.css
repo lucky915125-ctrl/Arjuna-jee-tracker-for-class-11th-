@@ -1,0 +1,54 @@
+/* Focus Lock – photo jaisa design (teal border, dark card, bold timer) */
+#ar2 #fl-body { --fl-g:#34e3b0; --fl-b:#2f7bff; --fl-r:#ff5c7a; --fl-y:#ffc857; color:var(--text); padding-bottom:190px; }
+#fl-body .fl-top { display:flex; justify-content:space-between; align-items:flex-start; margin:6px 0 14px; }
+#fl-body h1 { font-size:30px; font-weight:900; margin:0; }
+#fl-body .fl-sub { color:var(--sub); font-size:13px; margin-top:4px; }
+#fl-body .fl-sub.c { text-align:center; }
+#fl-body .fl-ico { width:42px; height:42px; border-radius:14px; background:#16203a; border:1px solid rgba(255,255,255,.1); color:var(--text); font-size:16px; }
+#fl-body .fl-lbl { font-size:11px; letter-spacing:1.4px; text-transform:uppercase; color:var(--sub); font-weight:800; margin:16px 0 8px; }
+#fl-body .fl-card { background:#131a2e; border:1.5px solid rgba(255,255,255,.08); border-radius:18px; padding:14px; margin-bottom:10px; }
+#fl-body .fl-card.warn { border-color:rgba(255,200,87,.4); background:rgba(255,200,87,.08); font-size:13px; }
+#fl-body .fl-lvl.on { border-color:var(--fl-g); box-shadow:0 0 22px rgba(52,227,176,.15); }
+#fl-body .fl-lvl.dis { opacity:.55; }
+#fl-body .fl-row { display:flex; gap:12px; align-items:flex-start; }
+#fl-body .fl-i { width:38px; height:38px; border-radius:12px; background:#1d2742; display:grid; place-items:center; font-size:18px; flex:none; }
+#fl-body .fl-note { color:var(--sub); font-size:12px; margin-top:6px; line-height:1.45; }
+#fl-body .fl-tag { font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; margin-left:6px; }
+#fl-body .fl-tag.g { background:rgba(52,227,176,.18); color:var(--fl-g); }
+#fl-body .fl-tag.b { background:rgba(47,123,255,.2); color:#8fb4ff; }
+#fl-body .fl-tag.y { background:rgba(255,200,87,.18); color:var(--fl-y); }
+#fl-body .fl-chips { display:flex; gap:8px; flex-wrap:wrap; }
+#fl-body .fl-chip { padding:10px 16px; border-radius:999px; background:#131a2e; border:1px solid rgba(255,255,255,.1); color:var(--text); font-weight:700; font-size:13px; }
+#fl-body .fl-chip.on { background:linear-gradient(90deg,#34e3b0,#2f7bff); color:#04121a; border:0; }
+#fl-body .fl-sel { width:100%; padding:13px; border-radius:14px; background:#131a2e; color:var(--text); border:1px solid rgba(255,255,255,.1); font-weight:700; }
+#fl-body .fl-sel option { background:#0b1222; }
+#fl-body .fl-tg { display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.06); font-size:14px; font-weight:600; }
+#fl-body .fl-tg input { width:44px; height:24px; accent-color:var(--fl-g); }
+#fl-body .fl-btn { width:100%; margin-top:16px; padding:16px; border:0; border-radius:16px; background:linear-gradient(90deg,#34e3b0,#2f7bff); color:#04121a; font-weight:900; font-size:16px; }
+#fl-body .fl-ghost { width:100%; margin-top:10px; padding:14px; border-radius:16px; background:transparent; border:1px solid rgba(52,227,176,.5); color:var(--fl-g); font-weight:800; }
+#fl-body .fl-badge { display:inline-block; margin:6px auto 0; padding:8px 16px; border-radius:999px; background:rgba(52,227,176,.15); color:var(--fl-g); font-weight:800; font-size:13px; }
+#fl-body .fl-badge.gold { background:linear-gradient(90deg,#34e3b0,#2f7bff); color:#04121a; }
+#fl-body .fl-ringwrap { position:relative; width:280px; height:280px; margin:22px auto 6px; }
+#fl-body .fl-ring { width:100%; height:100%; filter:drop-shadow(0 0 22px rgba(52,227,176,.35)); }
+#fl-body .fl-time { position:absolute; inset:0; display:grid; place-items:center; font-size:62px; font-weight:900; letter-spacing:-2px; }
+#fl-body .fl-cap { text-align:center; color:var(--sub); font-size:14px; }
+#fl-body .fl-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:18px 0; }
+#fl-body .fl-stats > div { background:#131a2e; border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:14px 6px; text-align:center; }
+#fl-body .fl-stats b { display:block; font-size:22px; font-weight:900; }
+#fl-body .fl-stats span { font-size:10px; letter-spacing:1px; color:var(--sub); font-weight:800; }
+#fl-body .g { color:var(--fl-g) !important; } #fl-body .gold { color:var(--fl-y) !important; } #fl-body .r { color:var(--fl-r) !important; }
+#fl-body .fl-lofi { display:flex; gap:12px; align-items:center; background:#131a2e; border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:12px; }
+#fl-body .fl-lofi b { display:block; font-size:14px; } #fl-body .fl-lofi small { color:var(--sub); font-size:12px; }
+#fl-body .fl-play { width:46px; height:46px; border-radius:50%; border:0; background:linear-gradient(135deg,#34e3b0,#2f7bff); color:#04121a; font-weight:900; }
+#fl-body .fl-hold { width:100%; margin-top:14px; padding:14px; border-radius:16px; border:1px solid rgba(255,92,122,.6); background:rgba(255,92,122,.12); color:var(--fl-r); font-weight:800; transition:background .2s; }
+#fl-body .fl-foot { text-align:center; color:var(--sub); font-size:12px; margin-top:10px; }
+#fl-body .fl-away { text-align:center; padding-top:40px; }
+#fl-body .fl-eyes { font-size:56px; }
+#fl-body .fl-h { font-size:20px; font-weight:900; margin:14px 0 6px; }
+#fl-body .fl-big { font-size:64px; text-align:center; margin-top:14px; }
+#fl-body .fl-chart { display:flex; gap:8px; align-items:flex-end; height:110px; }
+#fl-body .fl-bar { flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:6px; }
+#fl-body .fl-bar i { width:100%; background:linear-gradient(180deg,#34e3b0,#2f7bff); border-radius:8px 8px 4px 4px; min-height:4px; }
+#fl-body .fl-bar span { font-size:11px; color:var(--sub); font-weight:700; }
+#fl-body .fl-step { display:flex; gap:12px; align-items:flex-start; font-size:14px; line-height:1.5; }
+#fl-body .fl-n { width:30px; height:30px; border-radius:50%; background:var(--fl-b); color:#fff; display:grid; place-items:center; font-weight:900; flex:none; }

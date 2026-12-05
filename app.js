@@ -1768,6 +1768,7 @@ function saveQuickBacklogItem() {
         task: `${taskDesc} (Qty: ${taskCount})`, 
         level: 'JEE Main',
         count: taskCount,
+        mins: 45 * taskCount,
         status: 'pending',
         lecDone: false,
         notesDone: false,
@@ -1826,7 +1827,7 @@ function addBacklogToTodo(id) {
     let tasks = window.getTodoList();
     const newTask = {
         id: Date.now(),
-        text: `[Backlog] ${item.sub}: ${item.chap} - ${item.task}`,
+        text: `[Backlog] ${item.sub}: ${item.chap} - ${item.task} · ${item.mins || 45} min`,
         category: "Lecture",
         completed: false
     };

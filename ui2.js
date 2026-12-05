@@ -147,7 +147,7 @@
     var t = totals(), wk = hoursWeek(), mx = Math.max.apply(null, wk.concat([1])), tot = wk.reduce(function (a, b) { return a + b; }, 0), D = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
     var ps = SUBS.map(subPct), ov = Math.round((ps[0] + ps[1] + ps[2]) / 3), col = ['#ff3b54', '#2f7bff', '#ffc247'];
     var chs = (sd()[S.sub] || []).map(function (c, i) { return '<button data-a="chap" data-s="' + S.sub + '" data-i="' + i + '"><span>' + esc(c.name) + '</span><span class="' + SC[S.sub] + '">' + mastery(S.sub, i) + '%</span></button>'; }).join('');
-    return '<div class="top"><div><h1>Progress</h1><div class="sub">Ab tak kitna ho gaya</div></div></div><div class="card" style="text-align:center"><div class="lbl">Syllabus complete</div><div style="display:flex;justify-content:center;margin-top:12px">' + ring(ov, 220, 22, '#2f7bff', '<b style="font-size:30px">' + ov + '%</b><small>overall</small>') + '</div><div class="c3">' + SUBS.map(function (s, i) { return '<div>' + ring(ps[i], 84, 9, col[i], '<b style="font-size:17px;color:#fff">' + ps[i] + '%</b>') + NAME[s] + '</div>'; }).join('') + '</div></div>' +
+    return '<div class="top"><div><h1>Progress</h1><div class="sub">Ab tak kitna ho gaya</div></div></div><div class="card" style="text-align:center"><div class="lbl">Syllabus complete</div><div style="display:flex;justify-content:center;margin-top:12px">' + ring(ov, 220, 22, '#2f7bff', '<b style="font-size:30px">' + ov + '%</b><small>overall</small>') + '</div><div class="c3">' + SUBS.map(function (s, i) { return '<div>' + ring(ps[i], 84, 9, col[i], '<b style="font-size:17px">' + ps[i] + '%</b>') + NAME[s] + '</div>'; }).join('') + '</div></div>' +
       '<div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Is hafte ke ghante</h3><span class="tag2">' + (Math.round(tot * 10) / 10) + ' h</span></div><div class="wk">' + wk.map(function (h, i) { return '<div class="' + (h === mx && h > 0 ? 'mx' : '') + '"><i style="height:' + Math.max(8, h / mx * 100) + '%"></i>' + D[i] + '</div>'; }).join('') + '</div></div>' +
       '<div class="two" style="margin-top:14px"><div class="card"><div class="lbl">Questions</div><div class="big">' + t.q + '</div></div><div class="card"><div class="lbl">Lectures</div><div class="big">' + t.l + '</div></div></div>' +
       '<h3>Syllabus map</h3><div class="chips">' + SUBS.map(function (s) { return '<button class="chip' + (S.sub === s ? ' on' : '') + '" data-a="sub" data-v="' + s + '">' + NAME[s] + '</button>'; }).join('') + '</div><div class="chl">' + chs + '</div>';
@@ -396,6 +396,8 @@
 
   /* ===== v5: photo + voice note (Galti Book, Test Analysis), polish ===== */
   var SUBSET = ['school', 'rewards', 'focus', 'lofi', 'practice', 'errors', 'tests', 'revision', 'formulas', 'settings', 'more', 'progress'];
+  SUBSET.push('calc', 'autopilot', 'testseries');
+  SUBSET.push('focuslock', 'doubt', 'report', 'exam');
   S.stack = []; S.draft = null; S.lb = null; S.tf = 'ALL';
   var MDB = null, MURL = {};
   function mdb() { return new Promise(function (res, rej) { if (MDB) return res(MDB); var r = indexedDB.open('ar2media', 1); r.onupgradeneeded = function () { r.result.createObjectStore('media', { keyPath: 'id' }); }; r.onsuccess = function () { MDB = r.result; res(MDB); }; r.onerror = function () { rej(r.error); }; }); }
@@ -503,6 +505,7 @@
 
   /* Aur features (groups) */
   var GRP = [['Rewards', [['rewards', '🎁', 'Rewards', 'Quests, badges, shop']]], ['Padhai', [['practice', '📚', 'Questions', 'Chapter-wise practice'], ['revision', '🔁', 'Revision', '1-3-7 din'], ['formulas', '∑', 'Formulas', 'Search karo'], ['progress', '📊', 'Progress', 'Ab tak kitna hua']]], ['Galti aur test', [['errors', '📕', 'Galti Book', 'Photo + voice note'], ['tests', '📝', 'Test Analysis', 'Score, trend, notes']]], ['Tools', [['focus', '⏱️', 'Focus', 'Pomodoro timer'], ['lofi', '🎧', 'Lo-fi', 'Apne gaane']]], ['Inaam', [['rewards', '🎁', 'Inaam', 'Quests, badges, shop']]], ['Account', [['rank', '🏆', 'Leaderboard', 'Level aur rank'], ['settings', '⚙️', 'Settings', 'Naam, batch, theme'], ['school', '🏫', 'School', 'Board syllabus tracker']]]];
+  GRP.push(['Naye features', [['calc', '🧮', 'Calc Arena', 'Galti sudharo, game se'], ['autopilot', '🗺️', 'Autopilot Plan', '7 din ka plan'], ['testseries', '📝', 'Test Series', 'Test banao aur do'], ['focuslock', '🔒', 'Focus Lock', 'Padhai me dhyan, lock lagao'], ['doubt', '📷', 'Doubt Scanner', 'Photo lo, pehle hint'], ['report', '📤', 'Weekly Report', 'Parents ko bhejo'], ['exam', '⏳', 'Exam Mode', 'Exam ke paas ka plan']]]);
   moreV = function () {
     return '<div class="top"><div><h1>Aur features</h1><div class="sub">Baaki sab ek jagah</div></div></div>' + GRP.map(function (g) {
       return '<div class="lbl" style="margin:18px 2px 10px">' + g[0] + '</div><div class="mgrid">' + g[1].map(function (m) { return '<button class="card mt" data-a="' + (m[4] || 'go') + '" data-v="' + m[0] + '"><span class="ic">' + m[1] + '</span><span class="mtx"><b>' + m[2] + '</b><small>' + m[3] + '</small></span></button>'; }).join('') + '</div>';
@@ -809,6 +812,14 @@
   var _go8 = go; go = function (v) { if (v === 'backlog') { S.pt = 'backlog'; v = 'plan'; } _go8(v); };
 
   var VIEWS = { home: home, plan: plannerV, backlog: backlogScr, cards: cards, progress: progress, rank: rank, me: me, ai: ai, chapter: chapterV3, focus: focusV, practice: practiceV, more: function () { return moreV(); }, school: schoolV, rewards: rewardsV, lofi: lofiV, rewards: rewardsV, errors: errorV, revision: revisionV, tests: testsV, formulas: formulasV, settings: settingsV };
+  window.arjunaStats = { totals: totals, hoursWeek: hoursWeek };
+  VIEWS.calc = function () { return '<div id="af-calc-body"></div>'; };
+  VIEWS.autopilot = function () { return '<div id="af-auto-body"></div>'; };
+  VIEWS.testseries = function () { return '<div id="af-test-body"></div>'; };
+  VIEWS.focuslock = function () { return '<div id="fl-body"></div>'; };
+  VIEWS.doubt = function () { return '<div id="ds-body"></div>'; };
+  VIEWS.report = function () { return '<div id="wr-body"></div>'; };
+  VIEWS.exam = function () { return '<div id="em-body"></div>'; };
   function render() {
     if (!root) return;
     try { rwTick(); } catch (e) {}
@@ -819,6 +830,7 @@
     var sc = root.querySelector('.scr'); if (sc) sc.scrollTop = top;
     var nq = document.getElementById('ar2q'); if (nq && qv) nq.value = qv;
     if (S.scr === 'rank') mirror();
+    if (window.afMount) { try { window.afMount(S.scr); } catch (e) { console.error(e); } }
     hydrate(); refreshVn();
   }
   function mirror() {
