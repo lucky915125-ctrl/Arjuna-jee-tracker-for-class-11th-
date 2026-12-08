@@ -1,0 +1,26 @@
+#ar2 #qb-body { color:var(--text); padding-bottom:190px; }
+#qb-body .qb-top h1 { font-size:28px; font-weight:900; margin:4px 0 2px; }
+#qb-body .qb-sub { color:var(--sub); font-size:13px; }
+#qb-body .qb-tabs { display:flex; gap:8px; margin:14px 0; }
+#qb-body .qb-tab { flex:1; padding:10px; border-radius:14px; background:#131a2e; border:1px solid rgba(255,255,255,.1); color:var(--text); font-weight:800; }
+#qb-body .qb-tab.on { background:linear-gradient(90deg,#34e3b0,#2f7bff); color:#04121a; border:0; }
+#qb-body .qb-chap { width:100%; display:flex; justify-content:space-between; align-items:center; text-align:left; background:#131a2e; border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:12px 14px; margin-bottom:8px; color:var(--text); }
+#qb-body .qb-chap small { display:block; color:var(--sub); font-size:12px; margin-top:3px; }
+#qb-body .qb-cnt { font-size:12px; font-weight:800; color:var(--sub); }
+#qb-body .qb-cnt.ok { color:#34e3b0; }
+#qb-body .qb-back { background:transparent; border:0; color:#34e3b0; font-weight:800; padding:4px 0; }
+#qb-body .qb-lvls { display:flex; gap:8px; margin:12px 0; }
+#qb-body .qb-lvl { flex:1; padding:10px; border-radius:14px; background:#131a2e; border:1.5px solid var(--c); color:var(--c); font-weight:900; }
+#qb-body .qb-lvl.on { background:var(--c); color:#04121a; }
+#qb-body .qb-count { color:var(--sub); font-size:12px; margin:8px 0; }
+#qb-body .qb-q { background:#131a2e; border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:12px; margin-bottom:10px; }
+#qb-body .qb-q.ok { border-color:rgba(52,227,176,.5); }
+#qb-body .qb-qh { display:flex; align-items:center; gap:8px; }
+#qb-body .qb-tp { font-size:10px; font-weight:800; color:#8fb4ff; background:rgba(47,123,255,.15); padding:3px 7px; border-radius:6px; }
+#qb-body .qb-mark { margin-left:auto; padding:5px 10px; border-radius:10px; font-size:11px; font-weight:800; background:#0f1a2e; border:1px solid rgba(255,255,255,.12); color:var(--text); }
+#qb-body .qb-q.ok .qb-mark { background:#34e3b0; color:#04121a; border:0; }
+#qb-body .qb-qt { font-size:14px; line-height:1.5; margin-top:8px; }
+#qb-body details { margin-top:8px; } #qb-body summary { cursor:pointer; color:var(--sub); font-size:12px; }
+#qb-body .qb-ans { color:#34e3b0; font-size:13px; margin-top:6px; }
+#qb-body .qb-sol { font-size:12.5px; background:#0a1222; border-radius:8px; padding:8px; margin-top:6px; }
+#qb-body .qb-note { color:var(--sub); font-size:13px; margin:10px 0; }

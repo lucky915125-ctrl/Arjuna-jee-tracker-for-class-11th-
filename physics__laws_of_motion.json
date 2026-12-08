@@ -1,0 +1,1212 @@
+{
+ "subject": "physics",
+ "chapter": "Laws of Motion",
+ "levels": {
+  "easy": [
+   {
+    "no": 1,
+    "level": "easy",
+    "type": "F=ma",
+    "q": "3 kg ke block par 6 N ka force laga hai. Acceleration kya hoga?",
+    "ans": "2 m/s²",
+    "sol": "a = F/m = 6/3 = 2 m/s²"
+   },
+   {
+    "no": 2,
+    "level": "easy",
+    "type": "F=ma",
+    "q": "4 kg ke block par 4 N ka force laga hai. Acceleration kya hoga?",
+    "ans": "1 m/s²",
+    "sol": "a = F/m = 4/4 = 1 m/s²"
+   },
+   {
+    "no": 3,
+    "level": "easy",
+    "type": "F=ma",
+    "q": "1 kg ke block par 1 N ka force laga hai. Acceleration kya hoga?",
+    "ans": "1 m/s²",
+    "sol": "a = F/m = 1/1 = 1 m/s²"
+   },
+   {
+    "no": 4,
+    "level": "easy",
+    "type": "F=ma",
+    "q": "3 kg ke block par 3 N ka force laga hai. Acceleration kya hoga?",
+    "ans": "1 m/s²",
+    "sol": "a = F/m = 3/3 = 1 m/s²"
+   },
+   {
+    "no": 5,
+    "level": "easy",
+    "type": "F=ma",
+    "q": "5 kg ke block par 10 N ka force laga hai. Acceleration kya hoga?",
+    "ans": "2 m/s²",
+    "sol": "a = F/m = 10/5 = 2 m/s²"
+   },
+   {
+    "no": 6,
+    "level": "easy",
+    "type": "F=ma",
+    "q": "1 kg ke block par 1 N ka force laga hai. Acceleration kya hoga?",
+    "ans": "1 m/s²",
+    "sol": "a = F/m = 1/1 = 1 m/s²"
+   },
+   {
+    "no": 7,
+    "level": "easy",
+    "type": "F=ma",
+    "q": "4 kg ke block par 16 N ka force laga hai. Acceleration kya hoga?",
+    "ans": "4 m/s²",
+    "sol": "a = F/m = 16/4 = 4 m/s²"
+   },
+   {
+    "no": 8,
+    "level": "easy",
+    "type": "F=ma",
+    "q": "1 kg ke block par 2 N ka force laga hai. Acceleration kya hoga?",
+    "ans": "2 m/s²",
+    "sol": "a = F/m = 2/1 = 2 m/s²"
+   },
+   {
+    "no": 9,
+    "level": "easy",
+    "type": "F=ma",
+    "q": "1 kg ke block par 4 N ka force laga hai. Acceleration kya hoga?",
+    "ans": "4 m/s²",
+    "sol": "a = F/m = 4/1 = 4 m/s²"
+   },
+   {
+    "no": 10,
+    "level": "easy",
+    "type": "F=ma",
+    "q": "1 kg ke block par 1 N ka force laga hai. Acceleration kya hoga?",
+    "ans": "1 m/s²",
+    "sol": "a = F/m = 1/1 = 1 m/s²"
+   },
+   {
+    "no": 11,
+    "level": "easy",
+    "type": "F=ma",
+    "q": "2 kg ke block par 2 N ka force laga hai. Acceleration kya hoga?",
+    "ans": "1 m/s²",
+    "sol": "a = F/m = 2/2 = 1 m/s²"
+   },
+   {
+    "no": 12,
+    "level": "easy",
+    "type": "F=ma",
+    "q": "5 kg ke block par 20 N ka force laga hai. Acceleration kya hoga?",
+    "ans": "4 m/s²",
+    "sol": "a = F/m = 20/5 = 4 m/s²"
+   },
+   {
+    "no": 13,
+    "level": "easy",
+    "type": "F=ma",
+    "q": "1 kg ke block par 2 N ka force laga hai. Acceleration kya hoga?",
+    "ans": "2 m/s²",
+    "sol": "a = F/m = 2/1 = 2 m/s²"
+   },
+   {
+    "no": 14,
+    "level": "easy",
+    "type": "F=ma",
+    "q": "1 kg ke block par 2 N ka force laga hai. Acceleration kya hoga?",
+    "ans": "2 m/s²",
+    "sol": "a = F/m = 2/1 = 2 m/s²"
+   },
+   {
+    "no": 15,
+    "level": "easy",
+    "type": "F=ma",
+    "q": "3 kg ke block par 12 N ka force laga hai. Acceleration kya hoga?",
+    "ans": "4 m/s²",
+    "sol": "a = F/m = 12/3 = 4 m/s²"
+   },
+   {
+    "no": 16,
+    "level": "easy",
+    "type": "F=ma",
+    "q": "2 kg ke block par 2 N ka force laga hai. Acceleration kya hoga?",
+    "ans": "1 m/s²",
+    "sol": "a = F/m = 2/2 = 1 m/s²"
+   },
+   {
+    "no": 17,
+    "level": "easy",
+    "type": "F=ma",
+    "q": "5 kg ke block par 15 N ka force laga hai. Acceleration kya hoga?",
+    "ans": "3 m/s²",
+    "sol": "a = F/m = 15/5 = 3 m/s²"
+   },
+   {
+    "no": 18,
+    "level": "easy",
+    "type": "Friction",
+    "q": "3 kg block ka μs = 0.2 hai (g = 10). Maximum static friction kitna hai?",
+    "ans": "6 N",
+    "sol": "f_max = μs·mg = 0.2 × 3 × 10 = 6 N"
+   },
+   {
+    "no": 19,
+    "level": "easy",
+    "type": "Friction",
+    "q": "3 kg block ka μs = 0.4 hai (g = 10). Maximum static friction kitna hai?",
+    "ans": "12 N",
+    "sol": "f_max = μs·mg = 0.4 × 3 × 10 = 12 N"
+   },
+   {
+    "no": 20,
+    "level": "easy",
+    "type": "Friction",
+    "q": "2 kg block ka μs = 0.2 hai (g = 10). Maximum static friction kitna hai?",
+    "ans": "4 N",
+    "sol": "f_max = μs·mg = 0.2 × 2 × 10 = 4 N"
+   },
+   {
+    "no": 21,
+    "level": "easy",
+    "type": "Friction",
+    "q": "2 kg block ka μs = 0.3 hai (g = 10). Maximum static friction kitna hai?",
+    "ans": "6 N",
+    "sol": "f_max = μs·mg = 0.3 × 2 × 10 = 6 N"
+   },
+   {
+    "no": 22,
+    "level": "easy",
+    "type": "Friction",
+    "q": "5 kg block ka μs = 0.5 hai (g = 10). Maximum static friction kitna hai?",
+    "ans": "25 N",
+    "sol": "f_max = μs·mg = 0.5 × 5 × 10 = 25 N"
+   },
+   {
+    "no": 23,
+    "level": "easy",
+    "type": "Friction",
+    "q": "4 kg block ka μs = 0.5 hai (g = 10). Maximum static friction kitna hai?",
+    "ans": "20 N",
+    "sol": "f_max = μs·mg = 0.5 × 4 × 10 = 20 N"
+   },
+   {
+    "no": 24,
+    "level": "easy",
+    "type": "Friction",
+    "q": "5 kg block ka μs = 0.4 hai (g = 10). Maximum static friction kitna hai?",
+    "ans": "20 N",
+    "sol": "f_max = μs·mg = 0.4 × 5 × 10 = 20 N"
+   },
+   {
+    "no": 25,
+    "level": "easy",
+    "type": "Friction",
+    "q": "4 kg block ka μs = 0.3 hai (g = 10). Maximum static friction kitna hai?",
+    "ans": "12 N",
+    "sol": "f_max = μs·mg = 0.3 × 4 × 10 = 12 N"
+   },
+   {
+    "no": 26,
+    "level": "easy",
+    "type": "Friction",
+    "q": "3 kg block ka μs = 0.3 hai (g = 10). Maximum static friction kitna hai?",
+    "ans": "9 N",
+    "sol": "f_max = μs·mg = 0.3 × 3 × 10 = 9 N"
+   },
+   {
+    "no": 27,
+    "level": "easy",
+    "type": "Friction",
+    "q": "2 kg block ka μs = 0.4 hai (g = 10). Maximum static friction kitna hai?",
+    "ans": "8 N",
+    "sol": "f_max = μs·mg = 0.4 × 2 × 10 = 8 N"
+   },
+   {
+    "no": 28,
+    "level": "easy",
+    "type": "Friction",
+    "q": "5 kg block ka μs = 0.4 hai (g = 10). Maximum static friction kitna hai?",
+    "ans": "20 N",
+    "sol": "f_max = μs·mg = 0.4 × 5 × 10 = 20 N"
+   },
+   {
+    "no": 29,
+    "level": "easy",
+    "type": "Friction",
+    "q": "5 kg block ka μs = 0.4 hai (g = 10). Maximum static friction kitna hai?",
+    "ans": "20 N",
+    "sol": "f_max = μs·mg = 0.4 × 5 × 10 = 20 N"
+   },
+   {
+    "no": 30,
+    "level": "easy",
+    "type": "Friction",
+    "q": "2 kg block ka μs = 0.2 hai (g = 10). Maximum static friction kitna hai?",
+    "ans": "4 N",
+    "sol": "f_max = μs·mg = 0.2 × 2 × 10 = 4 N"
+   },
+   {
+    "no": 31,
+    "level": "easy",
+    "type": "Friction",
+    "q": "5 kg block ka μs = 0.3 hai (g = 10). Maximum static friction kitna hai?",
+    "ans": "15 N",
+    "sol": "f_max = μs·mg = 0.3 × 5 × 10 = 15 N"
+   },
+   {
+    "no": 32,
+    "level": "easy",
+    "type": "Friction",
+    "q": "4 kg block ka μs = 0.3 hai (g = 10). Maximum static friction kitna hai?",
+    "ans": "12 N",
+    "sol": "f_max = μs·mg = 0.3 × 4 × 10 = 12 N"
+   },
+   {
+    "no": 33,
+    "level": "easy",
+    "type": "Friction",
+    "q": "5 kg block ka μs = 0.5 hai (g = 10). Maximum static friction kitna hai?",
+    "ans": "25 N",
+    "sol": "f_max = μs·mg = 0.5 × 5 × 10 = 25 N"
+   },
+   {
+    "no": 34,
+    "level": "easy",
+    "type": "Friction",
+    "q": "2 kg block ka μs = 0.2 hai (g = 10). Maximum static friction kitna hai?",
+    "ans": "4 N",
+    "sol": "f_max = μs·mg = 0.2 × 2 × 10 = 4 N"
+   },
+   {
+    "no": 35,
+    "level": "easy",
+    "type": "Weight",
+    "q": "8 kg block floor par rakha hai (g = 10). Normal force kitna hai?",
+    "ans": "80 N",
+    "sol": "Floor par N = mg = 8 × 10 = 80 N"
+   },
+   {
+    "no": 36,
+    "level": "easy",
+    "type": "Weight",
+    "q": "8 kg block floor par rakha hai (g = 10). Normal force kitna hai?",
+    "ans": "80 N",
+    "sol": "Floor par N = mg = 8 × 10 = 80 N"
+   },
+   {
+    "no": 37,
+    "level": "easy",
+    "type": "Weight",
+    "q": "5 kg block floor par rakha hai (g = 10). Normal force kitna hai?",
+    "ans": "50 N",
+    "sol": "Floor par N = mg = 5 × 10 = 50 N"
+   },
+   {
+    "no": 38,
+    "level": "easy",
+    "type": "Weight",
+    "q": "5 kg block floor par rakha hai (g = 10). Normal force kitna hai?",
+    "ans": "50 N",
+    "sol": "Floor par N = mg = 5 × 10 = 50 N"
+   },
+   {
+    "no": 39,
+    "level": "easy",
+    "type": "Weight",
+    "q": "5 kg block floor par rakha hai (g = 10). Normal force kitna hai?",
+    "ans": "50 N",
+    "sol": "Floor par N = mg = 5 × 10 = 50 N"
+   },
+   {
+    "no": 40,
+    "level": "easy",
+    "type": "Weight",
+    "q": "8 kg block floor par rakha hai (g = 10). Normal force kitna hai?",
+    "ans": "80 N",
+    "sol": "Floor par N = mg = 8 × 10 = 80 N"
+   },
+   {
+    "no": 41,
+    "level": "easy",
+    "type": "Weight",
+    "q": "6 kg block floor par rakha hai (g = 10). Normal force kitna hai?",
+    "ans": "60 N",
+    "sol": "Floor par N = mg = 6 × 10 = 60 N"
+   },
+   {
+    "no": 42,
+    "level": "easy",
+    "type": "Weight",
+    "q": "8 kg block floor par rakha hai (g = 10). Normal force kitna hai?",
+    "ans": "80 N",
+    "sol": "Floor par N = mg = 8 × 10 = 80 N"
+   },
+   {
+    "no": 43,
+    "level": "easy",
+    "type": "Weight",
+    "q": "6 kg block floor par rakha hai (g = 10). Normal force kitna hai?",
+    "ans": "60 N",
+    "sol": "Floor par N = mg = 6 × 10 = 60 N"
+   },
+   {
+    "no": 44,
+    "level": "easy",
+    "type": "Weight",
+    "q": "2 kg block floor par rakha hai (g = 10). Normal force kitna hai?",
+    "ans": "20 N",
+    "sol": "Floor par N = mg = 2 × 10 = 20 N"
+   },
+   {
+    "no": 45,
+    "level": "easy",
+    "type": "Weight",
+    "q": "2 kg block floor par rakha hai (g = 10). Normal force kitna hai?",
+    "ans": "20 N",
+    "sol": "Floor par N = mg = 2 × 10 = 20 N"
+   },
+   {
+    "no": 46,
+    "level": "easy",
+    "type": "Weight",
+    "q": "5 kg block floor par rakha hai (g = 10). Normal force kitna hai?",
+    "ans": "50 N",
+    "sol": "Floor par N = mg = 5 × 10 = 50 N"
+   },
+   {
+    "no": 47,
+    "level": "easy",
+    "type": "Weight",
+    "q": "6 kg block floor par rakha hai (g = 10). Normal force kitna hai?",
+    "ans": "60 N",
+    "sol": "Floor par N = mg = 6 × 10 = 60 N"
+   },
+   {
+    "no": 48,
+    "level": "easy",
+    "type": "Weight",
+    "q": "2 kg block floor par rakha hai (g = 10). Normal force kitna hai?",
+    "ans": "20 N",
+    "sol": "Floor par N = mg = 2 × 10 = 20 N"
+   },
+   {
+    "no": 49,
+    "level": "easy",
+    "type": "Weight",
+    "q": "2 kg block floor par rakha hai (g = 10). Normal force kitna hai?",
+    "ans": "20 N",
+    "sol": "Floor par N = mg = 2 × 10 = 20 N"
+   },
+   {
+    "no": 50,
+    "level": "easy",
+    "type": "Weight",
+    "q": "5 kg block floor par rakha hai (g = 10). Normal force kitna hai?",
+    "ans": "50 N",
+    "sol": "Floor par N = mg = 5 × 10 = 50 N"
+   }
+  ],
+  "moderate": [
+   {
+    "no": 1,
+    "level": "moderate",
+    "type": "Incline",
+    "q": "8 kg ka block 45° incline par phisal raha hai, μk = 0.3. Acceleration kitna hai? (g = 10, sin45° = 0.707, cos45° = 0.707)",
+    "ans": "4.95 m/s²",
+    "sol": "a = g(sinθ − μk cosθ) = 10(0.707 − 0.3×0.707) = 4.95 m/s² (mass cancel hota hai)"
+   },
+   {
+    "no": 2,
+    "level": "moderate",
+    "type": "Incline",
+    "q": "8 kg ka block 37° incline par phisal raha hai, μk = 0.3. Acceleration kitna hai? (g = 10, sin37° = 0.6, cos37° = 0.8)",
+    "ans": "3.6 m/s²",
+    "sol": "a = g(sinθ − μk cosθ) = 10(0.6 − 0.3×0.8) = 3.6 m/s² (mass cancel hota hai)"
+   },
+   {
+    "no": 3,
+    "level": "moderate",
+    "type": "Incline",
+    "q": "2 kg ka block 45° incline par phisal raha hai, μk = 0.2. Acceleration kitna hai? (g = 10, sin45° = 0.707, cos45° = 0.707)",
+    "ans": "5.66 m/s²",
+    "sol": "a = g(sinθ − μk cosθ) = 10(0.707 − 0.2×0.707) = 5.66 m/s² (mass cancel hota hai)"
+   },
+   {
+    "no": 4,
+    "level": "moderate",
+    "type": "Incline",
+    "q": "4 kg ka block 37° incline par phisal raha hai, μk = 0.2. Acceleration kitna hai? (g = 10, sin37° = 0.6, cos37° = 0.8)",
+    "ans": "4.4 m/s²",
+    "sol": "a = g(sinθ − μk cosθ) = 10(0.6 − 0.2×0.8) = 4.4 m/s² (mass cancel hota hai)"
+   },
+   {
+    "no": 5,
+    "level": "moderate",
+    "type": "Incline",
+    "q": "8 kg ka block 45° incline par phisal raha hai, μk = 0.1. Acceleration kitna hai? (g = 10, sin45° = 0.707, cos45° = 0.707)",
+    "ans": "6.36 m/s²",
+    "sol": "a = g(sinθ − μk cosθ) = 10(0.707 − 0.1×0.707) = 6.36 m/s² (mass cancel hota hai)"
+   },
+   {
+    "no": 6,
+    "level": "moderate",
+    "type": "Incline",
+    "q": "5 kg ka block 30° incline par phisal raha hai, μk = 0.1. Acceleration kitna hai? (g = 10, sin30° = 0.5, cos30° = 0.866)",
+    "ans": "4.13 m/s²",
+    "sol": "a = g(sinθ − μk cosθ) = 10(0.5 − 0.1×0.866) = 4.13 m/s² (mass cancel hota hai)"
+   },
+   {
+    "no": 7,
+    "level": "moderate",
+    "type": "Incline",
+    "q": "4 kg ka block 30° incline par phisal raha hai, μk = 0.3. Acceleration kitna hai? (g = 10, sin30° = 0.5, cos30° = 0.866)",
+    "ans": "2.4 m/s²",
+    "sol": "a = g(sinθ − μk cosθ) = 10(0.5 − 0.3×0.866) = 2.4 m/s² (mass cancel hota hai)"
+   },
+   {
+    "no": 8,
+    "level": "moderate",
+    "type": "Incline",
+    "q": "8 kg ka block 37° incline par phisal raha hai, μk = 0.2. Acceleration kitna hai? (g = 10, sin37° = 0.6, cos37° = 0.8)",
+    "ans": "4.4 m/s²",
+    "sol": "a = g(sinθ − μk cosθ) = 10(0.6 − 0.2×0.8) = 4.4 m/s² (mass cancel hota hai)"
+   },
+   {
+    "no": 9,
+    "level": "moderate",
+    "type": "Incline",
+    "q": "8 kg ka block 30° incline par phisal raha hai, μk = 0.1. Acceleration kitna hai? (g = 10, sin30° = 0.5, cos30° = 0.866)",
+    "ans": "4.13 m/s²",
+    "sol": "a = g(sinθ − μk cosθ) = 10(0.5 − 0.1×0.866) = 4.13 m/s² (mass cancel hota hai)"
+   },
+   {
+    "no": 10,
+    "level": "moderate",
+    "type": "Incline",
+    "q": "5 kg ka block 37° incline par phisal raha hai, μk = 0.3. Acceleration kitna hai? (g = 10, sin37° = 0.6, cos37° = 0.8)",
+    "ans": "3.6 m/s²",
+    "sol": "a = g(sinθ − μk cosθ) = 10(0.6 − 0.3×0.8) = 3.6 m/s² (mass cancel hota hai)"
+   },
+   {
+    "no": 11,
+    "level": "moderate",
+    "type": "Incline",
+    "q": "5 kg ka block 30° incline par phisal raha hai, μk = 0.2. Acceleration kitna hai? (g = 10, sin30° = 0.5, cos30° = 0.866)",
+    "ans": "3.27 m/s²",
+    "sol": "a = g(sinθ − μk cosθ) = 10(0.5 − 0.2×0.866) = 3.27 m/s² (mass cancel hota hai)"
+   },
+   {
+    "no": 12,
+    "level": "moderate",
+    "type": "Incline",
+    "q": "5 kg ka block 45° incline par phisal raha hai, μk = 0.2. Acceleration kitna hai? (g = 10, sin45° = 0.707, cos45° = 0.707)",
+    "ans": "5.66 m/s²",
+    "sol": "a = g(sinθ − μk cosθ) = 10(0.707 − 0.2×0.707) = 5.66 m/s² (mass cancel hota hai)"
+   },
+   {
+    "no": 13,
+    "level": "moderate",
+    "type": "Incline",
+    "q": "4 kg ka block 45° incline par phisal raha hai, μk = 0.2. Acceleration kitna hai? (g = 10, sin45° = 0.707, cos45° = 0.707)",
+    "ans": "5.66 m/s²",
+    "sol": "a = g(sinθ − μk cosθ) = 10(0.707 − 0.2×0.707) = 5.66 m/s² (mass cancel hota hai)"
+   },
+   {
+    "no": 14,
+    "level": "moderate",
+    "type": "Incline",
+    "q": "4 kg ka block 30° incline par phisal raha hai, μk = 0.1. Acceleration kitna hai? (g = 10, sin30° = 0.5, cos30° = 0.866)",
+    "ans": "4.13 m/s²",
+    "sol": "a = g(sinθ − μk cosθ) = 10(0.5 − 0.1×0.866) = 4.13 m/s² (mass cancel hota hai)"
+   },
+   {
+    "no": 15,
+    "level": "moderate",
+    "type": "Incline",
+    "q": "4 kg ka block 30° incline par phisal raha hai, μk = 0.1. Acceleration kitna hai? (g = 10, sin30° = 0.5, cos30° = 0.866)",
+    "ans": "4.13 m/s²",
+    "sol": "a = g(sinθ − μk cosθ) = 10(0.5 − 0.1×0.866) = 4.13 m/s² (mass cancel hota hai)"
+   },
+   {
+    "no": 16,
+    "level": "moderate",
+    "type": "Incline",
+    "q": "4 kg ka block 30° incline par phisal raha hai, μk = 0.2. Acceleration kitna hai? (g = 10, sin30° = 0.5, cos30° = 0.866)",
+    "ans": "3.27 m/s²",
+    "sol": "a = g(sinθ − μk cosθ) = 10(0.5 − 0.2×0.866) = 3.27 m/s² (mass cancel hota hai)"
+   },
+   {
+    "no": 17,
+    "level": "moderate",
+    "type": "Incline",
+    "q": "2 kg ka block 37° incline par phisal raha hai, μk = 0.2. Acceleration kitna hai? (g = 10, sin37° = 0.6, cos37° = 0.8)",
+    "ans": "4.4 m/s²",
+    "sol": "a = g(sinθ − μk cosθ) = 10(0.6 − 0.2×0.8) = 4.4 m/s² (mass cancel hota hai)"
+   },
+   {
+    "no": 18,
+    "level": "moderate",
+    "type": "Atwood",
+    "q": "Ideal pulley par 6 kg aur 2 kg ke blocks jude hain (g = 10). Acceleration aur tension?",
+    "ans": "a = 5.0 m/s², T = 30.0 N",
+    "sol": "a = (m1−m2)g/(m1+m2) = 5.0 m/s²; T = 2m1m2g/(m1+m2) = 30.0 N"
+   },
+   {
+    "no": 19,
+    "level": "moderate",
+    "type": "Atwood",
+    "q": "Ideal pulley par 7 kg aur 3 kg ke blocks jude hain (g = 10). Acceleration aur tension?",
+    "ans": "a = 4.0 m/s², T = 42.0 N",
+    "sol": "a = (m1−m2)g/(m1+m2) = 4.0 m/s²; T = 2m1m2g/(m1+m2) = 42.0 N"
+   },
+   {
+    "no": 20,
+    "level": "moderate",
+    "type": "Atwood",
+    "q": "Ideal pulley par 10 kg aur 6 kg ke blocks jude hain (g = 10). Acceleration aur tension?",
+    "ans": "a = 2.5 m/s², T = 75.0 N",
+    "sol": "a = (m1−m2)g/(m1+m2) = 2.5 m/s²; T = 2m1m2g/(m1+m2) = 75.0 N"
+   },
+   {
+    "no": 21,
+    "level": "moderate",
+    "type": "Atwood",
+    "q": "Ideal pulley par 8 kg aur 4 kg ke blocks jude hain (g = 10). Acceleration aur tension?",
+    "ans": "a = 3.33 m/s², T = 53.33 N",
+    "sol": "a = (m1−m2)g/(m1+m2) = 3.33 m/s²; T = 2m1m2g/(m1+m2) = 53.33 N"
+   },
+   {
+    "no": 22,
+    "level": "moderate",
+    "type": "Atwood",
+    "q": "Ideal pulley par 10 kg aur 6 kg ke blocks jude hain (g = 10). Acceleration aur tension?",
+    "ans": "a = 2.5 m/s², T = 75.0 N",
+    "sol": "a = (m1−m2)g/(m1+m2) = 2.5 m/s²; T = 2m1m2g/(m1+m2) = 75.0 N"
+   },
+   {
+    "no": 23,
+    "level": "moderate",
+    "type": "Atwood",
+    "q": "Ideal pulley par 10 kg aur 6 kg ke blocks jude hain (g = 10). Acceleration aur tension?",
+    "ans": "a = 2.5 m/s², T = 75.0 N",
+    "sol": "a = (m1−m2)g/(m1+m2) = 2.5 m/s²; T = 2m1m2g/(m1+m2) = 75.0 N"
+   },
+   {
+    "no": 24,
+    "level": "moderate",
+    "type": "Atwood",
+    "q": "Ideal pulley par 8 kg aur 4 kg ke blocks jude hain (g = 10). Acceleration aur tension?",
+    "ans": "a = 3.33 m/s², T = 53.33 N",
+    "sol": "a = (m1−m2)g/(m1+m2) = 3.33 m/s²; T = 2m1m2g/(m1+m2) = 53.33 N"
+   },
+   {
+    "no": 25,
+    "level": "moderate",
+    "type": "Atwood",
+    "q": "Ideal pulley par 6 kg aur 2 kg ke blocks jude hain (g = 10). Acceleration aur tension?",
+    "ans": "a = 5.0 m/s², T = 30.0 N",
+    "sol": "a = (m1−m2)g/(m1+m2) = 5.0 m/s²; T = 2m1m2g/(m1+m2) = 30.0 N"
+   },
+   {
+    "no": 26,
+    "level": "moderate",
+    "type": "Atwood",
+    "q": "Ideal pulley par 9 kg aur 5 kg ke blocks jude hain (g = 10). Acceleration aur tension?",
+    "ans": "a = 2.86 m/s², T = 64.29 N",
+    "sol": "a = (m1−m2)g/(m1+m2) = 2.86 m/s²; T = 2m1m2g/(m1+m2) = 64.29 N"
+   },
+   {
+    "no": 27,
+    "level": "moderate",
+    "type": "Atwood",
+    "q": "Ideal pulley par 12 kg aur 4 kg ke blocks jude hain (g = 10). Acceleration aur tension?",
+    "ans": "a = 5.0 m/s², T = 60.0 N",
+    "sol": "a = (m1−m2)g/(m1+m2) = 5.0 m/s²; T = 2m1m2g/(m1+m2) = 60.0 N"
+   },
+   {
+    "no": 28,
+    "level": "moderate",
+    "type": "Atwood",
+    "q": "Ideal pulley par 10 kg aur 6 kg ke blocks jude hain (g = 10). Acceleration aur tension?",
+    "ans": "a = 2.5 m/s², T = 75.0 N",
+    "sol": "a = (m1−m2)g/(m1+m2) = 2.5 m/s²; T = 2m1m2g/(m1+m2) = 75.0 N"
+   },
+   {
+    "no": 29,
+    "level": "moderate",
+    "type": "Atwood",
+    "q": "Ideal pulley par 10 kg aur 6 kg ke blocks jude hain (g = 10). Acceleration aur tension?",
+    "ans": "a = 2.5 m/s², T = 75.0 N",
+    "sol": "a = (m1−m2)g/(m1+m2) = 2.5 m/s²; T = 2m1m2g/(m1+m2) = 75.0 N"
+   },
+   {
+    "no": 30,
+    "level": "moderate",
+    "type": "Atwood",
+    "q": "Ideal pulley par 9 kg aur 5 kg ke blocks jude hain (g = 10). Acceleration aur tension?",
+    "ans": "a = 2.86 m/s², T = 64.29 N",
+    "sol": "a = (m1−m2)g/(m1+m2) = 2.86 m/s²; T = 2m1m2g/(m1+m2) = 64.29 N"
+   },
+   {
+    "no": 31,
+    "level": "moderate",
+    "type": "Atwood",
+    "q": "Ideal pulley par 9 kg aur 5 kg ke blocks jude hain (g = 10). Acceleration aur tension?",
+    "ans": "a = 2.86 m/s², T = 64.29 N",
+    "sol": "a = (m1−m2)g/(m1+m2) = 2.86 m/s²; T = 2m1m2g/(m1+m2) = 64.29 N"
+   },
+   {
+    "no": 32,
+    "level": "moderate",
+    "type": "Atwood",
+    "q": "Ideal pulley par 9 kg aur 5 kg ke blocks jude hain (g = 10). Acceleration aur tension?",
+    "ans": "a = 2.86 m/s², T = 64.29 N",
+    "sol": "a = (m1−m2)g/(m1+m2) = 2.86 m/s²; T = 2m1m2g/(m1+m2) = 64.29 N"
+   },
+   {
+    "no": 33,
+    "level": "moderate",
+    "type": "Atwood",
+    "q": "Ideal pulley par 5 kg aur 3 kg ke blocks jude hain (g = 10). Acceleration aur tension?",
+    "ans": "a = 2.5 m/s², T = 37.5 N",
+    "sol": "a = (m1−m2)g/(m1+m2) = 2.5 m/s²; T = 2m1m2g/(m1+m2) = 37.5 N"
+   },
+   {
+    "no": 34,
+    "level": "moderate",
+    "type": "Atwood",
+    "q": "Ideal pulley par 7 kg aur 3 kg ke blocks jude hain (g = 10). Acceleration aur tension?",
+    "ans": "a = 4.0 m/s², T = 42.0 N",
+    "sol": "a = (m1−m2)g/(m1+m2) = 4.0 m/s²; T = 2m1m2g/(m1+m2) = 42.0 N"
+   },
+   {
+    "no": 35,
+    "level": "moderate",
+    "type": "Lift",
+    "q": "80 kg ka aadmi lift me hai, lift 2 m/s² se upar ja rahi hai. Floor ka normal force kitna hai? (g = 10)",
+    "ans": "960 N",
+    "sol": "N = m(g + a) = 80×12 = 960 N"
+   },
+   {
+    "no": 36,
+    "level": "moderate",
+    "type": "Lift",
+    "q": "50 kg ka aadmi lift me hai, lift 2 m/s² se neeche ja rahi hai. Floor ka normal force kitna hai? (g = 10)",
+    "ans": "400 N",
+    "sol": "N = m(g − a) = 50×8 = 400 N"
+   },
+   {
+    "no": 37,
+    "level": "moderate",
+    "type": "Lift",
+    "q": "50 kg ka aadmi lift me hai, lift 1 m/s² se upar ja rahi hai. Floor ka normal force kitna hai? (g = 10)",
+    "ans": "550 N",
+    "sol": "N = m(g + a) = 50×11 = 550 N"
+   },
+   {
+    "no": 38,
+    "level": "moderate",
+    "type": "Lift",
+    "q": "60 kg ka aadmi lift me hai, lift 2 m/s² se upar ja rahi hai. Floor ka normal force kitna hai? (g = 10)",
+    "ans": "720 N",
+    "sol": "N = m(g + a) = 60×12 = 720 N"
+   },
+   {
+    "no": 39,
+    "level": "moderate",
+    "type": "Lift",
+    "q": "70 kg ka aadmi lift me hai, lift 3 m/s² se upar ja rahi hai. Floor ka normal force kitna hai? (g = 10)",
+    "ans": "910 N",
+    "sol": "N = m(g + a) = 70×13 = 910 N"
+   },
+   {
+    "no": 40,
+    "level": "moderate",
+    "type": "Lift",
+    "q": "50 kg ka aadmi lift me hai, lift 3 m/s² se upar ja rahi hai. Floor ka normal force kitna hai? (g = 10)",
+    "ans": "650 N",
+    "sol": "N = m(g + a) = 50×13 = 650 N"
+   },
+   {
+    "no": 41,
+    "level": "moderate",
+    "type": "Lift",
+    "q": "50 kg ka aadmi lift me hai, lift 2 m/s² se neeche ja rahi hai. Floor ka normal force kitna hai? (g = 10)",
+    "ans": "400 N",
+    "sol": "N = m(g − a) = 50×8 = 400 N"
+   },
+   {
+    "no": 42,
+    "level": "moderate",
+    "type": "Lift",
+    "q": "50 kg ka aadmi lift me hai, lift 1 m/s² se neeche ja rahi hai. Floor ka normal force kitna hai? (g = 10)",
+    "ans": "450 N",
+    "sol": "N = m(g − a) = 50×9 = 450 N"
+   },
+   {
+    "no": 43,
+    "level": "moderate",
+    "type": "Lift",
+    "q": "60 kg ka aadmi lift me hai, lift 3 m/s² se upar ja rahi hai. Floor ka normal force kitna hai? (g = 10)",
+    "ans": "780 N",
+    "sol": "N = m(g + a) = 60×13 = 780 N"
+   },
+   {
+    "no": 44,
+    "level": "moderate",
+    "type": "Lift",
+    "q": "70 kg ka aadmi lift me hai, lift 3 m/s² se upar ja rahi hai. Floor ka normal force kitna hai? (g = 10)",
+    "ans": "910 N",
+    "sol": "N = m(g + a) = 70×13 = 910 N"
+   },
+   {
+    "no": 45,
+    "level": "moderate",
+    "type": "Lift",
+    "q": "50 kg ka aadmi lift me hai, lift 1 m/s² se neeche ja rahi hai. Floor ka normal force kitna hai? (g = 10)",
+    "ans": "450 N",
+    "sol": "N = m(g − a) = 50×9 = 450 N"
+   },
+   {
+    "no": 46,
+    "level": "moderate",
+    "type": "Lift",
+    "q": "80 kg ka aadmi lift me hai, lift 2 m/s² se upar ja rahi hai. Floor ka normal force kitna hai? (g = 10)",
+    "ans": "960 N",
+    "sol": "N = m(g + a) = 80×12 = 960 N"
+   },
+   {
+    "no": 47,
+    "level": "moderate",
+    "type": "Lift",
+    "q": "50 kg ka aadmi lift me hai, lift 1 m/s² se upar ja rahi hai. Floor ka normal force kitna hai? (g = 10)",
+    "ans": "550 N",
+    "sol": "N = m(g + a) = 50×11 = 550 N"
+   },
+   {
+    "no": 48,
+    "level": "moderate",
+    "type": "Lift",
+    "q": "70 kg ka aadmi lift me hai, lift 3 m/s² se upar ja rahi hai. Floor ka normal force kitna hai? (g = 10)",
+    "ans": "910 N",
+    "sol": "N = m(g + a) = 70×13 = 910 N"
+   },
+   {
+    "no": 49,
+    "level": "moderate",
+    "type": "Lift",
+    "q": "60 kg ka aadmi lift me hai, lift 3 m/s² se upar ja rahi hai. Floor ka normal force kitna hai? (g = 10)",
+    "ans": "780 N",
+    "sol": "N = m(g + a) = 60×13 = 780 N"
+   },
+   {
+    "no": 50,
+    "level": "moderate",
+    "type": "Lift",
+    "q": "70 kg ka aadmi lift me hai, lift 1 m/s² se neeche ja rahi hai. Floor ka normal force kitna hai? (g = 10)",
+    "ans": "630 N",
+    "sol": "N = m(g − a) = 70×9 = 630 N"
+   }
+  ],
+  "hard": [
+   {
+    "no": 1,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "2 kg block 37° incline par rakha hai (μk = 0.1). Iski string incline ke top par pulley se hokar 10 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin37° = 0.6, cos37° = 0.8)",
+    "ans": "a = 7.2 m/s², T = 28.0 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 86.4 N; a = Net/(m1+m2) = 7.2 m/s²; T = m2(g − a) = 28.0 N"
+   },
+   {
+    "no": 2,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "4 kg block 37° incline par rakha hai (μk = 0.1). Iski string incline ke top par pulley se hokar 10 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin37° = 0.6, cos37° = 0.8)",
+    "ans": "a = 5.2 m/s², T = 48.0 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 72.8 N; a = Net/(m1+m2) = 5.2 m/s²; T = m2(g − a) = 48.0 N"
+   },
+   {
+    "no": 3,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "4 kg block 45° incline par rakha hai (μk = 0.2). Iski string incline ke top par pulley se hokar 5 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin45° = 0.707, cos45° = 0.707)",
+    "ans": "a = 1.78 m/s², T = 41.08 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 16.06 N; a = Net/(m1+m2) = 1.78 m/s²; T = m2(g − a) = 41.08 N"
+   },
+   {
+    "no": 4,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "3 kg block 30° incline par rakha hai (μk = 0.1). Iski string incline ke top par pulley se hokar 10 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin30° = 0.5, cos30° = 0.866)",
+    "ans": "a = 6.34 m/s², T = 36.61 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 82.4 N; a = Net/(m1+m2) = 6.34 m/s²; T = m2(g − a) = 36.61 N"
+   },
+   {
+    "no": 5,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "5 kg block 30° incline par rakha hai (μk = 0.2). Iski string incline ke top par pulley se hokar 5 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin30° = 0.5, cos30° = 0.866)",
+    "ans": "a = 1.63 m/s², T = 41.83 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 16.34 N; a = Net/(m1+m2) = 1.63 m/s²; T = m2(g − a) = 41.83 N"
+   },
+   {
+    "no": 6,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "4 kg block 30° incline par rakha hai (μk = 0.2). Iski string incline ke top par pulley se hokar 4 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin30° = 0.5, cos30° = 0.866)",
+    "ans": "a = 1.63 m/s², T = 33.46 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 13.07 N; a = Net/(m1+m2) = 1.63 m/s²; T = m2(g − a) = 33.46 N"
+   },
+   {
+    "no": 7,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "5 kg block 30° incline par rakha hai (μk = 0.2). Iski string incline ke top par pulley se hokar 6 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin30° = 0.5, cos30° = 0.866)",
+    "ans": "a = 2.39 m/s², T = 45.63 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 26.34 N; a = Net/(m1+m2) = 2.39 m/s²; T = m2(g − a) = 45.63 N"
+   },
+   {
+    "no": 8,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "5 kg block 37° incline par rakha hai (μk = 0.1). Iski string incline ke top par pulley se hokar 6 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin37° = 0.6, cos37° = 0.8)",
+    "ans": "a = 2.36 m/s², T = 45.82 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 26.0 N; a = Net/(m1+m2) = 2.36 m/s²; T = m2(g − a) = 45.82 N"
+   },
+   {
+    "no": 9,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "3 kg block 30° incline par rakha hai (μk = 0.2). Iski string incline ke top par pulley se hokar 4 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin30° = 0.5, cos30° = 0.866)",
+    "ans": "a = 2.83 m/s², T = 28.68 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 19.8 N; a = Net/(m1+m2) = 2.83 m/s²; T = m2(g − a) = 28.68 N"
+   },
+   {
+    "no": 10,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "3 kg block 30° incline par rakha hai (μk = 0.2). Iski string incline ke top par pulley se hokar 6 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin30° = 0.5, cos30° = 0.866)",
+    "ans": "a = 4.42 m/s², T = 33.46 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 39.8 N; a = Net/(m1+m2) = 4.42 m/s²; T = m2(g − a) = 33.46 N"
+   },
+   {
+    "no": 11,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "2 kg block 45° incline par rakha hai (μk = 0.2). Iski string incline ke top par pulley se hokar 8 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin45° = 0.707, cos45° = 0.707)",
+    "ans": "a = 6.3 m/s², T = 29.57 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 63.03 N; a = Net/(m1+m2) = 6.3 m/s²; T = m2(g − a) = 29.57 N"
+   },
+   {
+    "no": 12,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "2 kg block 37° incline par rakha hai (μk = 0.1). Iski string incline ke top par pulley se hokar 4 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin37° = 0.6, cos37° = 0.8)",
+    "ans": "a = 4.4 m/s², T = 22.4 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 26.4 N; a = Net/(m1+m2) = 4.4 m/s²; T = m2(g − a) = 22.4 N"
+   },
+   {
+    "no": 13,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "5 kg block 37° incline par rakha hai (μk = 0.2). Iski string incline ke top par pulley se hokar 5 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin37° = 0.6, cos37° = 0.8)",
+    "ans": "a = 1.2 m/s², T = 44.0 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 12.0 N; a = Net/(m1+m2) = 1.2 m/s²; T = m2(g − a) = 44.0 N"
+   },
+   {
+    "no": 14,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "2 kg block 37° incline par rakha hai (μk = 0.2). Iski string incline ke top par pulley se hokar 8 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin37° = 0.6, cos37° = 0.8)",
+    "ans": "a = 6.48 m/s², T = 28.16 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 64.8 N; a = Net/(m1+m2) = 6.48 m/s²; T = m2(g − a) = 28.16 N"
+   },
+   {
+    "no": 15,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "2 kg block 30° incline par rakha hai (μk = 0.1). Iski string incline ke top par pulley se hokar 5 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin30° = 0.5, cos30° = 0.866)",
+    "ans": "a = 5.47 m/s², T = 22.67 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 38.27 N; a = Net/(m1+m2) = 5.47 m/s²; T = m2(g − a) = 22.67 N"
+   },
+   {
+    "no": 16,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "2 kg block 45° incline par rakha hai (μk = 0.2). Iski string incline ke top par pulley se hokar 5 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin45° = 0.707, cos45° = 0.707)",
+    "ans": "a = 4.72 m/s², T = 26.41 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 33.03 N; a = Net/(m1+m2) = 4.72 m/s²; T = m2(g − a) = 26.41 N"
+   },
+   {
+    "no": 17,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "3 kg block 45° incline par rakha hai (μk = 0.2). Iski string incline ke top par pulley se hokar 10 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin45° = 0.707, cos45° = 0.707)",
+    "ans": "a = 5.73 m/s², T = 42.66 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 74.55 N; a = Net/(m1+m2) = 5.73 m/s²; T = m2(g − a) = 42.66 N"
+   },
+   {
+    "no": 18,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "4 kg block 45° incline par rakha hai (μk = 0.1). Iski string incline ke top par pulley se hokar 5 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin45° = 0.707, cos45° = 0.707)",
+    "ans": "a = 2.1 m/s², T = 39.5 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 18.89 N; a = Net/(m1+m2) = 2.1 m/s²; T = m2(g − a) = 39.5 N"
+   },
+   {
+    "no": 19,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "2 kg block 45° incline par rakha hai (μk = 0.1). Iski string incline ke top par pulley se hokar 4 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin45° = 0.707, cos45° = 0.707)",
+    "ans": "a = 4.07 m/s², T = 23.7 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 24.45 N; a = Net/(m1+m2) = 4.07 m/s²; T = m2(g − a) = 23.7 N"
+   },
+   {
+    "no": 20,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "3 kg block 30° incline par rakha hai (μk = 0.1). Iski string incline ke top par pulley se hokar 8 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin30° = 0.5, cos30° = 0.866)",
+    "ans": "a = 5.67 m/s², T = 34.62 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 62.4 N; a = Net/(m1+m2) = 5.67 m/s²; T = m2(g − a) = 34.62 N"
+   },
+   {
+    "no": 21,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "2 kg block 30° incline par rakha hai (μk = 0.2). Iski string incline ke top par pulley se hokar 6 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin30° = 0.5, cos30° = 0.866)",
+    "ans": "a = 5.82 m/s², T = 25.1 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 46.54 N; a = Net/(m1+m2) = 5.82 m/s²; T = m2(g − a) = 25.1 N"
+   },
+   {
+    "no": 22,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "3 kg block 37° incline par rakha hai (μk = 0.2). Iski string incline ke top par pulley se hokar 10 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin37° = 0.6, cos37° = 0.8)",
+    "ans": "a = 5.94 m/s², T = 40.62 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 77.2 N; a = Net/(m1+m2) = 5.94 m/s²; T = m2(g − a) = 40.62 N"
+   },
+   {
+    "no": 23,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "5 kg block 30° incline par rakha hai (μk = 0.2). Iski string incline ke top par pulley se hokar 5 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin30° = 0.5, cos30° = 0.866)",
+    "ans": "a = 1.63 m/s², T = 41.83 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 16.34 N; a = Net/(m1+m2) = 1.63 m/s²; T = m2(g − a) = 41.83 N"
+   },
+   {
+    "no": 24,
+    "level": "hard",
+    "type": "Incline + Pulley",
+    "q": "5 kg block 45° incline par rakha hai (μk = 0.2). Iski string incline ke top par pulley se hokar 10 kg ke latakte block se judi hai. Acceleration aur tension kitna hai? (g = 10, sin45° = 0.707, cos45° = 0.707)",
+    "ans": "a = 3.84 m/s², T = 61.61 N",
+    "sol": "Net = m2g − m1g(sinθ + μcosθ) = 57.58 N; a = Net/(m1+m2) = 3.84 m/s²; T = m2(g − a) = 61.61 N"
+   },
+   {
+    "no": 25,
+    "level": "hard",
+    "type": "Connected blocks",
+    "q": "4 kg aur 1 kg ke blocks string se judi hain, ek 60 N ka force 4 kg wale block ko kheenchta hai (horizontal, μk = 0.1, g = 10). Acceleration aur string tension?",
+    "ans": "a = 11.0 m/s², T = 12.0 N",
+    "sol": "a = (F − μ(m1+m2)g)/(m1+m2) = (60 − 0.1×5×10)/5 = 11.0 m/s²; T = m2(a + μg) = 12.0 N"
+   },
+   {
+    "no": 26,
+    "level": "hard",
+    "type": "Connected blocks",
+    "q": "4 kg aur 3 kg ke blocks string se judi hain, ek 20 N ka force 4 kg wale block ko kheenchta hai (horizontal, μk = 0.2, g = 10). Acceleration aur string tension?",
+    "ans": "a = 0.86 m/s², T = 8.57 N",
+    "sol": "a = (F − μ(m1+m2)g)/(m1+m2) = (20 − 0.2×7×10)/7 = 0.86 m/s²; T = m2(a + μg) = 8.57 N"
+   },
+   {
+    "no": 27,
+    "level": "hard",
+    "type": "Connected blocks",
+    "q": "2 kg aur 3 kg ke blocks string se judi hain, ek 20 N ka force 2 kg wale block ko kheenchta hai (horizontal, μk = 0.1, g = 10). Acceleration aur string tension?",
+    "ans": "a = 3.0 m/s², T = 12.0 N",
+    "sol": "a = (F − μ(m1+m2)g)/(m1+m2) = (20 − 0.1×5×10)/5 = 3.0 m/s²; T = m2(a + μg) = 12.0 N"
+   },
+   {
+    "no": 28,
+    "level": "hard",
+    "type": "Connected blocks",
+    "q": "2 kg aur 1 kg ke blocks string se judi hain, ek 50 N ka force 2 kg wale block ko kheenchta hai (horizontal, μk = 0.3, g = 10). Acceleration aur string tension?",
+    "ans": "a = 13.67 m/s², T = 16.67 N",
+    "sol": "a = (F − μ(m1+m2)g)/(m1+m2) = (50 − 0.3×3×10)/3 = 13.67 m/s²; T = m2(a + μg) = 16.67 N"
+   },
+   {
+    "no": 29,
+    "level": "hard",
+    "type": "Connected blocks",
+    "q": "4 kg aur 1 kg ke blocks string se judi hain, ek 60 N ka force 4 kg wale block ko kheenchta hai (horizontal, μk = 0.1, g = 10). Acceleration aur string tension?",
+    "ans": "a = 11.0 m/s², T = 12.0 N",
+    "sol": "a = (F − μ(m1+m2)g)/(m1+m2) = (60 − 0.1×5×10)/5 = 11.0 m/s²; T = m2(a + μg) = 12.0 N"
+   },
+   {
+    "no": 30,
+    "level": "hard",
+    "type": "Connected blocks",
+    "q": "3 kg aur 3 kg ke blocks string se judi hain, ek 60 N ka force 3 kg wale block ko kheenchta hai (horizontal, μk = 0.3, g = 10). Acceleration aur string tension?",
+    "ans": "a = 7.0 m/s², T = 30.0 N",
+    "sol": "a = (F − μ(m1+m2)g)/(m1+m2) = (60 − 0.3×6×10)/6 = 7.0 m/s²; T = m2(a + μg) = 30.0 N"
+   },
+   {
+    "no": 31,
+    "level": "hard",
+    "type": "Connected blocks",
+    "q": "4 kg aur 2 kg ke blocks string se judi hain, ek 20 N ka force 4 kg wale block ko kheenchta hai (horizontal, μk = 0.3, g = 10). Acceleration aur string tension?",
+    "ans": "a = 0.33 m/s², T = 6.67 N",
+    "sol": "a = (F − μ(m1+m2)g)/(m1+m2) = (20 − 0.3×6×10)/6 = 0.33 m/s²; T = m2(a + μg) = 6.67 N"
+   },
+   {
+    "no": 32,
+    "level": "hard",
+    "type": "Connected blocks",
+    "q": "2 kg aur 1 kg ke blocks string se judi hain, ek 30 N ka force 2 kg wale block ko kheenchta hai (horizontal, μk = 0.2, g = 10). Acceleration aur string tension?",
+    "ans": "a = 8.0 m/s², T = 10.0 N",
+    "sol": "a = (F − μ(m1+m2)g)/(m1+m2) = (30 − 0.2×3×10)/3 = 8.0 m/s²; T = m2(a + μg) = 10.0 N"
+   },
+   {
+    "no": 33,
+    "level": "hard",
+    "type": "Connected blocks",
+    "q": "2 kg aur 1 kg ke blocks string se judi hain, ek 60 N ka force 2 kg wale block ko kheenchta hai (horizontal, μk = 0.2, g = 10). Acceleration aur string tension?",
+    "ans": "a = 18.0 m/s², T = 20.0 N",
+    "sol": "a = (F − μ(m1+m2)g)/(m1+m2) = (60 − 0.2×3×10)/3 = 18.0 m/s²; T = m2(a + μg) = 20.0 N"
+   },
+   {
+    "no": 34,
+    "level": "hard",
+    "type": "Connected blocks",
+    "q": "4 kg aur 1 kg ke blocks string se judi hain, ek 20 N ka force 4 kg wale block ko kheenchta hai (horizontal, μk = 0.2, g = 10). Acceleration aur string tension?",
+    "ans": "a = 2.0 m/s², T = 4.0 N",
+    "sol": "a = (F − μ(m1+m2)g)/(m1+m2) = (20 − 0.2×5×10)/5 = 2.0 m/s²; T = m2(a + μg) = 4.0 N"
+   },
+   {
+    "no": 35,
+    "level": "hard",
+    "type": "Connected blocks",
+    "q": "3 kg aur 3 kg ke blocks string se judi hain, ek 60 N ka force 3 kg wale block ko kheenchta hai (horizontal, μk = 0.3, g = 10). Acceleration aur string tension?",
+    "ans": "a = 7.0 m/s², T = 30.0 N",
+    "sol": "a = (F − μ(m1+m2)g)/(m1+m2) = (60 − 0.3×6×10)/6 = 7.0 m/s²; T = m2(a + μg) = 30.0 N"
+   },
+   {
+    "no": 36,
+    "level": "hard",
+    "type": "Connected blocks",
+    "q": "4 kg aur 1 kg ke blocks string se judi hain, ek 40 N ka force 4 kg wale block ko kheenchta hai (horizontal, μk = 0.2, g = 10). Acceleration aur string tension?",
+    "ans": "a = 6.0 m/s², T = 8.0 N",
+    "sol": "a = (F − μ(m1+m2)g)/(m1+m2) = (40 − 0.2×5×10)/5 = 6.0 m/s²; T = m2(a + μg) = 8.0 N"
+   },
+   {
+    "no": 37,
+    "level": "hard",
+    "type": "Connected blocks",
+    "q": "4 kg aur 3 kg ke blocks string se judi hain, ek 50 N ka force 4 kg wale block ko kheenchta hai (horizontal, μk = 0.3, g = 10). Acceleration aur string tension?",
+    "ans": "a = 4.14 m/s², T = 21.43 N",
+    "sol": "a = (F − μ(m1+m2)g)/(m1+m2) = (50 − 0.3×7×10)/7 = 4.14 m/s²; T = m2(a + μg) = 21.43 N"
+   },
+   {
+    "no": 38,
+    "level": "hard",
+    "type": "Connected blocks",
+    "q": "2 kg aur 3 kg ke blocks string se judi hain, ek 60 N ka force 2 kg wale block ko kheenchta hai (horizontal, μk = 0.2, g = 10). Acceleration aur string tension?",
+    "ans": "a = 10.0 m/s², T = 36.0 N",
+    "sol": "a = (F − μ(m1+m2)g)/(m1+m2) = (60 − 0.2×5×10)/5 = 10.0 m/s²; T = m2(a + μg) = 36.0 N"
+   },
+   {
+    "no": 39,
+    "level": "hard",
+    "type": "Connected blocks",
+    "q": "4 kg aur 1 kg ke blocks string se judi hain, ek 50 N ka force 4 kg wale block ko kheenchta hai (horizontal, μk = 0.1, g = 10). Acceleration aur string tension?",
+    "ans": "a = 9.0 m/s², T = 10.0 N",
+    "sol": "a = (F − μ(m1+m2)g)/(m1+m2) = (50 − 0.1×5×10)/5 = 9.0 m/s²; T = m2(a + μg) = 10.0 N"
+   },
+   {
+    "no": 40,
+    "level": "hard",
+    "type": "Connected blocks",
+    "q": "3 kg aur 1 kg ke blocks string se judi hain, ek 50 N ka force 3 kg wale block ko kheenchta hai (horizontal, μk = 0.2, g = 10). Acceleration aur string tension?",
+    "ans": "a = 10.5 m/s², T = 12.5 N",
+    "sol": "a = (F − μ(m1+m2)g)/(m1+m2) = (50 − 0.2×4×10)/4 = 10.5 m/s²; T = m2(a + μg) = 12.5 N"
+   },
+   {
+    "no": 41,
+    "level": "hard",
+    "type": "Connected blocks",
+    "q": "3 kg aur 1 kg ke blocks string se judi hain, ek 30 N ka force 3 kg wale block ko kheenchta hai (horizontal, μk = 0.2, g = 10). Acceleration aur string tension?",
+    "ans": "a = 5.5 m/s², T = 7.5 N",
+    "sol": "a = (F − μ(m1+m2)g)/(m1+m2) = (30 − 0.2×4×10)/4 = 5.5 m/s²; T = m2(a + μg) = 7.5 N"
+   },
+   {
+    "no": 42,
+    "level": "hard",
+    "type": "Lift tension",
+    "q": "2 kg ka block lift ki chhat se rassi se latka hai. Lift 1 m/s² ke upar acceleration se upar ja rahi hai (g = 10). Rassi me tension kitna hai?",
+    "ans": "22 N",
+    "sol": "T = m(g + a) = 2×(10+1) = 22 N"
+   },
+   {
+    "no": 43,
+    "level": "hard",
+    "type": "Lift tension",
+    "q": "4 kg ka block lift ki chhat se rassi se latka hai. Lift 1 m/s² ke upar acceleration se upar ja rahi hai (g = 10). Rassi me tension kitna hai?",
+    "ans": "44 N",
+    "sol": "T = m(g + a) = 4×(10+1) = 44 N"
+   },
+   {
+    "no": 44,
+    "level": "hard",
+    "type": "Lift tension",
+    "q": "3 kg ka block lift ki chhat se rassi se latka hai. Lift 3 m/s² ke upar acceleration se upar ja rahi hai (g = 10). Rassi me tension kitna hai?",
+    "ans": "39 N",
+    "sol": "T = m(g + a) = 3×(10+3) = 39 N"
+   },
+   {
+    "no": 45,
+    "level": "hard",
+    "type": "Lift tension",
+    "q": "4 kg ka block lift ki chhat se rassi se latka hai. Lift 1 m/s² ke upar acceleration se upar ja rahi hai (g = 10). Rassi me tension kitna hai?",
+    "ans": "44 N",
+    "sol": "T = m(g + a) = 4×(10+1) = 44 N"
+   },
+   {
+    "no": 46,
+    "level": "hard",
+    "type": "Lift tension",
+    "q": "4 kg ka block lift ki chhat se rassi se latka hai. Lift 1 m/s² ke upar acceleration se upar ja rahi hai (g = 10). Rassi me tension kitna hai?",
+    "ans": "44 N",
+    "sol": "T = m(g + a) = 4×(10+1) = 44 N"
+   },
+   {
+    "no": 47,
+    "level": "hard",
+    "type": "Lift tension",
+    "q": "5 kg ka block lift ki chhat se rassi se latka hai. Lift 1 m/s² ke upar acceleration se upar ja rahi hai (g = 10). Rassi me tension kitna hai?",
+    "ans": "55 N",
+    "sol": "T = m(g + a) = 5×(10+1) = 55 N"
+   },
+   {
+    "no": 48,
+    "level": "hard",
+    "type": "Lift tension",
+    "q": "2 kg ka block lift ki chhat se rassi se latka hai. Lift 2 m/s² ke upar acceleration se upar ja rahi hai (g = 10). Rassi me tension kitna hai?",
+    "ans": "24 N",
+    "sol": "T = m(g + a) = 2×(10+2) = 24 N"
+   },
+   {
+    "no": 49,
+    "level": "hard",
+    "type": "Lift tension",
+    "q": "5 kg ka block lift ki chhat se rassi se latka hai. Lift 1 m/s² ke upar acceleration se upar ja rahi hai (g = 10). Rassi me tension kitna hai?",
+    "ans": "55 N",
+    "sol": "T = m(g + a) = 5×(10+1) = 55 N"
+   },
+   {
+    "no": 50,
+    "level": "hard",
+    "type": "Lift tension",
+    "q": "3 kg ka block lift ki chhat se rassi se latka hai. Lift 1 m/s² ke upar acceleration se upar ja rahi hai (g = 10). Rassi me tension kitna hai?",
+    "ans": "33 N",
+    "sol": "T = m(g + a) = 3×(10+1) = 33 N"
+   }
+  ]
+ }
+}

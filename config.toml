@@ -1,0 +1,3 @@
+# Arjuna AI proxy: app publishable key se call karta hai (JWT nahi), isliye JWT check band.
+[functions.gemini-proxy]
+verify_jwt = false

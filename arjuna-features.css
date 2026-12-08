@@ -180,3 +180,9 @@
 .af-subcard small { color:var(--af-sub); font-size:12px; }
 .af-subnum { font-size:22px; font-weight:900; }
 .af-dash { border-style:dashed !important; border-color:#2ee6a6 !important; background:transparent !important; }
+
+/* Galti Pakdo */
+.af-step { display:flex; gap:10px; align-items:flex-start; width:100%; text-align:left; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.12); color:var(--af-text); border-radius:12px; padding:11px; margin:6px 0; font-size:13.5px; line-height:1.4; }
+.af-step b { flex:none; width:22px; height:22px; border-radius:50%; background:#1a2540; display:grid; place-items:center; font-size:11px; }
+.af-step.bad { border-color:#2ee6a6; background:rgba(46,230,166,.12); }
+.af-step.no { border-color:#ff5c7a; background:rgba(255,92,122,.12); }

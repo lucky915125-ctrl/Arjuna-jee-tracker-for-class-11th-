@@ -147,7 +147,7 @@
       '<div class="af-grid2">' +
         '<button class="af-tile" onclick="AF.caStart(null, 20)"><b>⚡ Speed Round</b><span>Tez aur sahi</span></button>' +
         '<button class="af-tile" onclick="AF.caStart(\'unit\', 8)"><b>📏 Unit Convert</b><span>m/s, kJ, kg, cm</span></button>' +
-        '<button class="af-tile dis" disabled><b>🕵️ Galti Pakdo</b><span>Jaldi</span></button>' +
+        '<button class="af-tile" onclick="AF.gpStart()"><b>🕵️ Galti Pakdo</b><span>Dusre ka solution me galat step</span></button>' +
         '<button class="af-tile dis" disabled><b>🏆 Duel</b><span>Jaldi</span></button>' +
       '</div>' +
       (d.rounds.length ? '<div class="af-section-label">Pichle rounds</div>' +
@@ -780,12 +780,16 @@
       if (caState) renderCalcQ(); else renderCalcHome();
     } else if (scr === 'autopilot') {
       renderAuto();
+    } else if (scr === 'qbank') {
+      if (window.QB && window.QB.render) window.QB.render();
     } else if (scr === 'report') {
       if (window.WR && window.WR.render) window.WR.render();
     } else if (scr === 'exam') {
       if (window.EM && window.EM.render) window.EM.render();
     } else if (scr === 'doubt') {
       if (window.DS && window.DS.render) window.DS.render();
+    } else if (scr === 'revision') {
+      if (window.RV && window.RV.render) window.RV.render();
     } else if (scr === 'focuslock') {
       if (window.FL && window.FL.render) window.FL.render();
     } else if (scr === 'testseries') {

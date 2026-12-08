@@ -67,7 +67,7 @@
         '<div><b class="g">' + focusScore() + '%</b><span>FOCUS SCORE</span></div>' +
         '<div><b>' + st.away + '</b><span>BAHAR GAYE</span></div>' +
         '<div><b class="gold">+' + xpFor(st.minsDone()) + '</b><span>XP MILEGA</span></div></div>' +
-      (cfg.lofi ? '<div class="fl-lofi"><button class="fl-play" data-fl="lofi">' + (st.lofi ? '❚❚' : '▶') + '</button><div><b>Rainy Night Lofi</b><small>' + (st.lofi ? 'Lo-fi chal raha hai' : 'Lo-fi ruka hai') + '</small></div></div>' : '') +
+      (cfg.lofi ? (function(){ var lo = window.arjunaLofi; var has = lo && lo.has(); var on = has && lo.playing(); return '<div class="fl-lofi"><button class="fl-play" data-fl="lofi">' + (on ? '❚❚' : '▶') + '</button><div><b>' + (has ? esc(lo.title()) : 'Lo-fi gaane abhi nahi hain') + '</b><small>' + (has ? (on ? 'Lo-fi chal raha hai' : 'Ruka hai · play dabao') : 'Lo-fi screen par gaane upload karo') + '</small></div></div>'; })() : '') +
       '<button class="fl-hold" id="fl-hold" data-fl="holdstart">Ruko? 3 sec dabake rakho</button>' +
       '<div class="fl-foot">Galti se na ruke, isliye dabake rakhna padta hai</div>';
   }
@@ -160,14 +160,18 @@
     var arr = log(); arr.push({ date: new Date().toLocaleDateString(), mins: mins, score: r.score, away: st.away, subject: cfg.sub });
     try { localStorage.setItem(KEY, JSON.stringify(arr.slice(-60))); } catch (e) {}
     if (typeof window.addXP === 'function' && r.xp > 0) window.addXP(r.xp);
-    FL.last = r; st = null; stopTick(); screen = 'result'; paint();
+    FL.last = r; st = null; stopTick(); screen = 'result';
+    try { if (window.arjunaLofi) window.arjunaLofi.pause(); } catch (e) {}
+    paint();
   }
 
   // away detection
   document.addEventListener('visibilitychange', function () {
     if (!st) return;
     if (document.hidden && screen === 'run' && !st.paused) {
-      st.away++; st.awayAt = Date.now(); pauseNow(); screen = 'away'; paint();
+      st.away++; st.awayAt = Date.now(); pauseNow(); screen = 'away';
+      try { st.lofiWas = window.arjunaLofi && window.arjunaLofi.playing(); if (window.arjunaLofi) window.arjunaLofi.pause(); } catch (e) {}
+      paint();
     }
     if (!document.hidden && screen === 'away') { paint(); }
   });
@@ -187,9 +191,13 @@
     if (a === 'mins') { cfg.mins = +v; paint(); }
     else if (a === 'custom') { var n = parseInt(prompt('Kitne minute?', cfg.custom), 10); if (n > 0 && n <= 240) { cfg.custom = n; cfg.mins = n; paint(); } }
     else if (a === 'dnd') { cfg.dnd = t.checked; }
-    else if (a === 'lofi') { if (screen === 'run' && st) { st.lofi = !st.lofi; paint(); } else { cfg.lofi = !cfg.lofi; paint(); } }
+    else if (a === 'lofi') {
+      var lo = window.arjunaLofi;
+      if (lo && lo.has()) { lo.toggle(); } else if (!(screen === 'run' && st)) { cfg.lofi = !cfg.lofi; }
+      paint();
+    }
     else if (a === 'start') { start(); }
-    else if (a === 'resume') { resumeNow(); screen = 'run'; startTick(); paint(); }
+    else if (a === 'resume') { resumeNow(); screen = 'run'; startTick(); if (st && st.lofiWas && window.arjunaLofi) window.arjunaLofi.play(); paint(); }
     else if (a === 'endearly') { st.stopped = true; finish(false); }
     else if (a === 'done') { screen = 'setup'; paint(); }
     else if (a === 'pin') { screen = 'pin'; paint(); }

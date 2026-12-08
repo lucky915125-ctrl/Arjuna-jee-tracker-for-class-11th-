@@ -1,0 +1,452 @@
+[
+ {
+  "id": 1,
+  "title": "Free fall: 20 m se girti gendh ka final speed",
+  "lines": [
+   "v² = u² + 2as   (vertical motion)",
+   "u = 0, a = −10 m/s² (neeche ki taraf), s = 20 m",
+   "v² = 0 + 2(10)(20) = 400",
+   "v = √400 = 20.0 m/s",
+   "Jawab: v ≈ 20.0 m/s"
+  ],
+  "wrong": 1,
+  "errType": "Sign galti",
+  "correct": "u = 0, a = +10 m/s² (neeche ki taraf), s = 20 m",
+  "sol": "u = 0, a = +10 m/s² (neeche ki taraf), s = 20 m"
+ },
+ {
+  "id": 2,
+  "title": "Free fall: 20 m se girti gendh ka final speed",
+  "lines": [
+   "v² = u² + 2as   (vertical motion)",
+   "u = 0, a = +10 m/s² (neeche ki taraf), s = 20 m",
+   "v² = 0 + 2(10)(20) = 402.0",
+   "v = √400 = 20.0 m/s",
+   "Jawab: v ≈ 20.0 m/s"
+  ],
+  "wrong": 2,
+  "errType": "Calculation",
+  "correct": "v² = 0 + 2(10)(20) = 400",
+  "sol": "v² = 0 + 2(10)(20) = 400"
+ },
+ {
+  "id": 3,
+  "title": "Free fall: 20 m se girti gendh ka final speed",
+  "lines": [
+   "v² = u² + 2as   (vertical motion)",
+   "u = 0, a = +10 m (neeche ki taraf), s = 20 m",
+   "v² = 0 + 2(10)(20) = 400",
+   "v = √400 = 20.0 m/s",
+   "Jawab: v ≈ 20.0 m/s"
+  ],
+  "wrong": 1,
+  "errType": "Unit",
+  "correct": "u = 0, a = +10 m/s² (neeche ki taraf), s = 20 m",
+  "sol": "u = 0, a = +10 m/s² (neeche ki taraf), s = 20 m"
+ },
+ {
+  "id": 4,
+  "title": "Free fall: 45 m se girti gendh ka final speed",
+  "lines": [
+   "v² = u² + 2as   (vertical motion)",
+   "u = 0, a = −10 m/s² (neeche ki taraf), s = 45 m",
+   "v² = 0 + 2(10)(45) = 900",
+   "v = √900 = 30.0 m/s",
+   "Jawab: v ≈ 30.0 m/s"
+  ],
+  "wrong": 1,
+  "errType": "Sign galti",
+  "correct": "u = 0, a = +10 m/s² (neeche ki taraf), s = 45 m",
+  "sol": "u = 0, a = +10 m/s² (neeche ki taraf), s = 45 m"
+ },
+ {
+  "id": 5,
+  "title": "Free fall: 45 m se girti gendh ka final speed",
+  "lines": [
+   "v² = u² + 2as   (vertical motion)",
+   "u = 0, a = +10 m/s² (neeche ki taraf), s = 45 m",
+   "v² = 0 + 2(10)(45) = 904.0",
+   "v = √900 = 30.0 m/s",
+   "Jawab: v ≈ 30.0 m/s"
+  ],
+  "wrong": 2,
+  "errType": "Calculation",
+  "correct": "v² = 0 + 2(10)(45) = 900",
+  "sol": "v² = 0 + 2(10)(45) = 900"
+ },
+ {
+  "id": 6,
+  "title": "Free fall: 45 m se girti gendh ka final speed",
+  "lines": [
+   "v² = u² + 2as   (vertical motion)",
+   "u = 0, a = +10 m (neeche ki taraf), s = 45 m",
+   "v² = 0 + 2(10)(45) = 900",
+   "v = √900 = 30.0 m/s",
+   "Jawab: v ≈ 30.0 m/s"
+  ],
+  "wrong": 1,
+  "errType": "Unit",
+  "correct": "u = 0, a = +10 m/s² (neeche ki taraf), s = 45 m",
+  "sol": "u = 0, a = +10 m/s² (neeche ki taraf), s = 45 m"
+ },
+ {
+  "id": 7,
+  "title": "Free fall: 80 m se girti gendh ka final speed",
+  "lines": [
+   "v² = u² + 2as   (vertical motion)",
+   "u = 0, a = −10 m/s² (neeche ki taraf), s = 80 m",
+   "v² = 0 + 2(10)(80) = 1600",
+   "v = √1600 = 40.0 m/s",
+   "Jawab: v ≈ 40.0 m/s"
+  ],
+  "wrong": 1,
+  "errType": "Sign galti",
+  "correct": "u = 0, a = +10 m/s² (neeche ki taraf), s = 80 m",
+  "sol": "u = 0, a = +10 m/s² (neeche ki taraf), s = 80 m"
+ },
+ {
+  "id": 8,
+  "title": "Free fall: 80 m se girti gendh ka final speed",
+  "lines": [
+   "v² = u² + 2as   (vertical motion)",
+   "u = 0, a = +10 m/s² (neeche ki taraf), s = 80 m",
+   "v² = 0 + 2(10)(80) = 1605.0",
+   "v = √1600 = 40.0 m/s",
+   "Jawab: v ≈ 40.0 m/s"
+  ],
+  "wrong": 2,
+  "errType": "Calculation",
+  "correct": "v² = 0 + 2(10)(80) = 1600",
+  "sol": "v² = 0 + 2(10)(80) = 1600"
+ },
+ {
+  "id": 9,
+  "title": "Free fall: 80 m se girti gendh ka final speed",
+  "lines": [
+   "v² = u² + 2as   (vertical motion)",
+   "u = 0, a = +10 m (neeche ki taraf), s = 80 m",
+   "v² = 0 + 2(10)(80) = 1600",
+   "v = √1600 = 40.0 m/s",
+   "Jawab: v ≈ 40.0 m/s"
+  ],
+  "wrong": 1,
+  "errType": "Unit",
+  "correct": "u = 0, a = +10 m/s² (neeche ki taraf), s = 80 m",
+  "sol": "u = 0, a = +10 m/s² (neeche ki taraf), s = 80 m"
+ },
+ {
+  "id": 10,
+  "title": "Free fall: 125 m se girti gendh ka final speed",
+  "lines": [
+   "v² = u² + 2as   (vertical motion)",
+   "u = 0, a = −10 m/s² (neeche ki taraf), s = 125 m",
+   "v² = 0 + 2(10)(125) = 2500",
+   "v = √2500 = 50.0 m/s",
+   "Jawab: v ≈ 50.0 m/s"
+  ],
+  "wrong": 1,
+  "errType": "Sign galti",
+  "correct": "u = 0, a = +10 m/s² (neeche ki taraf), s = 125 m",
+  "sol": "u = 0, a = +10 m/s² (neeche ki taraf), s = 125 m"
+ },
+ {
+  "id": 11,
+  "title": "Free fall: 125 m se girti gendh ka final speed",
+  "lines": [
+   "v² = u² + 2as   (vertical motion)",
+   "u = 0, a = +10 m/s² (neeche ki taraf), s = 125 m",
+   "v² = 0 + 2(10)(125) = 2504.0",
+   "v = √2500 = 50.0 m/s",
+   "Jawab: v ≈ 50.0 m/s"
+  ],
+  "wrong": 2,
+  "errType": "Calculation",
+  "correct": "v² = 0 + 2(10)(125) = 2500",
+  "sol": "v² = 0 + 2(10)(125) = 2500"
+ },
+ {
+  "id": 12,
+  "title": "Free fall: 125 m se girti gendh ka final speed",
+  "lines": [
+   "v² = u² + 2as   (vertical motion)",
+   "u = 0, a = +10 m (neeche ki taraf), s = 125 m",
+   "v² = 0 + 2(10)(125) = 2500",
+   "v = √2500 = 50.0 m/s",
+   "Jawab: v ≈ 50.0 m/s"
+  ],
+  "wrong": 1,
+  "errType": "Unit",
+  "correct": "u = 0, a = +10 m/s² (neeche ki taraf), s = 125 m",
+  "sol": "u = 0, a = +10 m/s² (neeche ki taraf), s = 125 m"
+ },
+ {
+  "id": 13,
+  "title": "Free fall: 180 m se girti gendh ka final speed",
+  "lines": [
+   "v² = u² + 2as   (vertical motion)",
+   "u = 0, a = −10 m/s² (neeche ki taraf), s = 180 m",
+   "v² = 0 + 2(10)(180) = 3600",
+   "v = √3600 = 60.0 m/s",
+   "Jawab: v ≈ 60.0 m/s"
+  ],
+  "wrong": 1,
+  "errType": "Sign galti",
+  "correct": "u = 0, a = +10 m/s² (neeche ki taraf), s = 180 m",
+  "sol": "u = 0, a = +10 m/s² (neeche ki taraf), s = 180 m"
+ },
+ {
+  "id": 14,
+  "title": "Free fall: 180 m se girti gendh ka final speed",
+  "lines": [
+   "v² = u² + 2as   (vertical motion)",
+   "u = 0, a = +10 m/s² (neeche ki taraf), s = 180 m",
+   "v² = 0 + 2(10)(180) = 3605.0",
+   "v = √3600 = 60.0 m/s",
+   "Jawab: v ≈ 60.0 m/s"
+  ],
+  "wrong": 2,
+  "errType": "Calculation",
+  "correct": "v² = 0 + 2(10)(180) = 3600",
+  "sol": "v² = 0 + 2(10)(180) = 3600"
+ },
+ {
+  "id": 15,
+  "title": "Free fall: 180 m se girti gendh ka final speed",
+  "lines": [
+   "v² = u² + 2as   (vertical motion)",
+   "u = 0, a = +10 m (neeche ki taraf), s = 180 m",
+   "v² = 0 + 2(10)(180) = 3600",
+   "v = √3600 = 60.0 m/s",
+   "Jawab: v ≈ 60.0 m/s"
+  ],
+  "wrong": 1,
+  "errType": "Unit",
+  "correct": "u = 0, a = +10 m/s² (neeche ki taraf), s = 180 m",
+  "sol": "u = 0, a = +10 m/s² (neeche ki taraf), s = 180 m"
+ },
+ {
+  "id": 16,
+  "title": "Friction se rukna: u = 10 m/s, μ = 0.5, kitni door?",
+  "lines": [
+   "Friction f = μN = μmg, to a = f/m = μg",
+   "a = 0.5 × 10 = 5.0 m/s² (rukne ki taraf)",
+   "0 = u² + 2as  (rukne tak)",
+   "s = u²/(2a) = 100/10.0 = 10.0 m",
+   "Jawab: 10.0 m"
+  ],
+  "wrong": 2,
+  "errType": "Sign galti",
+  "correct": "0 = u² − 2as  (rukne tak)",
+  "sol": "0 = u² − 2as  (rukne tak)"
+ },
+ {
+  "id": 17,
+  "title": "Friction se rukna: u = 10 m/s, μ = 0.5, kitni door?",
+  "lines": [
+   "Friction f = μN = μmg, to a = f/m = μg",
+   "a = 0.5 × 10 = 5.0 m/s² (rukne ki taraf)",
+   "0 = u² − 2as  (rukne tak)",
+   "s = u²/(2a) = 100/10.0 = 14.0 m",
+   "Jawab: 10.0 m"
+  ],
+  "wrong": 3,
+  "errType": "Calculation",
+  "correct": "s = u²/(2a) = 100/10.0 = 10.0 m",
+  "sol": "s = u²/(2a) = 100/10.0 = 10.0 m"
+ },
+ {
+  "id": 18,
+  "title": "Friction se rukna: u = 10 m/s, μ = 0.5, kitni door?",
+  "lines": [
+   "Friction f = μN = μmg, to a = f/m = μg",
+   "a = 0.5 × 10 = 5.0 m (rukne ki taraf)",
+   "0 = u² − 2as  (rukne tak)",
+   "s = u²/(2a) = 100/10.0 = 10.0 m",
+   "Jawab: 10.0 m"
+  ],
+  "wrong": 1,
+  "errType": "Unit",
+  "correct": "a = 0.5 × 10 = 5.0 m/s² (rukne ki taraf)",
+  "sol": "a = 0.5 × 10 = 5.0 m/s² (rukne ki taraf)"
+ },
+ {
+  "id": 19,
+  "title": "Friction se rukna: u = 15 m/s, μ = 0.5, kitni door?",
+  "lines": [
+   "Friction f = μN = μmg, to a = f/m = μg",
+   "a = 0.5 × 10 = 5.0 m/s² (rukne ki taraf)",
+   "0 = u² + 2as  (rukne tak)",
+   "s = u²/(2a) = 225/10.0 = 22.5 m",
+   "Jawab: 22.5 m"
+  ],
+  "wrong": 2,
+  "errType": "Sign galti",
+  "correct": "0 = u² − 2as  (rukne tak)",
+  "sol": "0 = u² − 2as  (rukne tak)"
+ },
+ {
+  "id": 20,
+  "title": "Friction se rukna: u = 15 m/s, μ = 0.5, kitni door?",
+  "lines": [
+   "Friction f = μN = μmg, to a = f/m = μg",
+   "a = 0.5 × 10 = 5.0 m/s² (rukne ki taraf)",
+   "0 = u² − 2as  (rukne tak)",
+   "s = u²/(2a) = 225/10.0 = 26.5 m",
+   "Jawab: 22.5 m"
+  ],
+  "wrong": 3,
+  "errType": "Calculation",
+  "correct": "s = u²/(2a) = 225/10.0 = 22.5 m",
+  "sol": "s = u²/(2a) = 225/10.0 = 22.5 m"
+ },
+ {
+  "id": 21,
+  "title": "Friction se rukna: u = 15 m/s, μ = 0.5, kitni door?",
+  "lines": [
+   "Friction f = μN = μmg, to a = f/m = μg",
+   "a = 0.5 × 10 = 5.0 m (rukne ki taraf)",
+   "0 = u² − 2as  (rukne tak)",
+   "s = u²/(2a) = 225/10.0 = 22.5 m",
+   "Jawab: 22.5 m"
+  ],
+  "wrong": 1,
+  "errType": "Unit",
+  "correct": "a = 0.5 × 10 = 5.0 m/s² (rukne ki taraf)",
+  "sol": "a = 0.5 × 10 = 5.0 m/s² (rukne ki taraf)"
+ },
+ {
+  "id": 22,
+  "title": "Friction se rukna: u = 20 m/s, μ = 0.4, kitni door?",
+  "lines": [
+   "Friction f = μN = μmg, to a = f/m = μg",
+   "a = 0.4 × 10 = 4.0 m/s² (rukne ki taraf)",
+   "0 = u² + 2as  (rukne tak)",
+   "s = u²/(2a) = 400/8.0 = 50.0 m",
+   "Jawab: 50.0 m"
+  ],
+  "wrong": 2,
+  "errType": "Sign galti",
+  "correct": "0 = u² − 2as  (rukne tak)",
+  "sol": "0 = u² − 2as  (rukne tak)"
+ },
+ {
+  "id": 23,
+  "title": "Friction se rukna: u = 20 m/s, μ = 0.4, kitni door?",
+  "lines": [
+   "Friction f = μN = μmg, to a = f/m = μg",
+   "a = 0.4 × 10 = 4.0 m/s² (rukne ki taraf)",
+   "0 = u² − 2as  (rukne tak)",
+   "s = u²/(2a) = 400/8.0 = 52.0 m",
+   "Jawab: 50.0 m"
+  ],
+  "wrong": 3,
+  "errType": "Calculation",
+  "correct": "s = u²/(2a) = 400/8.0 = 50.0 m",
+  "sol": "s = u²/(2a) = 400/8.0 = 50.0 m"
+ },
+ {
+  "id": 24,
+  "title": "Friction se rukna: u = 20 m/s, μ = 0.4, kitni door?",
+  "lines": [
+   "Friction f = μN = μmg, to a = f/m = μg",
+   "a = 0.4 × 10 = 4.0 m (rukne ki taraf)",
+   "0 = u² − 2as  (rukne tak)",
+   "s = u²/(2a) = 400/8.0 = 50.0 m",
+   "Jawab: 50.0 m"
+  ],
+  "wrong": 1,
+  "errType": "Unit",
+  "correct": "a = 0.4 × 10 = 4.0 m/s² (rukne ki taraf)",
+  "sol": "a = 0.4 × 10 = 4.0 m/s² (rukne ki taraf)"
+ },
+ {
+  "id": 25,
+  "title": "Friction se rukna: u = 12 m/s, μ = 0.25, kitni door?",
+  "lines": [
+   "Friction f = μN = μmg, to a = f/m = μg",
+   "a = 0.25 × 10 = 2.5 m/s² (rukne ki taraf)",
+   "0 = u² + 2as  (rukne tak)",
+   "s = u²/(2a) = 144/5.0 = 28.8 m",
+   "Jawab: 28.8 m"
+  ],
+  "wrong": 2,
+  "errType": "Sign galti",
+  "correct": "0 = u² − 2as  (rukne tak)",
+  "sol": "0 = u² − 2as  (rukne tak)"
+ },
+ {
+  "id": 26,
+  "title": "Friction se rukna: u = 12 m/s, μ = 0.25, kitni door?",
+  "lines": [
+   "Friction f = μN = μmg, to a = f/m = μg",
+   "a = 0.25 × 10 = 2.5 m/s² (rukne ki taraf)",
+   "0 = u² − 2as  (rukne tak)",
+   "s = u²/(2a) = 144/5.0 = 32.8 m",
+   "Jawab: 28.8 m"
+  ],
+  "wrong": 3,
+  "errType": "Calculation",
+  "correct": "s = u²/(2a) = 144/5.0 = 28.8 m",
+  "sol": "s = u²/(2a) = 144/5.0 = 28.8 m"
+ },
+ {
+  "id": 27,
+  "title": "Friction se rukna: u = 12 m/s, μ = 0.25, kitni door?",
+  "lines": [
+   "Friction f = μN = μmg, to a = f/m = μg",
+   "a = 0.25 × 10 = 2.5 m (rukne ki taraf)",
+   "0 = u² − 2as  (rukne tak)",
+   "s = u²/(2a) = 144/5.0 = 28.8 m",
+   "Jawab: 28.8 m"
+  ],
+  "wrong": 1,
+  "errType": "Unit",
+  "correct": "a = 0.25 × 10 = 2.5 m/s² (rukne ki taraf)",
+  "sol": "a = 0.25 × 10 = 2.5 m/s² (rukne ki taraf)"
+ },
+ {
+  "id": 28,
+  "title": "Friction se rukna: u = 16 m/s, μ = 0.5, kitni door?",
+  "lines": [
+   "Friction f = μN = μmg, to a = f/m = μg",
+   "a = 0.5 × 10 = 5.0 m/s² (rukne ki taraf)",
+   "0 = u² + 2as  (rukne tak)",
+   "s = u²/(2a) = 256/10.0 = 25.6 m",
+   "Jawab: 25.6 m"
+  ],
+  "wrong": 2,
+  "errType": "Sign galti",
+  "correct": "0 = u² − 2as  (rukne tak)",
+  "sol": "0 = u² − 2as  (rukne tak)"
+ },
+ {
+  "id": 29,
+  "title": "Friction se rukna: u = 16 m/s, μ = 0.5, kitni door?",
+  "lines": [
+   "Friction f = μN = μmg, to a = f/m = μg",
+   "a = 0.5 × 10 = 5.0 m/s² (rukne ki taraf)",
+   "0 = u² − 2as  (rukne tak)",
+   "s = u²/(2a) = 256/10.0 = 30.6 m",
+   "Jawab: 25.6 m"
+  ],
+  "wrong": 3,
+  "errType": "Calculation",
+  "correct": "s = u²/(2a) = 256/10.0 = 25.6 m",
+  "sol": "s = u²/(2a) = 256/10.0 = 25.6 m"
+ },
+ {
+  "id": 30,
+  "title": "Friction se rukna: u = 16 m/s, μ = 0.5, kitni door?",
+  "lines": [
+   "Friction f = μN = μmg, to a = f/m = μg",
+   "a = 0.5 × 10 = 5.0 m (rukne ki taraf)",
+   "0 = u² − 2as  (rukne tak)",
+   "s = u²/(2a) = 256/10.0 = 25.6 m",
+   "Jawab: 25.6 m"
+  ],
+  "wrong": 1,
+  "errType": "Unit",
+  "correct": "a = 0.5 × 10 = 5.0 m/s² (rukne ki taraf)",
+  "sol": "a = 0.5 × 10 = 5.0 m/s² (rukne ki taraf)"
+ }
+]

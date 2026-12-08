@@ -1,0 +1,40 @@
+/* Light (dhanush / paper) theme: naye screens ke cards light, text navy. Sirf #ar2.dh par. */
+#ar2.dh :is(#af-calc-body,#fl-body,#wr-body,#em-body,#ds-body,#qb-body,#gp-body) * { color:#14213d; }
+#ar2.dh :is(#af-calc-body,#fl-body,#wr-body,#em-body,#ds-body,#qb-body) :is(.af-card,.af-tile,.af-key,.af-step,.af-answer,.af-qbox,.af-pill,.af-ghost,.af-x,.af-row,
+  .af-check,.af-pick,.af-subcard,.af-weak,.af-tab,.af-pal,.af-opt,.af-pdf,.af-file,
+  .fl-card,.fl-lvl,.fl-chip,.fl-sel,.fl-stats > div,.fl-lofi,.fl-ico,.fl-i,.fl-tg,.fl-ghost,.fl-hold,.fl-step,
+  .em-date,.em-tab,.em-card,.em-tg,.em-warn,
+  .wr-card,.wr-grid > div,.wr-ghost,.wr-tg,
+  .ds-drop,.ds-q,.ds-chip,.ds-card,.ds-ico,
+  .qb-tab,.qb-chap,.qb-lvl,.qb-q,.qb-mark,.qb-tp,
+  select,input,textarea) {
+  background:#fffdf7 !important; border-color:rgba(20,33,61,.18) !important; box-shadow:none;
+}
+#ar2.dh :is(#af-calc-body,#fl-body,#wr-body,#em-body,#ds-body,#qb-body) :is(.af-drill,.wr-card,.em-card,.fl-lvl.on,.af-feedback.ok) { background:#fff3e3 !important; }
+#ar2.dh :is(#af-calc-body,#fl-body,#wr-body,#em-body,#ds-body,#qb-body) :is(.af-feedback.bad,.fl-hold) { background:#ffe6eb !important; }
+#ar2.dh #fl-body .fl-lvl.dis, #ar2.dh #fl-body .fl-lvl.dis * { opacity:.55 !important; }
+/* gradient buttons: text dark rahe */
+#ar2.dh :is(.af-btn,.fl-btn,.wr-btn,.ds-main,.em-tab.on,.fl-chip.on,.qb-tab.on,.qb-lvl.on,.af-tab.on,.af-pill.on,.grad-btn) {
+  background:linear-gradient(90deg,#2ee6a6,#4f8cff) !important; color:#04121a !important; border:0 !important;
+}
+/* accent text: readable teal-dark on light */
+#ar2.dh :is(#af-calc-body,#fl-body,#wr-body,#em-body) :is(.g,.af-bar-row b,.em-tg b,.wr-grid .g,.fl-tag.g) { color:#0a8f68 !important; }
+#ar2.dh :is(#af-calc-body,#fl-body,#wr-body,#em-body) :is(.y,.fl-tag.y) { color:#9a6a00 !important; }
+#ar2.dh :is(#af-calc-body,#fl-body,#wr-body,#em-body) :is(.r) { color:#c2294a !important; }
+#ar2.dh :is(#af-calc-body,#fl-body,#wr-body,#em-body,#ds-body,#qb-body) :is(.af-sub,.af-note,.af-meta,.em-sub,.wr-sub,.fl-sub,.fl-note,.ds-sub,.qb-sub,.wr-note,.em-small,.fl-cap,.fl-foot,.fl-stats span,.wr-grid span,.em-lbl,.wr-lbl,.af-section-label,.fl-lbl,.ds-lbl,.qb-count) { color:#5b6276 !important; }
+/* keypad digits / chips readable */
+#ar2.dh #af-calc-body .af-key { font-weight:800; font-size:20px; }
+/* Calc hub select */
+#ar2.dh #af-calc-body select, #ar2.dh #af-calc-body option { background:#fffdf7; color:#14213d; }
+/* Focus lock ring & timer stay readable */
+#ar2.dh #fl-body .fl-time { color:#14213d !important; }
+#ar2.dh #fl-body .fl-ring circle:nth-child(1) { stroke:rgba(20,33,61,.12); }
+/* higher specificity: active/gradient buttons light theme me bhi gradient rahen */
+#ar2.dh :is(#af-calc-body,#fl-body,#wr-body,#em-body,#ds-body,#qb-body) :is(.af-btn,.fl-btn,.wr-btn,.ds-main,.em-tab.on,.fl-chip.on,.qb-tab.on,.qb-lvl.on,.af-tab.on,.af-pill.on,.grad-btn) {
+  background:linear-gradient(90deg,#2ee6a6,#4f8cff) !important; color:#04121a !important; border:0 !important;
+}
+/* dropdowns / date inputs readable */
+#ar2.dh :is(#af-calc-body,#fl-body,#wr-body,#em-body) :is(select,input[type=date],input[type=number]) {
+  background:#fffdf7 !important; color:#14213d !important; font-weight:700 !important; -webkit-text-fill-color:#14213d;
+}
+#ar2.dh :is(#af-calc-body,#fl-body,#wr-body,#em-body) select option { color:#14213d; background:#fffdf7; }
