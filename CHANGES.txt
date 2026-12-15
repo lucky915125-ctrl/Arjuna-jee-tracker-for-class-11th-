@@ -1,0 +1,32 @@
+ARJUNA UPDATE: kya badla (Hinglish)
+===================================
+1) LEADERBOARD + STREAK + HAFTE KE GHANTE   (naya file: progress-fix.js, badla: leaderboard.js)
+   - Din streak ab asli hai: jis din koi planner task poora kiya ya focus timer chalaya, wo din gina jata hai.
+     Din miss hua to streak 0 se shuru. Manual check-in ab zaroori nahi.
+   - Hafte ke ghante: planner ke poore kiye tasks + focus timer ke din-wise minutes (pehle ye hamesha 0 rehte the).
+   - Login karte hi leaderboard mein naam publish hota hai (pehle 6 second + sirf badlav par). Ab har progress badlav par bhi.
+   - Naam khaali ho to Google/email naam use hota hai.
+   - ZAROORI: Firebase Console > Firestore > Rules mein ye hona chahiye, warna dusre students nahi dikhenge:
+       match /leaderboard/{uid} {
+         allow read: if request.auth != null;
+         allow write: if request.auth != null && request.auth.uid == uid;
+       }
+2) HOME KA QUESTIONS WIDGET   (ui2.js)
+   - Ab "Hafte ke Qs" dikhata hai. Har Monday 0 se shuru, aur tabhi badhta hai jab is hafte questions jode ho.
+3) SCHOOL / HOLIDAY PLANNER   (ui2.js)
+   - Planner ke upar "School" button. Har din School ya Holiday chuno, school ka time (jaise 8:00 se 2:30) daalo.
+   - "Mon-Sat har hafte school (automatic)" ON karo to roz poochna nahi padega.
+   - School ke time par koi kaam/backlog nahi lagta, sirf uske baad. Holiday par zyada backlog rakha jata hai.
+   - Backlog ka Catch-up plan ab in sab ko dekhkar poore hafte (3/5/7/10 din) mein baantta hai.
+   - Pehli baar Catch-up kholne par school timing poochta hai (skip ka button bhi hai).
+4) NOTIFICATION CENTER   (naya: notif-center.js, notif-center.css, badla: ui2.js, sw.js)
+   - Home ke upar bell. Har notification (app ki ya server push) date-wise (Aaj, Kal, tareekh) save hoti hai.
+   - Padhi hui/na padhi hui ka nishaan, badge count, Clear button.
+5) LECTURE KE DAURAN NOTIFICATIONS   (naya: lecture-alerts.js, badla: supabase-push.js)
+   - Lecture-category task jiska time laga ho, uske chalte kam se kam 4 notifications (40 min+ lecture mein 5).
+   - Server push se schedule hote hain, isliye app band ho tab bhi aate hain. Poora kar diya to ruk jate hain.
+Deploy: purani files ki jagah ye sab files upload karo (naye files bhi) aur site dobara deploy karo.
+Notification ke liye phone mein ek baar Notification Allow karna zaroori hai.
+
+6) AI MEIN PHOTO SE SOLUTION + AI LOCK   (naye: ai-guard.js, ai-image.css, AI_LOCK.txt; badla: ui2.js, sw.js, index.html)
+   - Arjuna AI mein photo attach karke step by step solution. Details aur lock ke steps: AI_LOCK.txt padho.

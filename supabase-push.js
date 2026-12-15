@@ -79,6 +79,7 @@
             title: 'Arjuna JEE', body: sub2 + name + ' ' + p[2], url: './?go=todo', sent: false });
         });
       });
+      try { if (window.arjunaLectureRows) rows = rows.concat(window.arjunaLectureRows(endpoint, now)); } catch (e) {}
       if (rows.length) await upsert('reminders', rows, 'id');
     } catch (e) { /* silent: app hamesha chalti rahe */ }
   }

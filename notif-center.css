@@ -1,0 +1,22 @@
+.arbell,#ar2 .arbell{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.12);color:inherit;display:grid;place-items:center;flex:none;cursor:pointer;padding:0}
+.arbell:active{transform:scale(.92)}
+.arbell .n{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff3b54;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 2px rgba(10,12,24,.9)}
+.arbell .n[hidden]{display:none}
+#arNt{position:fixed;inset:0;z-index:99998;background:#0b0e1a;color:#eef1ff;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .35s cubic-bezier(.22,1,.36,1);font-family:inherit}
+#arNt.on{transform:none}
+#arNt.dh{background:#f6f3ec;color:#12202e}
+#arNt .ntH{display:flex;align-items:center;gap:10px;padding:max(env(safe-area-inset-top),14px) 14px 12px;border-bottom:1px solid rgba(128,128,128,.25)}
+#arNt .ntH b{flex:1;font-size:18px}
+#arNt .ntH button{background:rgba(128,128,128,.16);border:0;color:inherit;border-radius:12px;height:38px;min-width:38px;padding:0 12px;font-size:14px}
+#arNtBody{flex:1;overflow-y:auto;padding:6px 14px 40px}
+#arNt .ntD{font-size:12.5px;letter-spacing:.5px;color:#ff7c8c;margin:18px 4px 8px;font-weight:600;text-transform:uppercase}
+#arNt .ntI{border:1px solid rgba(128,128,128,.25);background:rgba(128,128,128,.09);border-radius:16px;padding:11px 14px;margin-bottom:8px}
+#arNt .ntI.un{border-color:#ff3b54;background:rgba(255,59,84,.1)}
+#arNt .ntT{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+#arNt .ntT b{font-size:15px}#arNt .ntT time{font-size:12px;opacity:.6;white-space:nowrap}
+#arNt .ntI p{margin:5px 0 0;font-size:13.5px;line-height:1.45;opacity:.85}
+#arNt .ntE{text-align:center;margin-top:90px;opacity:.7;line-height:1.7}
+#arToast{position:fixed;left:12px;right:12px;top:max(env(safe-area-inset-top),10px);z-index:99999;background:rgba(16,18,34,.96);color:#fff;border:1px solid rgba(255,59,84,.6);border-radius:16px;padding:11px 14px;transform:translateY(-140%);transition:transform .4s cubic-bezier(.22,1,.36,1);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#arToast.on{transform:none}#arToast b{display:block;font-size:14.5px}#arToast span{font-size:13px;opacity:.85}
+#ar2 .arbell{width:40px;height:40px;border-radius:50%;border:1px solid rgba(128,128,128,.4);background:rgba(255,255,255,.08);color:inherit;display:grid;place-items:center;padding:0;margin:0}
+#ar2.dh .arbell{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.18)}

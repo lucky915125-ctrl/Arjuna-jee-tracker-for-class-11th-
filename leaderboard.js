@@ -5,9 +5,12 @@
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function wk() { var x = new Date(), t = new Date(Date.UTC(x.getFullYear(), x.getMonth(), x.getDate())), n = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - n); var y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return t.getUTCFullYear() + '-W' + Math.ceil(((t - y) / 864e5 + 1) / 7); }
     function stats() {
-        var g = J('arjunaHUD_gamification', {}), sh = J('arjunaHUD_studyHours', {}), f = J('arjunaHUD_focus', {}), xp = +g.xp || 0;
-        var hw = Object.keys(sh).reduce(function (s, k) { return s + (+sh[k] || 0); }, 0);
-        return { name: (localStorage.getItem('arjunaStudentName') || 'Student').trim().slice(0, 30), xp: xp, level: Math.floor(xp / (window.LVL_XP || 5000)) + 1, streak: +g.streak || 0, hoursWeek: Math.round(hw * 10) / 10, focusHours: Math.round((+f.minutes || 0) / 6) / 10, week: wk(), updatedAt: Date.now() };
+        var g = J('arjunaHUD_gamification', {}), xp = +g.xp || 0, P = window.arjunaProgress || null;
+        var hw = 0, streak = +g.streak || 0, ft = 0;
+        try { if (P) { P.apply && 0; hw = P.weekHours(); streak = P.streak(); ft = P.focusHoursWeek(); } } catch (e) {}
+        if (!P) { var f = J('arjunaHUD_focus', {}); ft = Math.round((+f.minutes || 0) / 6) / 10; }
+        var u = user(), nm = (localStorage.getItem('arjunaStudentName') || (u && (u.displayName || (u.email || '').split('@')[0])) || 'Student').trim().slice(0, 30);
+        return { name: nm, xp: xp, level: Math.floor(xp / (window.LVL_XP || 5000)) + 1, streak: streak, hoursWeek: hw, focusHours: ft, week: wk(), updatedAt: Date.now() };
     }
     function user() { try { return window.firebase && firebase.auth && firebase.auth().currentUser; } catch (e) { return null; } }
     function fdb() { if (db) return db; try { if (!firebase.apps.length && window.ARJUNA_FB_CFG) firebase.initializeApp(window.ARJUNA_FB_CFG); db = firebase.firestore(); } catch (e) {} return db; }
@@ -60,7 +63,14 @@
         w.imlb = 1; window.updateLeaderboardTabView = w;
         if (typeof window.openXpLeaderboardModal === 'function') window.openXpLeaderboardModal = function () { if (window.switchTab) window.switchTab('leaderboard'); };
     }
-    function boot() { hook(); setTimeout(hook, 800); setTimeout(hook, 2500); setTimeout(function () { publish(true); }, 6000); setInterval(function () { publish(false); }, 180000); }
+    var pubT = null; function pubSoon(f) { clearTimeout(pubT); pubT = setTimeout(function () { publish(!!f); }, 1500); }
+    function authHook() { try { var f = fdb(); if (!f || !firebase.auth) return; firebase.auth().onAuthStateChanged(function (u) { if (u) { pubSoon(true); subscribe(); } }); } catch (e) {} }
+    function boot() {
+        hook(); setTimeout(hook, 800); setTimeout(hook, 2500); authHook(); setTimeout(authHook, 2000);
+        setTimeout(function () { publish(true); }, 4000); setInterval(function () { publish(false); }, 60000);
+        window.addEventListener('arjuna:progress', function () { pubSoon(false); });
+        window.lbPublish = publish;
+    }
     addEventListener('load', boot); if (document.readyState === 'complete') boot();
     document.addEventListener('visibilitychange', function () { if (document.hidden) publish(false); });
 })();

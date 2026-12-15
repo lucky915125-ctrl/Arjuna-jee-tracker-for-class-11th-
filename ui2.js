@@ -45,6 +45,13 @@
     Object.keys(p).forEach(function (k) { q += +p[k].questionsDone || 0; l += +p[k].doneLec || 0; });
     return { q: q, l: l };
   }
+  /* Is hafte ke questions: har Monday naya hisaab. Jab tak is hafte koi question nahi joda, 0 dikhega. */
+  function weekQ() {
+    var q = totals().q, mon = weekOf(today(), 0)[0], w = J('arjuna_q_week', null);
+    if (!w || w.week !== mon || typeof w.base !== 'number') { w = { week: mon, base: q }; localStorage.setItem('arjuna_q_week', JSON.stringify(w)); }
+    if (q < w.base) { w.base = q; localStorage.setItem('arjuna_q_week', JSON.stringify(w)); }
+    return q - w.base;
+  }
   function subPct(s) {
     var n = sd()[s] || [], t = 0; if (!n.length) return 0;
     n.forEach(function (c, i) { t += mastery(s, i); }); return Math.round(t / n.length);
@@ -97,11 +104,11 @@
       return '<button class="sq ' + SC[s] + '" data-a="chap" data-s="' + s + '" data-i="' + i + '"><b>' + NAME[s] + '</b><span class="pc ' + SC[s] + '">' + p + '%</span><div class="bar"><i class="bg' + SC[s] + '" style="width:' + p + '%"></i></div><small>' + esc(c ? c.name : '-') + '</small></button>';
     }).join('');
     var Q = [['focus', '⏱️', 'Focus'], ['lofi', '🎧', 'Lo-fi'], ['rewards', '🎁', 'Rewards'], ['more', '⋯', 'Aur']];
-    return '<div class="hello"><div class="av">' + esc(nm().charAt(0).toUpperCase()) + '</div><div class="sp"><span>' + greet() + '</span><b>' + esc(nm().split(' ')[0]) + '</b></div><button class="chip xp" data-a="go" data-v="rewards">🏹 ' + R.coins + '</button><button class="chip st" data-a="go" data-v="progress">🔥 ' + streakN() + '</button></div>' +
+    return '<div class="hello"><div class="av">' + esc(nm().charAt(0).toUpperCase()) + '</div><div class="sp"><span>' + greet() + '</span><b>' + esc(nm().split(' ')[0]) + '</b></div>' + (window.arjunaNotif ? window.arjunaNotif.bell() : '') + '<button class="chip xp" data-a="go" data-v="rewards">🏹 ' + R.coins + '</button><button class="chip st" data-a="go" data-v="progress">🔥 ' + streakN() + '</button></div>' +
       '<div class="card hero2"><div class="glow"></div><div class="hl"><div class="lbl">Aaj ka mission</div><h2>' + mission + '</h2><button class="btn" data-a="go" data-v="plan">Plan dekho →</button><div class="jee">🎯 JEE Main 2028 · <b>' + days + '</b> din baaki</div></div>' + ring(pct, 118, 12, '#2f7bff', '<b>' + dn + '/' + tk.length + '</b><small>aaj</small>') + '</div>' +
       (nxt ? '<button class="card nextup" data-a="go" data-v="plan"><span class="dot ' + SC[tsub(nxt)] + '"></span><div><span class="lbl">Agla kaam</span><b>' + esc(nxt.chap || nxt.text) + '</b></div><span class="tm">' + (nxt.time ? t12(String(nxt.time).split('-')[0]) : '→') + '</span></button>' : '') +
       questStrip() + '<div class="qa">' + Q.map(function (q) { return '<button data-a="go" data-v="' + q[0] + '"><span>' + q[1] + '</span>' + q[2] + '</button>'; }).join('') + '</div>' +
-      '<div class="two"><button class="card" style="text-align:left;color:inherit" data-a="go" data-v="practice"><div class="lbl">Questions</div><div class="big">' + t.q + '</div><div class="bars">' + wk.slice(0, 6).map(function (h) { return '<i style="height:' + Math.max(12, h / mx * 100) + '%"></i>'; }).join('') + '</div></button><button class="card" style="text-align:left;color:inherit" data-a="go" data-v="progress"><div class="lbl">Is hafte</div><div class="big">' + (Math.round(wk.reduce(function (a, b) { return a + b; }, 0) * 10) / 10) + '<small style="font-size:16px"> h</small></div><div class="bars">' + wk.slice(0, 6).map(function (h) { return '<i style="height:' + Math.max(12, h / mx * 100) + '%"></i>'; }).join('') + '</div></button></div>' +
+      '<div class="two"><button class="card" style="text-align:left;color:inherit" data-a="go" data-v="practice"><div class="lbl">Hafte ke Qs</div><div class="big">' + weekQ() + '</div><div class="bars">' + wk.slice(0, 6).map(function (h) { return '<i style="height:' + Math.max(12, h / mx * 100) + '%"></i>'; }).join('') + '</div></button><button class="card" style="text-align:left;color:inherit" data-a="go" data-v="progress"><div class="lbl">Is hafte</div><div class="big">' + (Math.round(wk.reduce(function (a, b) { return a + b; }, 0) * 10) / 10) + '<small style="font-size:16px"> h</small></div><div class="bars">' + wk.slice(0, 6).map(function (h) { return '<i style="height:' + Math.max(12, h / mx * 100) + '%"></i>'; }).join('') + '</div></button></div>' +
       '<h3>Study squad</h3><div class="squad">' + squad + '</div>';
   }
   function plan() {
@@ -170,9 +177,10 @@
   function ai() {
     var q = ['Aaj ka plan batao', 'Backlog kitna hai?', 'Formula batao'];
     var showQ = !S.chat.length;
-    return '<div class="top"><div><h1>Arjuna AI</h1></div></div><div class="orb"></div><div class="msgs">' + S.chat.map(function (m) { return '<div class="m ' + (m[0] === 'u' ? 'u' : '') + '">' + esc(m[1]) + '</div>'; }).join('') + (S.aiBusy ? '<div class="m">AI soch raha hai…</div>' : '') + '</div>' +
+    return '<div class="top"><div><h1>Arjuna AI</h1></div></div><div class="orb"></div><div class="msgs">' + S.chat.map(function (m) { return '<div class="m ' + (m[0] === 'u' ? 'u' : '') + '">' + (m[2] ? '<img class="aim" src="' + m[2] + '" alt="">' : '') + esc(m[1]) + '</div>'; }).join('') + (S.aiBusy ? '<div class="m">AI soch raha hai…</div>' : '') + '</div>' +
       (showQ ? '<div class="qs" id="ar2qs">' + q.map(function (x) { return '<button data-a="ask" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div>' : '') +
-      '<div class="inp"><input id="ar2q" placeholder="Arjuna AI bolo..." autocomplete="off"><button data-a="send" aria-label="Bhejo">➤</button></div>';
+      (S.aiImg ? '<div class="aiprev"><img src="' + S.aiImg.url + '" alt=""><button data-a="aiclr" aria-label="Photo hatao">✕</button></div>' : '') +
+      '<div class="inp"><button class="att" data-a="aiatt" aria-label="Photo jodo">📎</button><input id="ar2q" placeholder="' + (S.aiImg ? 'Photo ka sawal likho (ya seedha bhejo)' : 'Arjuna AI bolo...') + '" autocomplete="off"><button data-a="send" aria-label="Bhejo">➤</button></div><input type="file" id="ar2img" accept="image/*" hidden>';
   }
   function chapter() {
     var c = (sd()[S.cs] || [])[S.cx]; if (!c) return '<div class="empty">Chapter nahi mila.</div>';
@@ -646,8 +654,34 @@
     for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('arjuna_tasks_') === 0) { var d = k.slice(13); if (d >= lo && d <= hi) { try { all = all.concat(JSON.parse(localStorage.getItem(k)) || []); } catch (e) {} } } }
     try { localStorage.setItem('arjunaHUD_tasks', JSON.stringify(all)); localStorage.setItem('arjunaHUD_todo', JSON.stringify(all)); } catch (e) {}
   }
+  /* ---- School / Holiday: din ka type aur school ka time ---- */
+  function dtMap() { return J('arjuna_daytypes', {}); }
+  function dtDef() { return J('arjuna_school_default', null); }
+  function dtMin(x) { var m = /(\d{1,2}):(\d{2})/.exec(x || ''); return m ? +m[1] * 60 + +m[2] : null; }
+  function dtGet(d) {
+    var df = dtDef() || {}, m = dtMap()[d];
+    if (m && m.type) return { type: m.type, from: m.from || df.from || '08:00', to: m.to || df.to || '14:30', set: true };
+    if (df.on && (df.days || [1, 2, 3, 4, 5, 6]).indexOf(dow(d)) > -1) return { type: 'school', from: df.from || '08:00', to: df.to || '14:30', set: false };
+    return { type: '', set: false };
+  }
+  function dtSlot(d) { var t = dtGet(d); if (t.type !== 'school') return null; var a = dtMin(t.from), b = dtMin(t.to); return a != null && b != null && b > a ? [a, b] : null; }
+  function dtSet(d, type) {
+    var m = dtMap(), df = dtDef() || {};
+    if (!type) delete m[d]; else m[d] = { type: type, from: (m[d] && m[d].from) || df.from || '08:00', to: (m[d] && m[d].to) || df.to || '14:30' };
+    localStorage.setItem('arjuna_daytypes', JSON.stringify(m));
+  }
+  function dtConfigured() { var m = dtMap(), df = dtDef(); return !!(df && df.on) || localStorage.getItem('arjuna_dt_skip') === '1' || weekOf(today(), 0).some(function (d) { return m[d]; }); }
+  function dtTag(d) { var t = dtGet(d); return t.type === 'school' ? ' · 🏫 ' + t12(t.from) + '–' + t12(t.to) : t.type === 'holiday' ? ' · 🌴 Holiday' : ''; }
+  function dtChange(e) {
+    var t = e.target; if (!t) return false;
+    if (t.classList && t.classList.contains('dtin')) { var m = dtMap(), d = t.dataset.d; m[d] = m[d] || { type: 'school' }; m[d][t.dataset.k] = t.value; localStorage.setItem('arjuna_daytypes', JSON.stringify(m)); return true; }
+    if (t.id === 'dtDf' || t.id === 'dtDt') { var df = dtDef() || { on: false, days: [1, 2, 3, 4, 5, 6] }; df.from = document.getElementById('dtDf').value || df.from || '08:00'; df.to = document.getElementById('dtDt').value || df.to || '14:30'; localStorage.setItem('arjuna_school_default', JSON.stringify(df)); return true; }
+    return false;
+  }
+  function cuWeight(d) { var t = dtGet(d); return t.type === 'holiday' ? 1.6 : t.type === 'school' ? 0.7 : 1; }
   function gaps(d, from) {
-    var tk = tasksOn(d).map(slot).filter(Boolean).sort(function (a, b) { return a[0] - b[0]; }), cur = Math.max(360, from || 0), e = 1350, g = [];
+    var tk = tasksOn(d).map(slot).filter(Boolean), sc = dtSlot(d); if (sc) tk.push(sc); tk.sort(function (a, b) { return a[0] - b[0]; });
+    var cur = Math.max(360, from || 0), e = 1350, g = [];
     tk.forEach(function (x) { if (x[1] <= cur) return; if (x[0] > cur) g.push([cur, Math.min(x[0], e)]); cur = Math.max(cur, x[1]); });
     if (cur < e) g.push([cur, e]); return g.filter(function (x) { return x[1] - x[0] >= 30; });
   }
@@ -745,8 +779,8 @@
 
   function plannerV() {
     var seg = [['day', 'Din'], ['week', 'Hafta'], ['backlog', 'Backlog']].map(function (t) { return '<button class="seg' + (S.pt === t[0] ? ' on' : '') + '" data-a="ptab" data-v="' + t[0] + '">' + t[1] + '</button>'; }).join('');
-    var sub = S.pt === 'day' ? dlabel(S.pd) : S.pt === 'week' ? 'Hafte ka load' : bPend().length + ' items baaki';
-    var right = S.pt === 'day' ? '<button class="chip" data-a="pmode">' + (S.pm === 'time' ? '🃏 Cards' : '⏱ Timeline') + '</button>' : '';
+    var sub = S.pt === 'day' ? dlabel(S.pd) + dtTag(S.pd) : S.pt === 'week' ? 'Hafte ka load' : bPend().length + ' items baaki';
+    var right = '<button class="chip" data-a="pwk">🏫 School</button>' + (S.pt === 'day' ? '<button class="chip" data-a="pmode">' + (S.pm === 'time' ? '🃏 Cards' : '⏱ Timeline') + '</button>' : '');
     var body;
     if (S.pt === 'week') body = weekV(); else if (S.pt === 'backlog') body = backlogV2();
     else if (S.pm === 'cards' && S.pd === today()) { body = dayStrip() + plan().replace(/^<div class="top">.*?<\/span><\/div>/s, '').replace(/<div style="margin-top:20px"><button class="pill" data-a="go" data-v="backlog">.*$/s, ''); }
@@ -762,6 +796,7 @@
   function pfConflict(f) {
     var a = f.start, b = f.start + f.dur, hit = null;
     tasksOn(f.date).forEach(function (t) { if (String(t.id) === String(f.id)) return; var s = slot(t); if (s && s[0] < b && s[1] > a && !hit) hit = t; });
+    var sc = dtSlot(f.date); if (!hit && sc && sc[0] < b && sc[1] > a) hit = { chap: 'School time', text: 'School time', time: hhmm(sc[0]) + ' - ' + hhmm(sc[1]), category: 'School' };
     return hit;
   }
   function bkPending(sub) {
@@ -803,18 +838,21 @@
   /* ---- Catch-up ---- */
   function cuPlan(days, skipSun) {
     var items = bPend().filter(function (b) { return !b.sd; }).sort(function (a, b) { return bAge(b) - bAge(a); }).map(function (b) { return { b: b, est: bEst(b) }; }), total = items.reduce(function (a, x) { return a + x.est; }, 0);
-    var per = Math.max(30, Math.ceil(total / days / 15) * 15), out = [], d = nowMin() < 1200 ? today() : addD(today(), 1), left = total, guard = 0, burn = [total];
-    while ((out.length < days || (items.length && out.length < 21)) && guard++ < 60) {
-      if (skipSun && dow(d) === 0) { d = addD(d, 1); continue; }
-      var g = gaps(d, d === today() ? Math.ceil((nowMin() + 15) / 15) * 15 : 0), budget = per, blocks = [];
+    var cand = [], dd = nowMin() < 1200 ? today() : addD(today(), 1), g0 = 0;
+    while (cand.length < 21 && g0++ < 80) { if (skipSun && dow(dd) === 0 && dtGet(dd).type !== 'holiday') { dd = addD(dd, 1); continue; } cand.push(dd); dd = addD(dd, 1); }
+    var wsum = cand.slice(0, days).reduce(function (a, x) { return a + cuWeight(x); }, 0) || 1, base = Math.max(30, Math.ceil(total / wsum / 15) * 15);
+    var out = [], left = total, burn = [total];
+    for (var ci = 0; ci < cand.length && (out.length < days || items.length); ci++) {
+      var d = cand[ci], w = ci < days ? cuWeight(d) : 1, budget = Math.max(30, Math.round(base * w / 15) * 15);
+      var g = gaps(d, d === today() ? Math.ceil((nowMin() + 15) / 15) * 15 : 0), blocks = [];
       for (var i = 0; i < items.length && budget > 0; ) {
         var it = items[i], gi = -1; for (var k = 0; k < g.length; k++) if (g[k][1] - g[k][0] >= it.est) { gi = k; break; }
         if (gi < 0 || (blocks.length && it.est > budget + 20)) { i++; continue; }
         blocks.push({ b: it.b, start: g[gi][0], dur: it.est }); g[gi][0] += it.est; budget -= it.est; left -= it.est; items.splice(i, 1);
       }
-      out.push({ d: d, blocks: blocks }); burn.push(Math.max(0, left)); d = addD(d, 1);
+      out.push({ d: d, blocks: blocks }); burn.push(Math.max(0, left));
     }
-    return { days: out, burn: burn, total: total, per: per, left: items };
+    return { days: out, burn: burn, total: total, per: base, left: items };
   }
   function pcuSheet() {
     var c = S.cu, p = cuPlan(c.days, c.sun), W = 300, H = 88, mx = Math.max(p.total, 1);
@@ -823,7 +861,7 @@
     var poly = p.burn.map(function (v, i) { return (6 + i / Math.max(1, p.burn.length - 1) * (W - 12)).toFixed(1) + ',' + (8 + (1 - v / mx) * (H - 20)).toFixed(1); }).join(' ');
     var placed = 0; p.days.forEach(function (x) { placed += x.blocks.length; });
     return '<div class="sheet" data-a="shx"><div class="box pl-box"><h3 style="margin:0">Catch-up Plan</h3><div class="sub" style="margin:2px 0 8px">Backlog kab tak clear karna hai?</div>' +
-      '<div class="segs" style="margin:6px 0 12px">' + [3, 5, 10].map(function (n) { return '<button class="seg' + (c.days === n ? ' on' : '') + '" data-a="cud" data-v="' + n + '">' + n + ' din</button>'; }).join('') + '</div>' +
+      '<div class="segs" style="margin:6px 0 12px">' + [3, 5, 7, 10].map(function (n) { return '<button class="seg' + (c.days === n ? ' on' : '') + '" data-a="cud" data-v="' + n + '">' + n + ' din</button>'; }).join('') + '</div>' +
       '<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px"><div><div class="lbl">Roz backlog ke liye</div><div class="pl-big">' + hm(p.per) + '</div></div><div class="sub" style="text-align:right;margin:0">' + hm(p.total) + ' ÷ ' + c.days + ' din<br>naye kaam nahi tootenge</div></div>' +
       '<svg class="pl-bd" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><line x1="6" y1="8" x2="294" y2="' + (H - 12) + '" stroke="rgba(255,200,87,.7)" stroke-width="2" stroke-dasharray="5 5"/><polyline fill="none" stroke="var(--green)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="' + poly + '"/></svg><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--sub)"><span>Aaj: ' + hm(p.total) + '</span><span>' + (p.left.length ? hm(p.left.reduce(function (a, x) { return a + x.est; }, 0)) + ' bacha' : 'Ant: 0h ✓') + '</span></div></div>' +
       '<div class="lbl" style="margin:14px 0 6px">Preview · khaali slots me</div>' + (p.days.map(function (x) { return '<div class="pl-pv"><b>' + dlabel(x.d) + '</b><div class="chips" style="margin:6px 0 0">' + (x.blocks.length ? x.blocks.map(function (b) { var k = SC[String(b.b.sub).toLowerCase()] || 'C'; return '<span class="chip pl-pc ' + k + '">' + t12(hhmm(b.start)) + ' · ' + esc(NAME[String(b.b.sub).toLowerCase()] || b.b.sub).slice(0, 4) + ' · ' + hm(b.dur) + '</span>'; }).join('') : '<span class="sub" style="margin:0">Is din kuch nahi</span>') + '</div></div>'; }).join('') || '<div class="empty">Koi backlog nahi hai.</div>') +
@@ -833,10 +871,26 @@
   }
   var _sheet8 = sheet;
   sheet = function () { return S.sheet === 'padd' ? paddSheet() : S.sheet === 'pdet' ? pdetSheet() : S.sheet === 'pcu' ? pcuSheet() : _sheet8(); };
+  function pwkSheet() {
+    var wk = weekOf(today(), 0), df = dtDef() || { on: false, from: '08:00', to: '14:30', days: [1, 2, 3, 4, 5, 6] };
+    var rows = wk.map(function (d) {
+      var t = dtGet(d), tp = t.type;
+      return '<div class="card" style="margin-bottom:8px;padding:10px 12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>' + dlabel(d) + (d === today() ? ' · Aaj' : '') + '</b><div class="chips" style="margin:0">' +
+        [['school', '🏫 School'], ['holiday', '🌴 Holiday']].map(function (x) { return '<button class="chip' + (tp === x[0] ? ' on' : '') + '" data-a="dtt" data-d="' + d + '" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
+        (tp === 'school' ? '<div style="display:flex;gap:8px;align-items:center;margin-top:8px"><span class="sub" style="margin:0">School</span><input type="time" class="pl-in dtin" data-d="' + d + '" data-k="from" value="' + t.from + '" style="width:112px"><span>→</span><input type="time" class="pl-in dtin" data-d="' + d + '" data-k="to" value="' + t.to + '" style="width:112px"></div>' : tp === 'holiday' ? '<div class="sub" style="margin:6px 0 0">Poora din free: zyada backlog rakha jayega</div>' : '') + '</div>';
+    }).join('');
+    return '<div class="sheet" data-a="shx"><div class="box pl-box"><h3 style="margin:0">School / Holiday</h3><div class="sub" style="margin:2px 0 10px">Har din batao. School ke time par koi kaam nahi lagega, holiday par zyada backlog.</div>' + rows +
+      '<div class="lbl" style="margin:12px 0 6px">Roz ka school timing (har hafte ke liye)</div><div style="display:flex;gap:8px;align-items:center"><input id="dtDf" type="time" class="pl-in" value="' + (df.from || '08:00') + '" style="width:112px"><span>→</span><input id="dtDt" type="time" class="pl-in" value="' + (df.to || '14:30') + '" style="width:112px"></div>' +
+      '<button class="pl-sw" data-a="dtdays"><span>Mon-Sat har hafte school (automatic)</span><i class="' + (df.on ? 'on' : '') + '"></i></button>' +
+      '<button class="btn" style="margin-top:12px" data-a="dtgo">Backlog plan karo →</button><button class="btn ghost" style="margin-top:8px" data-a="dtskip">School nahi hai, skip</button></div></div>';
+  }
+  var _sheet9 = sheet;
+  sheet = function () { return S.sheet === 'pwk' ? pwkSheet() : _sheet9(); };
   var _go8 = go; go = function (v) { if (v === 'backlog') { S.pt = 'backlog'; v = 'plan'; } _go8(v); };
 
   var VIEWS = { home: home, plan: plannerV, backlog: backlogScr, cards: cards, progress: progress, rank: rank, me: me, ai: ai, chapter: chapterV3, focus: focusV, practice: practiceV, more: function () { return moreV(); }, school: schoolV, rewards: rewardsV, lofi: lofiV, rewards: rewardsV, errors: errorV, revision: function () { return '<div id="rv-body"></div>'; }, tests: testsV, formulas: formulasV, settings: settingsV };
   window.arjunaStats = { totals: totals, hoursWeek: hoursWeek };
+  window.arjunaPlanner = { cuPlan: cuPlan, dtGet: dtGet, dtSlot: dtSlot, gaps: gaps };
   VIEWS.calc = function () { return '<div id="af-calc-body"></div>'; };
   VIEWS.autopilot = function () { return '<div id="af-auto-body"></div>'; };
   VIEWS.testseries = function () { return '<div id="af-test-body"></div>'; };
@@ -881,7 +935,7 @@
      Phone se abhi ka IST time + student ka live status jata hai. Timeout/retry, cooldown, aur AI na chale to local jawab. */
   var AIP = 'https://jrvqowyvcyjmmkcbdgui.supabase.co/functions/v1/gemini-proxy', AIPUB = 'sb_publishable_ihkj6vC52LESilX72TIMwQ_d24CaOY4';
   var AI_TIMEOUT = 30000, AI_COOL = 'ar2aiCooldownUntil';
-  S.aiBusy = false;
+  S.aiBusy = false; S.aiImg = null;
 
   function nowLine() {
     try { return new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }) + ' IST'; }
@@ -908,16 +962,20 @@
       .then(function (res) { clearTimeout(timer); return res; }, function (err) { clearTimeout(timer); throw err; });
   }
 
-  function aiChat(t) {
+  function aiChat(t, img) {
     var ctx = S.chat.slice(-6).map(function (m) { return (m[0] === 'u' ? 'Student: ' : 'Arjuna: ') + m[1]; }).join('\n');
     var prompt = 'Abhi ka time: ' + nowLine() + '\n' +
       'Student ka live status:\n' + liveCtx() + '\n\n' +
       'Tum Arjuna ho, JEE tutor aur study buddy. Hinglish me short aur clear jawab do (4-6 line). Agar sawal current/latest info maangta hai aur tumhe pakka nahi pata, to saaf bolo. Purani date ya purane fact pe bharosa mat karo.\n\n' +
       'Student ka sawal: ' + t + '\n\nPichli baatcheet:\n' + ctx;
     var body = { task: 'research', prompt: prompt, search: true };
+    if (img) {
+      body.prompt = 'Tum Arjuna ho, JEE tutor. Student ne photo bheji hai.\n1) Pehle ek line me batao photo me kya sawal ya problem hai.\n2) Phir poora solution step by step do: har step me concept ya formula aur calculation likho, chhote steps me.\n3) Aakhir me alag line me "Final Answer:" likho.\nAgar photo dhundhli ya adhoori hai to saaf batao ki kya dikh nahi raha. Hinglish me jawab do. Math simple text me likho, markdown ya LaTeX ke symbols ($ ** #) mat use karo.\nStudent ka sawal ya note: ' + (t || 'koi nahi');
+      body.image_base64 = img.b64; body.mime = img.mime; delete body.search;
+    }
     function attempt(n) {
       return post(body).then(function (res) {
-        if (res.ok) return res.j.text || '';
+        if (res.ok) { var tx = res.j.text || ''; return img ? tx.replace(/\*\*/g, '').replace(/^#+\s*/gm, '') : tx; }
         var e = new Error(res.j.error || ('status ' + res.status));
         e.kind = res.j.kind || ''; e.status = res.status; e.retryAfter = res.j.retryAfter || 0;
         var transient = res.status === 503 || res.status === 429 || res.status >= 500;
@@ -938,19 +996,31 @@
   }
 
   function ask(t) {
-    t = (t || '').trim(); if (!t) return;
-    S.chat.push(['u', t]); S.chat = S.chat.slice(-8);
-    var a = answer(t);
+    t = (t || '').trim(); var img = S.aiImg; if (!t && !img) return;
+    S.chat.push(img ? ['u', t || 'Is photo ka solution do', img.url] : ['u', t]); S.chat = S.chat.slice(-8); S.aiImg = null;
+    var a = img ? null : answer(t);
     if (a) { S.chat.push(['a', a]); S.chat = S.chat.slice(-8); render(); return; }
     if (cooldownLeft() > 0) { S.chat.push(['a', fallbackText(t, 'limit')]); S.chat = S.chat.slice(-8); render(); return; }
     S.aiBusy = true; render();
-    aiChat(t).then(function (txt) { S.chat.push(['a', txt || 'Jawab khaali aaya. Dobara poochho.']); })
+    aiChat(t, img).then(function (txt) { S.chat.push(['a', txt || 'Jawab khaali aaya. Dobara poochho.']); })
       .catch(function (e) {
+        if (e.kind === 'locked' || e.kind === 'big') { S.chat.push(['a', e.message]); return; }
         var daily = e.kind === 'quota_daily';
         if (daily || e.retryAfter > 300) setCooldown(Math.min((e.retryAfter || 3600) * 1000, 24 * 3600 * 1000));
         S.chat.push(['a', fallbackText(t, (daily || e.kind === 'quota') ? 'limit' : 'busy', (e.kind || e.status || e.message || 'err') + '')]);
       })
       .then(function () { S.aiBusy = false; S.chat = S.chat.slice(-8); render(); });
+  }
+  function aiPick(f) {
+    if (!f || !/^image\//.test(f.type || 'image/')) return;
+    var u = URL.createObjectURL(f), im = new Image();
+    im.onload = function () {
+      var k = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); var d = c.toDataURL('image/jpeg', 0.85); URL.revokeObjectURL(u);
+      S.aiImg = { url: d, b64: d.split(',')[1], mime: 'image/jpeg' }; render(); var q = document.getElementById('ar2q'); if (q) q.focus();
+    };
+    im.onerror = function () { URL.revokeObjectURL(u); alert('Photo khul nahi payi. Dusri photo try karo.'); };
+    im.src = u;
   }
 
   /* ---- actions ---- */
@@ -1047,6 +1117,8 @@
     },
     ask: function (e) { ask(e.dataset.v); },
     send: function () { var q = document.getElementById('ar2q'); if (q) { var v = q.value; q.value = ''; ask(v); } },
+    aiatt: function () { var f = document.getElementById('ar2img'); if (f) f.click(); },
+    aiclr: function () { S.aiImg = null; render(); },
     sheet: function (e) { S.sheet = e.dataset.v; render(); },
     shx: function (e, ev) { if (ev.target === e) { S.sheet = null; render(); } },
     shsub: function () { var s = document.getElementById('shSub').value; document.getElementById('shChap').innerHTML = chOpts(s); },
@@ -1233,7 +1305,12 @@
     var a = backlog(); a.forEach(function (x) { if (String(x.id) === String(b.id)) { x.sd = d; x.st = st == null ? '' : hhmm(st); } }); saveBacklog(a); render();
   };
   A.pbdone = function (e) { var a = backlog(); a.forEach(function (b) { if (String(b.id) === e.dataset.id && b.status !== 'done') { b.status = 'done'; b.lecDone = b.notesDone = b.dppDone = true; xp(15); } }); saveBacklog(a); render(); };
-  A.pcu = function () { S.sheet = 'pcu'; render(); };
+  A.pcu = function () { S.sheet = dtConfigured() ? 'pcu' : 'pwk'; render(); };
+  A.pwk = function () { S.sheet = 'pwk'; render(); };
+  A.dtt = function (e) { var d = e.dataset.d, v = e.dataset.v, cur = dtGet(d); dtSet(d, cur.type === v && cur.set ? '' : v); sheetDraw(); };
+  A.dtdays = function () { var df = dtDef() || { from: '08:00', to: '14:30', days: [1, 2, 3, 4, 5, 6] }; df.on = !df.on; df.from = (document.getElementById('dtDf') || {}).value || df.from; df.to = (document.getElementById('dtDt') || {}).value || df.to; localStorage.setItem('arjuna_school_default', JSON.stringify(df)); sheetDraw(); };
+  A.dtgo = function () { localStorage.removeItem('arjuna_dt_skip'); S.sheet = 'pcu'; render(); };
+  A.dtskip = function () { localStorage.setItem('arjuna_dt_skip', '1'); S.sheet = 'pcu'; render(); };
   A.cud = function (e) { S.cu.days = +e.dataset.v; sheetDraw(); };
   A.cus = function () { S.cu.sun = !S.cu.sun; sheetDraw(); };
   A.cuok = function () {
@@ -1261,6 +1338,8 @@
     root.addEventListener('click', onClick);
 
     root.addEventListener('change', function (e) {
+      if (e.target.id === 'ar2img') { var ff = e.target.files && e.target.files[0]; e.target.value = ''; aiPick(ff); return; }
+      if (dtChange(e)) return;
       if ((e.target.id === 'dCam' || e.target.id === 'dGal') && S.draft) {
         var fs = [].slice.call(e.target.files || []).filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic)$/i.test(f.name); }); e.target.value = '';
         fs.reduce(function (p, f) { return p.then(function () { return shrink(f); }).then(function (b) { if (S.draft) S.draft.imgs.push({ blob: b, url: URL.createObjectURL(b) }); }); }, Promise.resolve()).then(drawMedia); return;

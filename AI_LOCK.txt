@@ -1,0 +1,45 @@
+ARJUNA AI: ACCESS LOCK + PHOTO SOLUTION
+=======================================
+
+PHOTO SE SOLUTION
+-----------------
+Arjuna AI screen mein neeche paperclip (📎) hai. Photo chuno ya camera se kheecho, sawal likho (ya seedha bhejo).
+AI pehle batata hai ki photo mein kya sawal hai, phir step by step poora solution, aur aakhir mein "Final Answer:".
+Photo phone par hi chhoti (max 1400px) ki jati hai, phir bheji jati hai.
+
+AI KO SIRF CHUNE HUE ACCOUNTS TAK LOCK KARNA
+--------------------------------------------
+Lock server par (Supabase) hai, app mein nahi, isliye koi bypass nahi kar sakta.
+Abhi lock OFF hai (taaki aap khud bahar na ho jao). Pehle apna account allowlist mein daalo, phir ON karo.
+
+STEP 1: Supabase > SQL Editor > New query. Apna login email (chhote akshar mein) daal ke Run karo:
+    insert into ai_allowlist (email, note) values ('aapka-email@gmail.com', 'mera account');
+  Aur accounts ke liye wahi line dobara (alag email ke saath).
+  Dhyan: email ke account se "verified" hona chahiye (Google se login ho to hota hi hai).
+
+STEP 2: App ko naye files ke saath deploy karo (zip ki saari files). Phir app mein login karke AI se ek sawal poochho.
+  (Lock abhi off hai, isliye chalna chahiye.)
+
+STEP 3: Lock ON karo:
+    update private_config set value = 'on' where key = 'ai_lock';
+  Lock OFF karna ho:
+    update private_config set value = 'off' where key = 'ai_lock';
+  (Badlav 15 second mein lagu hota hai.)
+
+KISI AUR KO ACCESS DENA
+-----------------------
+  Dost ne AI try kiya aur "band hai" mila? Dekho kaun try kar raha tha:
+    select email, uid, verified, tries, last_try from ai_denied order by last_try desc;
+  Phir uska email (verified ho to) ya uid allow karo:
+    insert into ai_allowlist (email) values ('dost@gmail.com');
+    insert into ai_allowlist (uid, note) values ('USKA_UID', 'dost');
+  Access hatana:
+    delete from ai_allowlist where email = 'dost@gmail.com';
+
+ZAROORI BAATEN
+--------------
+- Email/password wale account ka email "verified" na ho to sirf email se allow nahi hota (koi aur uska email daal ke
+  account bana sakta hai). Aise account ke liye uid wali line use karo (ai_denied mein uid dikhega).
+- Lock ON hone par bina login ya allowlist ke account ko AI par message milta hai: "Is account par Arjuna AI band hai."
+- Doubt Scanner aur Arjuna AI, dono isi lock se chalte hain.
+- Ultron app apni alag secret key se chalta hai, use lock se koi farak nahi padta.
