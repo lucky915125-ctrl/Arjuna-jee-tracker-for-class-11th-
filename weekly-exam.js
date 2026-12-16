@@ -38,11 +38,11 @@
   // ---------- WEEKLY REPORT ----------
   var WR = window.WR = window.WR || {};
   function reportText() {
-    var s = stats(), p = prefs(), lines = ['Arjuna JEE — is hafte ka report', 'Naam: ' + name()];
-    if (p.hours) lines.push('Padhai: ' + s.hours + ' ghante');
+    var s = stats(), p = prefs(), lines = ['Arjuna JEE — this week\'s report', 'Naam: ' + name()];
+    if (p.hours) lines.push('Padhai: ' + s.hours + ' hours');
     lines.push('Sawal: ' + s.questions);
     if (p.tests) lines.push('Test average: ' + testAvg() + '%');
-    var sg = calcSign(); if (sg !== null) lines.push('Sign galti: ' + sg + '%');
+    var sg = calcSign(); if (sg !== null) lines.push('Sign error: ' + sg + '%');
     if (p.weak && weakSubject()) lines.push('Dhyan do: ' + weakSubject());
     return lines.join('\n');
   }
@@ -50,8 +50,8 @@
     var b = $('wr-body'); if (!b) return;
     var s = stats(), p = prefs(), wk = weekTests().length, sg = calcSign(), ws = weakSubject();
     b.innerHTML =
-      '<div class="wr-top"><div><h1>Weekly Report</h1><div class="wr-sub">Ghar walon ko bhejne ke liye</div></div><span class="wr-ico">📤</span></div>' +
-      '<div class="wr-card"><div class="wr-lbl">Arjuna JEE · is hafte</div><div class="wr-name">' + esc(name()) + '</div><div class="wr-sub">Is hafte ka report</div>' +
+      '<div class="wr-top"><div><h1>Weekly Report</h1><div class="wr-sub">To share with family</div></div><span class="wr-ico">📤</span></div>' +
+      '<div class="wr-card"><div class="wr-lbl">Arjuna JEE · is hafte</div><div class="wr-name">' + esc(name()) + '</div><div class="wr-sub">This week\'s report</div>' +
         '<div class="wr-grid">' +
           '<div>' + (p.hours ? '<b class="g">' + s.hours + 'h</b>' : '<b>—</b>') + '<span>Padhai</span></div>' +
           '<div><b>' + s.questions + '</b><span>Sawal</span></div>' +
@@ -59,16 +59,16 @@
           '<div><b>' + wk + '</b><span>Tests is hafte</span></div>' +
         '</div>' +
         '<div class="wr-ins">' +
-          (sg !== null ? '<div><span class="g">✓ Sudhaar:</span> Sign galti ' + sg + '%</div>' : '') +
+          (sg !== null ? '<div><span class="g">✓ Improved:</span> Sign error ' + sg + '%</div>' : '') +
           (p.weak && ws ? '<div><span class="y">● Dhyan do:</span> ' + esc(ws) + '</div>' : '') +
         '</div></div>' +
-      '<div class="wr-lbl2">Tum chuno kya dikhana hai</div>' +
-      '<label class="wr-tg"><span>Padhai ke ghante</span><input type="checkbox" data-wr="hours"' + (p.hours ? ' checked' : '') + '></label>' +
+      '<div class="wr-lbl2">Choose what to show</div>' +
+      '<label class="wr-tg"><span>Padhai ke hours</span><input type="checkbox" data-wr="hours"' + (p.hours ? ' checked' : '') + '></label>' +
       '<label class="wr-tg"><span>Test marks</span><input type="checkbox" data-wr="tests"' + (p.tests ? ' checked' : '') + '></label>' +
       '<label class="wr-tg"><span>Kamzori (weak subject)</span><input type="checkbox" data-wr="weak"' + (p.weak ? ' checked' : '') + '></label>' +
       '<button class="wr-btn" data-wr="wa">WhatsApp pe bhejo</button>' +
-      '<button class="wr-ghost" data-wr="img">Image save karo</button>' +
-      '<div class="wr-note">Test marks chhupa bhi sakte ho. Jo checkbox band hoga wo report me nahi jayega.</div>';
+      '<button class="wr-ghost" data-wr="img">Save image</button>' +
+      '<div class="wr-note">You can hide test marks. Unchecked items won\'t appear in the report.</div>';
     b.onclick = function (e) {
       var t = e.target.closest('[data-wr]'); if (!t) return;
       var a = t.getAttribute('data-wr');
@@ -85,7 +85,7 @@
     var g = c.getContext('2d'), s = stats(), p = prefs();
     var bg = g.createLinearGradient(0, 0, 0, 1350); bg.addColorStop(0, '#0b1a36'); bg.addColorStop(1, '#050812');
     g.fillStyle = bg; g.fillRect(0, 0, 1080, 1350);
-    g.fillStyle = '#34e3b0'; g.font = '600 34px sans-serif'; g.fillText('ARJUNA JEE · IS HAFTE KA REPORT', 80, 150);
+    g.fillStyle = '#34e3b0'; g.font = '600 34px sans-serif'; g.fillText('ARJUNA JEE · THIS WEEK\'S REPORT', 80, 150);
     g.fillStyle = '#ffffff'; g.font = '900 96px sans-serif'; g.fillText(name(), 80, 270);
     var cells = [
       [p.hours ? s.hours + 'h' : '—', 'Padhai', '#34e3b0'],
@@ -100,9 +100,9 @@
       g.fillStyle = '#8a94ab'; g.font = '600 30px sans-serif'; g.fillText(cl[1], x + 36, y + 160);
     });
     var yy = 850; g.font = '600 40px sans-serif';
-    var sg = calcSign(); if (sg !== null) { g.fillStyle = '#34e3b0'; g.fillText('✓ Sign galti: ' + sg + '%', 80, yy); yy += 70; }
+    var sg = calcSign(); if (sg !== null) { g.fillStyle = '#34e3b0'; g.fillText('✓ Sign error: ' + sg + '%', 80, yy); yy += 70; }
     if (p.weak && weakSubject()) { g.fillStyle = '#ffc857'; g.fillText('● Dhyan do: ' + weakSubject(), 80, yy); }
-    g.fillStyle = '#5b6780'; g.font = '500 28px sans-serif'; g.fillText('Arjuna JEE · padho, galti sudharo, topper bano', 80, 1280);
+    g.fillStyle = '#5b6780'; g.font = '500 28px sans-serif'; g.fillText('Arjuna JEE · study, fix mistakes, become a topper', 80, 1280);
     c.toBlob(function (blob) {
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'arjuna-weekly-report.png'; a.click();
     });
@@ -113,8 +113,8 @@
   var EXAM_KEY = 'arjunaAutopilotExam', PHASE_KEY = 'arjunaExamPhase';
   var PH = {
     seekho: { label: 'Seekho', text: 'Naye chapter padho, lecture aur basic DPP.' },
-    practice: { label: 'Practice', text: 'Naye chapter band. Ab sirf test, PYQ aur galti sudharna.' },
-    revise: { label: 'Revise', text: 'Sirf revision, galti book aur chhote tests.' }
+    practice: { label: 'Practice', text: 'New chapters are closed. Only tests, PYQs and fixing mistakes now.' },
+    revise: { label: 'Revise', text: 'Only revision, Mistake Book and short tests.' }
   };
   function daysLeft() {
     var d = localStorage.getItem(EXAM_KEY); if (!d) return null;
@@ -130,16 +130,16 @@
     var hist = read('arjunaHUD_testHistory', []);
     var pct = days === null ? 0 : Math.max(0, Math.min(100, Math.round((1 - days / 120) * 100)));
     b.innerHTML =
-      '<div class="em-top"><div><h1>Exam Mode</h1><div class="em-sub">' + (days === null ? 'Exam ki date set karo' : 'JEE Main · ' + days + ' din baaki') + '</div></div><span class="em-ico">⏳</span></div>' +
+      '<div class="em-top"><div><h1>Exam Mode</h1><div class="em-sub">' + (days === null ? 'Set exam date' : 'JEE Main · ' + days + ' days left') + '</div></div><span class="em-ico">⏳</span></div>' +
       '<div class="em-date"><span>Exam date</span><input type="date" id="em-date" value="' + esc(localStorage.getItem(EXAM_KEY) || '') + '"></div>' +
       '<div class="em-tabs">' + Object.keys(PH).map(function (k) { return '<button class="em-tab' + (phase === k ? ' on' : '') + '" data-em="phase" data-v="' + k + '">' + PH[k].label + '</button>'; }).join('') + '</div>' +
       '<div class="em-card"><div class="em-lbl">Abhi: ' + PH[phase].label + ' phase</div><div class="em-txt">' + PH[phase].text + '</div>' +
-        '<div class="em-bar"><i style="width:' + pct + '%"></i></div><div class="em-small">Exam ke hisaab se ' + pct + '% safar poora</div></div>' +
-      '<div class="em-lbl2">Is hafte ka target</div>' +
+        '<div class="em-bar"><i style="width:' + pct + '%"></i></div><div class="em-small">Based on your exam date ' + pct + '% of the journey done</div></div>' +
+      '<div class="em-lbl2">This week\'s target</div>' +
       tgt('📘 Chapter test', Math.min(chapTests, 3), 3) +
       tgt('🏁 1 full mock', Math.min(fullMock, 1), 1) +
       tgt('⚡ Calc Arena roz', Math.min(calcWeek, 7), 7) +
-      (days !== null && days <= 7 ? '<div class="em-warn">🧘 <b>Aakhri hafte me</b> naya kuch nahi. Sirf revision, neend aur halka plan.</div>' : '') +
+      (days !== null && days <= 7 ? '<div class="em-warn">🧘 <b>In the final week</b>, nothing new. Only revision, sleep and a light plan.</div>' : '') +
       '<div class="em-small" style="margin-top:12px">Test history: ' + hist.length + ' tests</div>';
     b.onclick = function (e) {
       var t = e.target.closest('[data-em]'); if (!t) return;

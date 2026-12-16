@@ -58,7 +58,7 @@
         var tasks = J('arjunaHUD_tasks', []).filter(function (t) { return t.date === today && !(t.completed || t.done); }).length;
         var bl = J('arjunaHUD_backlog', []).filter(function (b) { return b.status !== 'done'; }).length, g = J('arjunaHUD_gamification', {});
         var nm = (localStorage.getItem('arjunaStudentName') || '').split(' ')[0];
-        window.arjunaSaathiSay('Namaste ' + nm + '! ' + (tasks ? 'Aaj ' + tasks + ' kaam baaki hain. ' : 'Aaj ke saare kaam ho gaye, shabaash! ') + (bl ? bl + ' backlog pending hai. ' : '') + (g.streak ? g.streak + ' din ki streak chal rahi hai. ' : '') + 'Chalo shuru karein.');
+        window.arjunaSaathiSay('Namaste ' + nm + '! ' + (tasks ? 'Today ' + tasks + ' tasks left. ' : 'All of today\'s tasks are done, well done! ') + (bl ? bl + ' backlog pending. ' : '') + (g.streak ? g.streak + ' day streak running. ' : '') + 'Let\'s begin.');
     }
     addEventListener('load', function () { setTimeout(greet, 2500); });
 })();

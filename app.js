@@ -51,7 +51,7 @@ window.logQuickLectureAsTodo = function() {
         window.renderTodoList();
     }
 
-    alert("Lecture successfully task list me add ho gaya hai!");
+    alert("Lecture added to the task list!");
 };
 
 let batchConfig = JSON.parse(localStorage.getItem('arjunaBatchConfig')) || {
@@ -173,12 +173,12 @@ function handleLogin() {
     
     if (!nameInput) return;
     const name = nameInput.value.trim();
-    if (!name) return alert("Kripya apna naam darj karein!");
+    if (!name) return alert("Please enter your name!");
 
     // Mobile Number Validation
     const phone = phoneInput ? phoneInput.value.trim() : '';
     if (!phone || phone.length < 10) {
-        return alert("Kripya sahi 10-digit ka WhatsApp mobile number dalein!");
+        return alert("Please enter a valid 10-digit WhatsApp mobile number!");
     }
 
     // Name aur Mobile Number dono save kar rahe hain
@@ -493,7 +493,7 @@ function switchDeepTab(tab) {
         `;
 
         if (lectures.length === 0) {
-            lectureCardsHTML += `<div style="text-align: center; color: var(--text-sub); font-size: 0.75rem; padding: 15px;">Koi lecture card nahi hai. Upar '+ Add Lecture' par click karein ya upper counter set karein!</div>`;
+            lectureCardsHTML += `<div style="text-align: center; color: var(--text-sub); font-size: 0.75rem; padding: 15px;">No lecture cards yet. Upar '+ Add Lecture' par click karein ya upper counter set karein!</div>`;
         } else {
             lectures.forEach((lec, index) => {
                 let ldn = lec.ldn || { l: false, n: false, d: false };
@@ -716,7 +716,7 @@ function switchDeepTab(tab) {
         const matchedFormulas = getAllFormulasCombined().filter(f => f.chapter.toLowerCase() === chap.name.toLowerCase() && f.sub === currentActiveDeepSub);
         let formHTML = '';
         if (matchedFormulas.length === 0) {
-            formHTML = `<div style="font-size:0.75rem; color:var(--text-sub);">Is chapter ke liye koi custom formula saved nahi hai. Formulas section se add karein.</div>`;
+            formHTML = `<div style="font-size:0.75rem; color:var(--text-sub);">No custom formula saved for this chapter. Formulas section se add karein.</div>`;
         } else {
             matchedFormulas.forEach(f => {
                 formHTML += `
@@ -753,7 +753,7 @@ function switchDeepTab(tab) {
 
 // --- Helper Functions for Lecture Cards & Auto-Sync with Upper Counter ---
 window.addChapterLectureCard = function(subKey, chapIdx) {
-    let title = prompt("Naye lecture ka naam darj karein:", `Lecture ${(JSON.parse(localStorage.getItem(`chapter_lectures_${subKey}_${chapIdx}`)) || []).length + 1}`);
+    let title = prompt("Enter the new lecture name:", `Lecture ${(JSON.parse(localStorage.getItem(`chapter_lectures_${subKey}_${chapIdx}`)) || []).length + 1}`);
     if (!title) return;
 
     const storageKey = `chapter_lectures_${subKey}_${chapIdx}`;
@@ -1087,7 +1087,7 @@ function renderErrorBookFromDB() {
     getReq.onsuccess = function() {
         const errorData = getReq.result;
         if (errorData.length === 0) {
-            container.innerHTML = '<div style="font-size:0.8rem; color:var(--text-sub);">Koi error/solution save nahi hai.</div>';
+            container.innerHTML = '<div style="font-size:0.8rem; color:var(--text-sub);">No error or solution saved.</div>';
             return;
         }
         errorData.reverse().forEach((item) => {
@@ -1099,7 +1099,7 @@ function renderErrorBookFromDB() {
                     <span style="font-size:0.65rem; color:var(--text-sub);">${item.date}</span>
                 </div>
                 ${item.ques ? `<div class="error-title">${item.ques}</div>` : ''}
-                ${item.mistake ? `<div style="font-size:0.75rem; color:#f59e0b; margin-top:4px;"><b>Galti:</b> ${item.mistake}</div>` : ''}
+                ${item.mistake ? `<div style="font-size:0.75rem; color:#f59e0b; margin-top:4px;"><b>Mistake:</b> ${item.mistake}</div>` : ''}
                 ${item.solution ? `<div class="error-sol"><b>Solution:</b>\n${item.solution}</div>` : ''}
                 ${item.image ? `<img src="${item.image}" class="saved-img" alt="Uploaded Image">` : ''}
                 <button style="background:transparent; border:none; color:var(--danger-color); font-size:0.7rem; margin-top:8px; cursor:pointer;" onclick="deleteErrorDB(${item.id})">Delete</button>
@@ -1142,7 +1142,7 @@ function addTestAnalysisIndexedDB() {
         if (preview) preview.style.display = 'none';
         tempTestImg = "";
         renderTestLogsFromDB();
-        alert("Test analysis save ho gaya hai!");
+        alert("Test analysis saved!");
     };
 }
 
@@ -1365,7 +1365,7 @@ window.addNewCustomTask = function() {
     const category = categorySelect ? categorySelect.value : 'Other';
 
     if (!text) {
-        alert("Kripya task ka naam likhein!");
+        alert("Please enter a task name!");
         return;
     }
 
@@ -1447,7 +1447,7 @@ window.deleteTask = function(taskId) {
     let todayStr = getLocalDateString();
     
     if (selectedDate < todayStr) {
-        alert("Purane dinon ke tasks delete nahi kiye ja sakte!");
+        alert("Tasks from past days can\'t be deleted!");
         return;
     }
 
@@ -1759,7 +1759,7 @@ function saveQuickBacklogItem() {
     const taskDesc = document.getElementById('backlogTaskInput')?.value.trim() || "Pending Tasks";
     const taskCount = parseInt(document.getElementById('backlogCountInput')?.value) || 1;
          
-    if (!chapName) return alert("Kripya chapter select karein!");
+    if (!chapName) return alert("Please select a chapter!");
          
     backlogData.unshift({ 
         id: Date.now(), 
@@ -1783,7 +1783,7 @@ function saveQuickBacklogItem() {
     if (formCard) formCard.style.display = 'none';
 
     renderBacklog();
-    alert("Backlog successfully add ho gaya hai!");
+    alert("Backlog item added!");
 }
 
 function toggleBacklogStatus(id) {
@@ -1836,7 +1836,7 @@ function addBacklogToTodo(id) {
     localStorage.setItem('arjunaHUD_tasks', JSON.stringify(tasks));
     localStorage.setItem('arjunaHUD_todo', JSON.stringify(tasks));
 
-    alert("Backlog task successfully 'To-Do' list me add ho gaya hai!");
+    alert("Backlog task added to the To-Do list!");
     if (typeof renderTodoList === 'function') renderTodoList();
 }
 function renderBacklog() {
@@ -1918,7 +1918,7 @@ function renderBacklog() {
     }
          
     if (filtered.length === 0) {
-        container.innerHTML = '<div style="font-size:0.75rem; color:var(--text-sub); text-align:center; padding:20px;">Koi backlog pending nahi hai!</div>';
+        container.innerHTML = '<div style="font-size:0.75rem; color:var(--text-sub); text-align:center; padding:20px;">No pending backlog!</div>';
         return;
     }
          
@@ -2057,7 +2057,7 @@ function pushErrorToStorage(sub, chap, desc, level, imgData) {
     if (document.getElementById('errorDescInput')) document.getElementById('errorDescInput').value = '';
     if (document.getElementById('errorImageInput')) document.getElementById('errorImageInput').value = '';
     renderErrorBook();
-    alert("Error successfully Error Book me save ho gaya hai!");
+    alert("Error saved to the Error Book!");
 }
 
 function toggleErrorResolution(id) {
@@ -2141,7 +2141,7 @@ window.exportErrorBookPDF = function() {
         errorData = JSON.parse(localStorage.getItem('arjunaHUD_errorbook')) || [];
     }
     if (!errorData || errorData.length === 0) {
-        alert("Export karne ke liye koi error data nahi hai!");
+        alert("No error data to export!");
         return;
     }
     let printWindow = window.open('', '_blank');
@@ -2186,7 +2186,7 @@ function playAlarmSound() {
 
 window.setTimerMode = function(minutes, modeName) {
     if (window.isTimerRunning) {
-        if (!confirm("Timer chal raha hai! Kya aap mode change karna chahte hain?")) return;
+        if (!confirm("Timer is running! Do you want to change the mode?")) return;
         clearInterval(window.timerInterval);
         window.isTimerRunning = false;
         window.targetTimestamp = null;
@@ -2258,7 +2258,7 @@ window.toggleTimer = function() {
                 if (toggleBtn) toggleBtn.textContent = "START";
                 
                 playAlarmSound();
-                if (typeof window.arjunaFocusDone === 'function') { window.arjunaFocusDone(window.currentModeName, Math.floor(window.totalSeconds / 60)); } else { alert(`Shabaash! ${window.currentModeName} session complete ho gaya!`); }
+                if (typeof window.arjunaFocusDone === 'function') { window.arjunaFocusDone(window.currentModeName, Math.floor(window.totalSeconds / 60)); } else { alert(`Well done! ${window.currentModeName} session complete!`); }
                 
                 if (window.currentModeName !== 'Short Break') {
                     const sessionMins = Math.floor(window.totalSeconds / 60);
@@ -2601,7 +2601,7 @@ function saveChapterFormula() {
     const example = document.getElementById('customFormEx').value.trim();
          
     if (!chapter || !formula) {
-        alert("Kripya chapter select karein aur formula likhein!");
+        alert("Please select a chapter and write the formula!");
         return;
     }
          
@@ -2613,7 +2613,7 @@ function saveChapterFormula() {
     document.getElementById('customFormEx').value = '';
          
     renderChapterFormulas();
-    alert("Is chapter me formula successfully save ho gaya hai!");
+    alert("Formula saved for this chapter!");
 }
 const class11FormulaDatabase = [
     {
@@ -2664,12 +2664,12 @@ const class11FormulaDatabase = [
     {
         sub: 'physics', chapter: 'Gravitation',
         formula: 'Gravitational Force & Potential: F = (Gm₁m₂)/r², g = GM/R², V = -GM/r',
-        example: 'Example: Distance double (2r) karne par force 1/4 ho jata hai.'
+        example: 'Example: doubling the distance (2r) makes the force 1/4.'
     },
     {
         sub: 'physics', chapter: 'Fluids & Solids',
         formula: 'Stress-Strain & Viscosity: Y = (F/A)/(ΔL/L), F = 6πηrv (Stokes Law)',
-        example: 'Example: Hydraulic lift me Pascal\'s law ke through pressure transmission hota hai.'
+        example: 'Example: in a hydraulic lift, pressure is transmitted through Pascal\'s law.'
     },
     {
         sub: 'physics', chapter: 'Thermodynamics',
@@ -2679,7 +2679,7 @@ const class11FormulaDatabase = [
     {
         sub: 'physics', chapter: 'Waves & Oscillations',
         formula: 'SHM & Pendulum: x(t) = A sin(ωt + φ), T = 2π√(L/g), v = √(T/μ)',
-        example: 'Example: Pendulum ki length badhane par time period badh jata hai.'
+        example: 'Example: increasing a pendulum\'s length increases its time period.'
     },
     {
         sub: 'chemistry', chapter: 'Basic Concepts of Chem',
@@ -2689,42 +2689,42 @@ const class11FormulaDatabase = [
     {
         sub: 'chemistry', chapter: 'Structure of Atom',
         formula: 'Energy & Radius: E = -13.6 * (Z²/n²) eV, r = 0.529 * (n²/Z) Å',
-        example: 'Example: Hydrogen atom ke 1st orbit ki radius 0.529 Å hoti hai.'
+        example: 'Example: the radius of the 1st orbit of a hydrogen atom is 0.529 Å.'
     },
     {
         sub: 'chemistry', chapter: 'Periodicity',
         formula: 'Effective Nuclear Charge: Z_eff = Z - σ (Slater\'s rules)',
-        example: 'Example: Period me left se right jane par Z_eff badhta hai aur size choti hoti hai.'
+        example: 'Example: across a period, left to right, Z_eff increases and size decreases.'
     },
     {
         sub: 'chemistry', chapter: 'Chemical Bonding',
         formula: 'Formal Charge = Valence e⁻ - Non-bonding e⁻ - ½(Bonding e⁻)',
-        example: 'Example: Stable Lewis structure wohi hoti hai jiska formal charge minimum ho.'
+        example: 'Example: the stable Lewis structure is the one with minimum formal charge.'
     },
     {
         sub: 'chemistry', chapter: 'State of matter',
         formula: 'Ideal Gas Equation: PV = nRT, Van der Waals: (P + an²/V²)(V - nb) = nRT',
-        example: 'Example: Constant temperature par P aur V inverse relation rakhte hain.'
+        example: 'Example: at constant temperature, P and V are inversely related.'
     },
     {
         sub: 'chemistry', chapter: 'Thermodynamics (Chem)',
         formula: 'Gibbs Free Energy: ΔG = ΔH - TΔS (Spontaneous if ΔG < 0)',
-        example: 'Example: Negative ΔG wali reactions spontaneous hoti hain.'
+        example: 'Example: reactions with negative ΔG are spontaneous.'
     },
     {
         sub: 'chemistry', chapter: 'Equilibrium',
         formula: 'Equilibrium Constants: K_c = [C]^c[D]^d/[A]^a[B]^b, pH = -log[H⁺]',
-        example: 'Example: Neutral water ka pH 25°C par 7 hota hai.'
+        example: 'Example: neutral water has a pH of 7 at 25°C.'
     },
     {
         sub: 'chemistry', chapter: 'Redox Reactions',
         formula: 'Oxidation Number Rules: Oxygen = -2 (except peroxides), H = +1 (with non-metals)',
-        example: 'Example: H₂SO₄ me Sulfur (S) ka oxidation state +6 hota hai.'
+        example: 'Example: sulfur (S) in H₂SO₄ has an oxidation state of +6.'
     },
     {
         sub: 'chemistry', chapter: 'Organic Chem Basics',
         formula: 'Degree of Unsaturation: DU = C + 1 - (H/2) + (N/2) - (Halogens/2)',
-        example: 'Example: C₆H₁₂ ki DU = 1 (yani 1 ring ya double bond hai).'
+        example: 'Example: C₆H₁₂ has DU = 1 (one ring or one double bond).'
     },
     {
         sub: 'chemistry', chapter: 'Hydrocarbons',
@@ -2734,7 +2734,7 @@ const class11FormulaDatabase = [
     {
         sub: 'chemistry', chapter: 'Hydrogen & S-Block',
         formula: 'Plaster of Paris: CaSO₄·½H₂O, Gypsum: CaSO₄·2H₂O',
-        example: 'Example: Gypsum ko 393K par heat karne par Plaster of Paris banta hai.'
+        example: 'Example: heating gypsum to 393K gives Plaster of Paris.'
     },
     {
         sub: 'maths', chapter: 'Basic mathematics',
@@ -2749,7 +2749,7 @@ const class11FormulaDatabase = [
     {
         sub: 'maths', chapter: 'Quadratic equation',
         formula: 'Roots & Discriminant: x = (-b ± √(b² - 4ac)) / 2a, D = b² - 4ac',
-        example: 'Example: x² - 5x + 6 = 0 ke roots x = 2 aur x = 3 hain.'
+        example: 'Example: the roots of x² - 5x + 6 = 0 are x = 2 and x = 3.'
     },
     {
         sub: 'maths', chapter: 'relation function',
@@ -2779,22 +2779,22 @@ const class11FormulaDatabase = [
     {
         sub: 'maths', chapter: 'Binomial Theorem',
         formula: 'General Term: T_(r+1) = nCr * x^(n-r) * a^r',
-        example: 'Example: (1+x)^n ke expansion me total terms (n + 1) hote hain.'
+        example: 'Example: the expansion of (1+x)^n has (n + 1) terms.'
     },
     {
         sub: 'maths', chapter: 'Sequences & Series',
         formula: 'AP Sum: S_n = (n/2)[2a + (n-1)d], GP Sum: S_n = a(rⁿ - 1)/(r - 1)',
-        example: 'Example: AP ka a=2, d=3 ⇒ 5th term = 14.'
+        example: 'Example: for an AP with a=2, d=3 ⇒ 5th term = 14.'
     },
     {
         sub: 'maths', chapter: 'Straight Lines',
         formula: 'Slope & Equation: m = (y₂ - y₁) / (x₂ - x₁), y - y₁ = m(x - x₁)',
-        example: 'Example: Points (1,2) and (3,4) ki slope m = 1.'
+        example: 'Example: the slope of points (1,2) and (3,4) is m = 1.'
     },
     {
         sub: 'maths', chapter: 'Conic Sections',
         formula: 'Parabola: y² = 4ax, Ellipse: (x²/a²) + (y²/b²) = 1',
-        example: 'Example: y² = 8x me focus (2, 0) par hota hai.'
+        example: 'Example: for y² = 8x, the focus is at (2, 0).'
     },
     {
         sub: 'maths', chapter: 'Limits & Derivatives',
@@ -2808,13 +2808,13 @@ const class11FormulaDatabase = [
     },
     {
         sub: 'maths', chapter: 'linear inequality',
-        formula: 'Wavy Curve Method: Positive intervals ko check karke sign scheme nikalna.',
+        formula: 'Wavy Curve Method: check the positive intervals to find the sign scheme.',
         example: 'Example: (x-2)(x-3) > 0 ⇒ x ∈ (-∞, 2) ∪ (3, ∞).'
     },
     {
         sub: 'maths', chapter: 'Mathematical Reasoning',
         formula: 'Negations: ~(p ∧ q) = ~p ∨ ~q, ~(p ∨ q) = ~p ∧ ~q',
-        example: 'Example: "AND" statement ka negation "OR" ban jata hai.'
+        example: 'Example: the negation of an "AND" statement becomes "OR".'
     }
 ];
 
@@ -2840,7 +2840,7 @@ function renderChapterFormulas() {
     });
          
     if (filtered.length === 0) {
-        container.innerHTML = '<div class="hud-card" style="text-align:center; color:var(--text-sub); font-size:0.8rem;">Koi formula nahi mila. Upar form se add karein!</div>';
+        container.innerHTML = '<div class="hud-card" style="text-align:center; color:var(--text-sub); font-size:0.8rem;">No formula found. Upar form se add karein!</div>';
         return;
     }
          
@@ -3000,11 +3000,11 @@ function logStudyHoursAdvanced() {
     const quesVal = parseInt(document.getElementById('analQuesInput').value) || 0;
          
     if (!dateVal) {
-        alert("Kripya pehle date select karein!");
+        alert("Please select a date first!");
         return;
     }
     if (hoursVal <= 0 && lecsVal <= 0 && quesVal <= 0) {
-        alert("Kripya kam se kam Hours, Lectures ya Questions toh dalein!");
+        alert("Please enter at least Hours, Lectures or Questions!");
         return;
     }
     let detailedLogs = JSON.parse(localStorage.getItem('arjunaHUD_detailedLogs')) || {};
@@ -3020,7 +3020,7 @@ function logStudyHoursAdvanced() {
         hours: hoursVal
     });
     localStorage.setItem('arjunaHUD_detailedLogs', JSON.stringify(detailedLogs));
-    alert("Study session successfully log ho gaya!");
+    alert("Study session logged!");
          
     document.getElementById('manualStudyHours').value = '';
     document.getElementById('analLecInput').value = '';
@@ -3108,7 +3108,7 @@ function renderAnalyticsData() {
     const detailsContainer = document.getElementById('analyticsDetailsContainer');
     if (!detailsContainer) return;
     if (collectedActivities.length === 0) {
-        detailsContainer.innerHTML = `<div style="text-align: center; color: var(--text-sub); font-size: 0.75rem; padding: 20px;">Is period ke liye koi activity log nahi ki gayi hai.</div>`;
+        detailsContainer.innerHTML = `<div style="text-align: center; color: var(--text-sub); font-size: 0.75rem; padding: 20px;">No activity for this periodity log nahi ki gayi hai.</div>`;
         return;
     }
     let html = '';
@@ -3235,9 +3235,9 @@ function renderMasterReportCard() {
         const alertBox = document.getElementById('smartExamAlertText');
         if (alertBox) {
             if (pendingBacklogsQty > 5) {
-                alertBox.innerHTML = `<b>Action Required:</b> Aapke paas total ${pendingBacklogsQty} pending backlog items hain. Readiness index improve karne ke liye inhe clear karein!`;
+                alertBox.innerHTML = `<b>Action Required:</b> You have ${pendingBacklogsQty} pending backlog items. Readiness index improve karne ke liye inhe clear karein!`;
             } else {
-                alertBox.innerHTML = `<b>Great Momentum:</b> Aapka Arjuna readiness score ${overallReadiness}% par hai. Is hi raftar se padhai jari rakhein!`;
+                alertBox.innerHTML = `<b>Great Momentum:</b> Your Arjuna readiness score is ${overallReadiness}%. Keep studying at this pace!`;
             }
         }
 
@@ -3544,7 +3544,7 @@ function claimDailyBonusXP() {
     const today = new Date().toDateString();
     
     if (arjunaGamification.lastCheckIn === today) {
-        alert("Aapne aaj ka daily bonus pehle hi claim kar liya hai! Kal wapas aana.");
+        alert("You\'ve already claimed today\'s daily bonus! Come back tomorrow.");
         return;
     }
 
@@ -3596,7 +3596,7 @@ function renderTestAnalysis() {
     let testHistory = JSON.parse(localStorage.getItem('arjunaHUD_testHistory')) || [];
 
     let historyHTML = testHistory.length === 0 ? 
-        '<div style="font-size:0.75rem; color:var(--text-sub); text-align:center; padding:15px;">Aapne abhi tak koi Mock Test nahi diya hai!</div>' :
+        '<div style="font-size:0.75rem; color:var(--text-sub); text-align:center; padding:15px;">You haven\'t taken any mock test yethi diya hai!</div>' :
         testHistory.map(t => `
             <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 10px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
                 <div>
@@ -3810,11 +3810,11 @@ function renderSmartHUDSection() {
         let tasks = window.getTodoList();
         let pendingList = tasks.filter(t => !t.completed && !t.done);
         if (pendingList.length === 0) {
-            urgentContainer.innerHTML = `<div style="font-size: 0.7rem; color: var(--text-sub); text-align: center; padding: 10px;">Koi pending task nahi hai! Shabaash!</div>`;
+            urgentContainer.innerHTML = `<div style="font-size: 0.7rem; color: var(--text-sub); text-align: center; padding: 10px;">No pending tasks! Shabaash!</div>`;
         } else {
             urgentContainer.innerHTML = pendingList.map((task) => {
                 let diffDays = Math.floor((Date.now() - (task.id || Date.now())) / (1000 * 60 * 60 * 24));
-                let timeText = diffDays === 0 ? "Aaj ka task" : `${diffDays} din purana`;
+                let timeText = diffDays === 0 ? "Today\'s task" : `${diffDays} days old`;
 
                 return `
                     <div style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); padding: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
@@ -4098,7 +4098,7 @@ window.claimDailyCheckIn = function() {
     const today = new Date().toDateString();
 
     if (data.lastCheckIn === today) {
-        alert("Aaj ka Daily Check-In pehle se claimed hai! Kal dobara aayein.");
+        alert("Today\'s daily check-in is already claimed! Come back tomorrow.");
         return;
     }
 
@@ -4108,7 +4108,7 @@ window.claimDailyCheckIn = function() {
 
     localStorage.setItem('arjunaHUD_gamification', JSON.stringify(data));
     window.updateHeaderStats();
-    alert("Shabaash! +50 XP aur +1 Day Streak add ho gaya! 🔥");
+    alert("Well done! +50 XP and +1 Day Streak added! 🔥");
 };
 
 window.addXp = function(amount) {
@@ -4218,8 +4218,8 @@ window.checkArjunaSmartSchedulerAndAlerts = function() {
 
             if (diffMins === 0 && !task.notifiedExact) {
                 if ("Notification" in window && Notification.permission === "granted") {
-                    new Notification("🚀 Class Time Ho Gaya!", {
-                        body: `Abhi ka task shuru karne ka time ho gaya hai: ${task.text}`,
+                    new Notification("🚀 Class time!", {
+                        body: `Time to start: ${task.text}`,
                     });
                 }
                 window.playArjunaAlarmRingtone();
@@ -5329,7 +5329,7 @@ window.handleSmartOptionClick = function(optionNumber) {
             break;
         case 4:
             optionTitle = "Live Backlog & Chapters List";
-            let backlogNames = pendingBacklogs.map(b => b.chap || "Chapter").slice(0, 3).join(', ') || "Koyi backlog nahi hai!";
+            let backlogNames = pendingBacklogs.map(b => b.chap || "Chapter").slice(0, 3).join(', ') || "No backlog!";
             botResponse = `<b>⚠️ Live Backlog Recovery HUD:</b><br>` +
                           `• Total Pending Items: <b>${totalBacklogCount} Items</b><br>` +
                           `• Pending Focus Chapters: <i>${backlogNames}</i><br>` +
@@ -5636,7 +5636,7 @@ window.addNewCustomTask = function() {
     } else {
         taskText = textInput ? textInput.value.trim() : '';
         if (!taskText) {
-            alert("Kripya task ka naam likhein!");
+            alert("Please enter a task name!");
             return;
         }
     }

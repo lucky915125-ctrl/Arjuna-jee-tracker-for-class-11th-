@@ -12,14 +12,14 @@
 
   AF.gpStart = function () {
     var body = $('af-calc-body');
-    if (body) body.innerHTML = '<div class="af-note">Problems load ho rahe hain…</div>';
-    fetch('qbank/galti_pakdo.json').then(function (r) { if (!r.ok) throw new Error('nahi mila'); return r.json(); })
+    if (body) body.innerHTML = '<div class="af-note">Loading problems…</div>';
+    fetch('qbank/galti_pakdo.json').then(function (r) { if (!r.ok) throw new Error('not found'); return r.json(); })
       .then(function (list) {
         var order = list.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 10);
         gp = { list: order, i: 0, ok: 0, answered: null, log: [] };
         render();
       })
-      .catch(function () { if (body) body.innerHTML = '<div class="af-note">Galti Pakdo ke problems abhi load nahi ho paaye.</div><button class="af-ghost wide" onclick="AF.gpBack()">‹ Wapas</button>'; });
+      .catch(function () { if (body) body.innerHTML = '<div class="af-note">Spot the Mistake problems didn\'t load yet.</div><button class="af-ghost wide" onclick="AF.gpBack()">‹ Wapas</button>'; });
   };
 
   function render() {
@@ -28,7 +28,7 @@
     var p = gp.list[gp.i], a = gp.answered;
     var head = '<div class="af-topline"><button class="af-ghost" onclick="AF.gpBack()">‹ Hub</button><span class="af-pill">' + (gp.i + 1) + ' / ' + gp.list.length + ' · ' + gp.ok + ' sahi</span></div>' +
       '<div class="af-title small" style="margin-top:10px">🕵️ Galti Pakdo</div>' +
-      '<div class="af-sub">Ye solution me ek step galat hai. Galat step par tap karo.</div>' +
+      '<div class="af-sub">One step in this solution is wrong. Tap the wrong step.</div>' +
       '<div class="af-progress"><i style="width:' + Math.round(gp.i / gp.list.length * 100) + '%"></i></div>' +
       '<div class="af-qbox left" style="font-size:14px">' + esc(p.title) + '</div>';
     var steps = p.lines.map(function (ln, i) {
@@ -40,10 +40,10 @@
     if (a) {
       var right = a.pick === p.wrong;
       fb = '<div class="af-feedback ' + (right ? 'ok' : 'bad') + '">' +
-        (right ? '✅ Sahi pakda!' : '❌ Ye step sahi nahi tha.') + '<br>' +
-        'Galti ka type: <b>' + esc(p.errType) + '</b><br>' +
+        (right ? '✅ Sahi pakda!' : '❌ That step isn\'t correct.') + '<br>' +
+        'Mistake type: <b>' + esc(p.errType) + '</b><br>' +
         'Sahi step: <b>' + esc(p.correct) + '</b></div>' +
-        '<button class="af-btn" onclick="AF.gpNext()">Agla problem →</button>';
+        '<button class="af-btn" onclick="AF.gpNext()">Next problem →</button>';
     }
     body.innerHTML = head + '<div class="af-card" style="margin-top:10px">' + steps + '</div>' + fb;
   }
@@ -69,10 +69,10 @@
     var rows = Object.keys(types).map(function (t) { return '<div class="af-row"><span>' + esc(t) + '</span><b>' + types[t].ok + '/' + types[t].n + '</b></div>'; }).join('');
     var xp = gp.ok * 6;
     if (typeof window.addXP === 'function' && xp > 0) window.addXP(xp);
-    body.innerHTML = '<div class="af-card af-result"><div class="af-section-label">Galti Pakdo poora</div><div class="af-big">' + gp.ok + '<small> / ' + n + '</small></div>' +
+    body.innerHTML = '<div class="af-card af-result"><div class="af-section-label">Spot the Mistake complete</div><div class="af-big">' + gp.ok + '<small> / ' + n + '</small></div>' +
       '<div class="af-note">' + pct + '% sahi pakde · +' + xp + ' XP</div></div>' +
-      '<div class="af-card"><div class="af-section-label">Galti ke type</div>' + rows + '</div>' +
-      '<button class="af-btn" onclick="AF.gpStart()">Dobara khelo</button>' +
+      '<div class="af-card"><div class="af-section-label">Mistake types</div>' + rows + '</div>' +
+      '<button class="af-btn" onclick="AF.gpStart()">Play again</button>' +
       '<button class="af-ghost wide" onclick="AF.gpBack()">Calc Arena hub</button>';
     gp = null;
   }

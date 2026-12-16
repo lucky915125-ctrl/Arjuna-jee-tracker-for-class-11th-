@@ -21,7 +21,7 @@
             if (t.completed || t.done || (t.ldn && t.ldn.l && t.ldn.d && t.ldn.n)) return;
             var at = startOf(t); if (!at) return;
             var name = String(t.chap || t.text || 'Lecture').replace(/^\[[^\]]*\]\s*/, '');
-            [[at - 10 * 60000, '10 minute baad shuru hoga'], [at, 'ka time ho gaya']].forEach(function (p) {
+            [[at - 10 * 60000, 'Starts in 10 minutes'], [at, ' time is up']].forEach(function (p) {
                 if (p[0] > now && p[0] < now + 72 * 3600000) out.push({ id: t.id + '|' + p[0], at: p[0], type: /^\[backlog/i.test(String(t.text||'')) ? 'backlog' : (/^\[lecture/i.test(String(t.text||'')) ? 'lecture' : ''), title: 'Arjuna JEE', body: (t.sub ? t.sub + ': ' : '') + name + ' ' + p[1], url: './?go=todo' });
             });
         });

@@ -36,7 +36,7 @@
       '<div class="fl-card fl-lvl on"><div class="fl-row"><span class="fl-i">🛡️</span><div style="flex:1"><b>Soft Lock</b> <span class="fl-tag g">Abhi</span>' +
         '<div class="fl-note">Bahar gaye to pata chalega. Timer ruk jayega, score katega.</div></div></div></div>' +
       '<div class="fl-card fl-lvl dis"><div class="fl-row"><span class="fl-i">📌</span><div style="flex:1"><b>Screen Pin</b> <span class="fl-tag b">Android</span>' +
-        '<div class="fl-note">Phone ka pin: doosre app khul hi nahi paate. Tum khud on karte ho.</div></div></div></div>' +
+        '<div class="fl-note">Phone ka pin: doosre app khul hi nahi paate. You khud on karte ho.</div></div></div></div>' +
       '<div class="fl-card fl-lvl dis"><div class="fl-row"><span class="fl-i">🔐</span><div style="flex:1"><b>Strict Lock</b> <span class="fl-tag y">Baad me</span>' +
         '<div class="fl-note">Chune hue apps (Insta, YouTube) block. Alag Android app chahiye.</div></div></div></div>' +
       '<div class="fl-lbl">Kitni der</div>' +
@@ -67,9 +67,9 @@
         '<div><b class="g">' + focusScore() + '%</b><span>FOCUS SCORE</span></div>' +
         '<div><b>' + st.away + '</b><span>BAHAR GAYE</span></div>' +
         '<div><b class="gold">+' + xpFor(st.minsDone()) + '</b><span>XP MILEGA</span></div></div>' +
-      (cfg.lofi ? (function(){ var lo = window.arjunaLofi; var has = lo && lo.has(); var on = has && lo.playing(); return '<div class="fl-lofi"><button class="fl-play" data-fl="lofi">' + (on ? '❚❚' : '▶') + '</button><div><b>' + (has ? esc(lo.title()) : 'Lo-fi gaane abhi nahi hain') + '</b><small>' + (has ? (on ? 'Lo-fi chal raha hai' : 'Ruka hai · play dabao') : 'Lo-fi screen par gaane upload karo') + '</small></div></div>'; })() : '') +
-      '<button class="fl-hold" id="fl-hold" data-fl="holdstart">Ruko? 3 sec dabake rakho</button>' +
-      '<div class="fl-foot">Galti se na ruke, isliye dabake rakhna padta hai</div>';
+      (cfg.lofi ? (function(){ var lo = window.arjunaLofi; var has = lo && lo.has(); var on = has && lo.playing(); return '<div class="fl-lofi"><button class="fl-play" data-fl="lofi">' + (on ? '❚❚' : '▶') + '</button><div><b>' + (has ? esc(lo.title()) : 'No Lo-fi tracks yet') + '</b><small>' + (has ? (on ? 'Lo-fi is playing' : 'Paused · tap play') : 'Upload tracks on the Lo-fi screen') + '</small></div></div>'; })() : '') +
+      '<button class="fl-hold" id="fl-hold" data-fl="holdstart">Stop? Hold for 3 sec</button>' +
+      '<div class="fl-foot">Hold it so you don\'t stop by accident</div>';
   }
   function xpFor(m) { return Math.round(m * 1.2); }
   function bainFor(m) { return Math.round(m * 0.6); }
@@ -78,14 +78,14 @@
   function renderAway() {
     var secs = Math.round((Date.now() - st.awayAt) / 1000);
     return '<div class="fl-away"><div class="fl-eyes">👀</div>' +
-      '<div class="fl-h">Tum ' + secs + ' sec ke liye bahar gaye</div>' +
-      '<div class="fl-sub c">Soft Lock me app band nahi hota, par pata chal jata hai. Timer ruk gaya tha.</div>' +
+      '<div class="fl-h">You ' + secs + ' sec away</div>' +
+      '<div class="fl-sub c">In Soft Lock the app doesn\'t close, but we notice. The timer was paused.</div>' +
       '<div class="fl-stats">' +
         '<div><b class="r">' + st.away + '</b><span>BAR BAHAR</span></div>' +
-        '<div><b>' + fmt(remaining()) + '</b><span>TIME BAAKI</span></div>' +
+        '<div><b>' + fmt(remaining()) + '</b><span>TIME LEFT</span></div>' +
         '<div><b class="g">' + focusScore() + '%</b><span>SCORE</span></div></div>' +
-      '<button class="fl-btn" data-fl="resume">Wapas focus me</button>' +
-      '<button class="fl-ghost" data-fl="endearly">Session khatam karo</button></div>';
+      '<button class="fl-btn" data-fl="resume">Back to focus</button>' +
+      '<button class="fl-ghost" data-fl="endearly">End session</button></div>';
   }
 
   // ---------- RESULT ----------
@@ -95,8 +95,8 @@
       var v = days[i] ? days[i].mins : 0, h = Math.min(100, v / 90 * 100);
       return '<div class="fl-bar"><i style="height:' + h + '%"></i><span>' + d + '</span></div>';
     }).join('');
-    return '<div class="fl-badge gold">🎉 Session poora</div>' +
-      '<div class="fl-big">🏹</div><div class="fl-h">Shabaash, Arjuna!</div>' +
+    return '<div class="fl-badge gold">🎉 Session complete</div>' +
+      '<div class="fl-big">🏹</div><div class="fl-h">Well done, Arjuna!</div>' +
       '<div class="fl-sub c">' + r.mins + ' min · ' + esc(r.label) + '</div>' +
       '<div class="fl-stats">' +
         '<div><b class="g">' + r.score + '%</b><span>FOCUS SCORE</span></div>' +
@@ -104,20 +104,20 @@
         '<div><b class="gold">' + r.mins + 'm</b><span>PADHAI</span></div></div>' +
       '<div class="fl-card"><div class="fl-lbl">Inaam</div><div class="fl-row"><b class="gold">+' + r.xp + ' XP</b><b class="g">+' + r.bain + ' Baan</b></div>' +
         '<div class="fl-note">Focus quest ' + (r.away === 0 ? '✓' : '') + ' · streak ' + days.length + ' din</div></div>' +
-      '<div class="fl-card"><div class="fl-lbl">Is hafte ka focus</div><div class="fl-chart">' + bars + '</div></div>' +
-      '<button class="fl-btn" data-fl="done">Chest kholo 🎁</button>';
+      '<div class="fl-card"><div class="fl-lbl">This week\'s focus</div><div class="fl-chart">' + bars + '</div></div>' +
+      '<button class="fl-btn" data-fl="done">Open chest 🎁</button>';
   }
 
   // ---------- SCREEN PIN ----------
   function renderPin() {
     var step = function (n, t, d) { return '<div class="fl-card fl-step"><span class="fl-n">' + n + '</span><div><b>' + t + '</b> ' + d + '</div></div>'; };
     return '<div class="fl-top"><div><h1>Screen Pin</h1><div class="fl-sub">Android me 3 step, sirf ek baar</div></div><button class="fl-ico" data-fl="back">✕</button></div>' +
-      step(1, 'Pin on karo.', 'Settings → Security → App pinning (ya Screen pinning) ON. Lock screen PIN lagao.') +
-      step(2, 'Arjuna pin karo.', 'Recent apps kholo, Arjuna ke icon par dabao, Pin chuno.') +
-      step(3, 'Wapas aane ke liye.', 'Back + Recents button ek saath dabake rakho. PIN dalo.') +
-      '<div class="fl-card"><div class="fl-lbl">Strict Lock ko ye chahiye (baad me)</div>' +
+      step(1, 'Turn on pinning.', 'Settings → Security → App pinning (or Screen pinning) ON. Set a lock screen PIN.') +
+      step(2, 'Pin Arjuna.', 'Open recent apps, tap the Arjuna icon, choose Pin.') +
+      step(3, 'To come back.', 'Hold Back + Recents together. Enter your PIN.') +
+      '<div class="fl-card"><div class="fl-lbl">Strict Lock needs this (later)</div>' +
         '<div class="fl-note">✓ Usage access: kaun sa app khula hai<br>✓ Display over other apps: block screen<br>✓ Notification access (optional)<br>Ye teeno permission tum khud ek baar dete ho. Sirf Android par, alag app ke roop me.</div></div>' +
-      '<div class="fl-card warn">iPhone me: app block nahi ho sakta. Guided Access (Settings → Accessibility) tum khud on kar sakte ho.</div>';
+      '<div class="fl-card warn">On iPhone the app can\'t be blocked. You must turn on Guided Access yourself (Settings → Accessibility) sakte ho.</div>';
   }
 
   // ---------- engine ----------
@@ -144,7 +144,7 @@
     var v = (($('fl-ch') || {}).value || 'physics|');
     var p = v.split('|');
     cfg.sub = p[0]; cfg.chap = p.slice(1).join('|');
-    var label = (chapters().filter(function (c) { return c.sub === cfg.sub && c.name === cfg.chap; })[0] || { label: 'Padhai' }).label + ' · ' + (cfg.chap || 'Poora subject');
+    var label = (chapters().filter(function (c) { return c.sub === cfg.sub && c.name === cfg.chap; })[0] || { label: 'Padhai' }).label + ' · ' + (cfg.chap || 'Whole subject');
     var total = cfg.mins * 60;
     st = { total: total, endAt: Date.now() + total * 1000, paused: false, leftAtPause: 0, away: 0, awayAt: 0, label: label, stopped: false, lofi: cfg.lofi, startedAt: Date.now(), pausedMs: 0,
       minsDone: function () { var m = Math.round((st.total - remaining()) / 60); return Math.max(0, m); } };
@@ -219,5 +219,5 @@
   };
   function onHoldRelease() { holdEnd(); }
   // live update for run screen (text only, no full repaint)
-  setInterval(function () { if (screen === 'away' && st) { var t = document.querySelector('#fl-body .fl-h'); if (t) t.textContent = 'Tum ' + Math.round((Date.now() - st.awayAt) / 1000) + ' sec ke liye bahar gaye'; } }, 1000);
+  setInterval(function () { if (screen === 'away' && st) { var t = document.querySelector('#fl-body .fl-h'); if (t) t.textContent = 'You ' + Math.round((Date.now() - st.awayAt) / 1000) + ' sec away'; } }, 1000);
 })();

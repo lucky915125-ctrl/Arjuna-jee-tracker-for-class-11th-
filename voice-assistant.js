@@ -1,4 +1,4 @@
-/* "Arjuna AI" bolo, AI on ho jaata hai, phir bolkar task/backlog jodo, hatao, poora karo, screen kholo, ya poocho.
+/* Say "Arjuna AI", AI on ho jaata hai, phir bolkar task/backlog jodo, hatao, poora karo, screen kholo, ya poocho.
    Ye tabhi chalta hai jab app khula ho aur screen on ho (browser band app me mic sunne nahi deta). */
 (function () {
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition, K = 'arjuna_wake', rec = null, state = 'wake', on = false, cmdT = null, mute = 0, btn, fails = 0;
@@ -59,60 +59,60 @@
         var s = norm(raw); if (!s) return;
         var sb = sub(s);
         var s0 = s;
-        if (/(voice|assistant|mic|sunna)\s*(band|off)/.test(s)) { on = false; localStorage.setItem(K, '0'); setUI(); state = 'wake'; try { rec && rec.stop(); } catch (e) {} return say('Voice assistant band kar diya. Mic button se dobara chalu karna.'); }
+        if (/(voice|assistant|mic|sunna)\s*(band|off)/.test(s)) { on = false; localStorage.setItem(K, '0'); setUI(); state = 'wake'; try { rec && rec.stop(); } catch (e) {} return say('Voice assistant turned off. Use the mic button to turn it back on.'); }
         if (/(dark|light)\s*mode|theme\s*(badlo|change)|theme badal/.test(s)) { if (window.cycleAppTheme) window.cycleAppTheme(); return say('Theme badal diya.'); }
-        if (/(awaaz|voice reply|bolna)\s*(band|off)|chup rahna/.test(s)) { localStorage.setItem('arjuna_saathi_voice', 'off'); return toast('Awaaz band. Ab sirf likha aayega.'); }
-        if (/(awaaz|voice reply|bolna)\s*(chalu|on)/.test(s)) { localStorage.setItem('arjuna_saathi_voice', 'on'); return say('Awaaz chalu.'); }
+        if (/(awaaz|voice reply|bolna)\s*(band|off)|chup rahna/.test(s)) { localStorage.setItem('arjuna_saathi_voice', 'off'); return toast('Voice off. Replies will be text only.'); }
+        if (/(awaaz|voice reply|bolna)\s*(chalu|on)/.test(s)) { localStorage.setItem('arjuna_saathi_voice', 'on'); return say('Voice on.'); }
         if (/\b(flip|palto|answer dikhao)\b/.test(s) && window.flipFlashcard) { window.flipFlashcard(); return; }
         if (/\b(remembered|yaad hai|yaad aa gaya)\b/.test(s) && window.rateFlashcard) { window.rateFlashcard('remembered'); return say('Badhiya!'); }
-        if (/\b(forgot|bhool gaya|yaad nahi)\b/.test(s) && window.rateFlashcard) { window.rateFlashcard('forgot'); return say('Koi baat nahi, dobara dekhenge.'); }
-        if (/check\s*in|daily bonus/.test(s) && window.claimDailyCheckIn) { window.claimDailyCheckIn(); return say('Daily check in ho gaya.'); }
+        if (/\b(forgot|bhool gaya|yaad nahi)\b/.test(s) && window.rateFlashcard) { window.rateFlashcard('forgot'); return say('No problem, we\'ll look again.'); }
+        if (/check\s*in|daily bonus/.test(s) && window.claimDailyCheckIn) { window.claimDailyCheckIn(); return say('Daily check-in done.'); }
         if (/\b(kholo|open|dikhao|jao|go to|khol do)\b/.test(s)) {
             for (var i = 0; i < SCR.length; i++) if (SCR[i][0].test(s)) { if (SCR[i][1] === 'home') (window.goBackToHub || function () { window.switchTab('app-hub'); })(); else window.switchTab(SCR[i][1]); return say(SCR[i][1] === 'home' ? 'Home khol diya.' : 'Khol diya.'); }
         }
         if (/\b(hatao|hata do|remove|delete|mita do|cancel)\b/.test(s)) {
             var q = strip(s);
-            if (/backlog/.test(s)) { var bl = J('arjunaHUD_backlog', []).filter(function (b) { return b.status !== 'done'; }), b = best(bl, function (x) { return x.chap + ' ' + x.task + ' ' + x.sub; }, q + ' ' + sb); if (!b) return say('Kaun sa backlog hatana hai? Chapter ka naam bolo.'); doConfirm(function () { window.deleteBacklogItem(b.id); }); return say(b.chap + ' ka backlog hata diya.'); }
-            var f = best(allTasks(), function (x) { return x.t.text + ' ' + (x.t.chap || ''); }, q + ' ' + sb); if (!f) return say('Kaun sa task hatana hai? Naam bolo.');
+            if (/backlog/.test(s)) { var bl = J('arjunaHUD_backlog', []).filter(function (b) { return b.status !== 'done'; }), b = best(bl, function (x) { return x.chap + ' ' + x.task + ' ' + x.sub; }, q + ' ' + sb); if (!b) return say('Which backlog item should I remove? Say the chapter name.'); doConfirm(function () { window.deleteBacklogItem(b.id); }); return say(b.chap + ' backlog removed.'); }
+            var f = best(allTasks(), function (x) { return x.t.text + ' ' + (x.t.chap || ''); }, q + ' ' + sb); if (!f) return say('Which task should I delete? Say its name.');
             var prev = localStorage.getItem('arjuna_selected_date'); localStorage.setItem('arjuna_selected_date', f.date);
             doConfirm(function () { window.deleteTask(f.t.id); }); if (prev) localStorage.setItem('arjuna_selected_date', prev);
             return say('Task hata diya.');
         }
         if (/\b(poora|complete|done|ho gaya|ho gayi|khatam|finish)\b/.test(s) && !/\badd\b/.test(s)) {
             var q2 = strip(s);
-            if (/backlog/.test(s)) { var bl2 = J('arjunaHUD_backlog', []).filter(function (b) { return b.status !== 'done'; }), b2 = best(bl2, function (x) { return x.chap + ' ' + x.task; }, q2 + ' ' + sb); if (!b2) return say('Kaun sa backlog poora hua?'); window.toggleBacklogStatus(b2.id); return say('Shabaash! Backlog poora ho gaya.'); }
-            var open2 = allTasks().filter(function (x) { return !x.t.completed; }), f2 = best(open2, function (x) { return x.t.text; }, q2 + ' ' + sb) || (!q2 && open2.length ? open2[0] : null); if (!f2) return say('Kaun sa task poora hua?');
+            if (/backlog/.test(s)) { var bl2 = J('arjunaHUD_backlog', []).filter(function (b) { return b.status !== 'done'; }), b2 = best(bl2, function (x) { return x.chap + ' ' + x.task; }, q2 + ' ' + sb); if (!b2) return say('Which backlog item is done?'); window.toggleBacklogStatus(b2.id); return say('Well done! Backlog item completed.'); }
+            var open2 = allTasks().filter(function (x) { return !x.t.completed; }), f2 = best(open2, function (x) { return x.t.text; }, q2 + ' ' + sb) || (!q2 && open2.length ? open2[0] : null); if (!f2) return say('Which task is done?');
             var pv = localStorage.getItem('arjuna_selected_date'); localStorage.setItem('arjuna_selected_date', f2.date);
             ['l', 'd', 'n'].forEach(function (k) { var cur = (window.getTodoList().find(function (t) { return t.id === f2.t.id; }) || { ldn: {} }).ldn || {}; if (!cur[k]) window.toggleLdnSubTask(f2.t.id, k); });
-            if (pv) localStorage.setItem('arjuna_selected_date', pv); return say('Shabaash! Task poora ho gaya.');
+            if (pv) localStorage.setItem('arjuna_selected_date', pv); return say('Well done! Task completed.');
         }
         if (/\b(add|jodo|jod|daalo|dalo|create|banao|likho|naya)\b/.test(s)) {
             if (/backlog/.test(s)) {
                 var sbj = sb || 'physics', chap = chapOf(sbj, s) || 'General Chapter', cnt = (s.match(/\b(\d{1,2})\b/) || [0, 1])[1] | 0 || 1, desc = strip(s, new RegExp(chap.toLowerCase().replace(/[^a-z0-9 ]/g, ' '), 'g')) || 'Pending Tasks';
-                if (typeof backlogData === 'undefined') return say('Backlog abhi load nahi hua.');
+                if (typeof backlogData === 'undefined') return say('Backlog hasn\'t loaded yet.');
                 backlogData.unshift({ id: Date.now(), sub: sbj.toUpperCase(), chap: chap, task: desc + ' (Qty: ' + cnt + ')', level: 'JEE Main', count: cnt, status: 'pending', lecDone: false, notesDone: false, dppDone: false });
                 localStorage.setItem('arjunaHUD_backlog', JSON.stringify(backlogData)); try { window.renderBacklog(); } catch (e) {}
-                return say(chap + ' ka backlog jod diya.');
+                return say(chap + ' backlog added.');
             }
             var date = parseDate(s), tm = parseTime(s), st = tm ? fmt(tm.h, tm.m) : '04:00 PM', en = tm ? fmt((tm.h + 1) % 24, tm.m) : '06:00 PM', time = st + ' - ' + en;
             var nice = date === ld(new Date()) ? 'aaj' : date;
-            if (/lecture/.test(s) && sb) { var ch = chapOf(sb, s) || 'General Chapter'; addTask('[Lecture] ' + sb.toUpperCase() + ': ' + ch, date, time, 'Lecture', sb, ch); return say(ch + ' ka lecture ' + nice + ' ' + st + ' par jod diya.'); }
+            if (/lecture/.test(s) && sb) { var ch = chapOf(sb, s) || 'General Chapter'; addTask('[Lecture] ' + sb.toUpperCase() + ': ' + ch, date, time, 'Lecture', sb, ch); return say(ch + ' lecture ' + nice + ' ' + st + ' par jod diya.'); }
             var txt = strip(s) || 'Naya task'; txt = txt.charAt(0).toUpperCase() + txt.slice(1);
             addTask(txt, date, time, 'Custom', sb, ''); return say('Task jod diya: ' + txt + ', ' + nice + ' ' + st + ' par.');
         }
         if (/\b(kya|kitne|kitna|batao|bolo|what|how many|sunao)\b/.test(s)) {
-            if (/backlog/.test(s)) { var n = J('arjunaHUD_backlog', []).filter(function (b) { return b.status !== 'done'; }).length; return say(n ? n + ' backlog pending hain.' : 'Koi backlog pending nahi hai.'); }
-            if (/xp|level|streak|rank/.test(s)) { var g = J('arjunaHUD_gamification', {}), xp = +g.xp || 0; return say('Aapke ' + xp + ' XP hain, Level ' + (Math.floor(xp / 500) + 1) + ', aur ' + (g.streak || 0) + ' din ki streak.'); }
-            var today = parseDate(s), lab = today === ld(new Date()) ? 'Aaj' : 'Us din', tl = allTasks().filter(function (x) { return x.date === today && !x.t.completed; });
-            return say(tl.length ? lab + ' ' + tl.length + ' kaam baaki hain: ' + tl.slice(0, 3).map(function (x) { return String(x.t.text).replace(/^\[[^\]]*\]\s*/, ''); }).join(', ') + '.' : lab + ' ke saare kaam ho gaye.');
+            if (/backlog/.test(s)) { var n = J('arjunaHUD_backlog', []).filter(function (b) { return b.status !== 'done'; }).length; return say(n ? n + ' backlog items pending.' : 'No backlog pending.'); }
+            if (/xp|level|streak|rank/.test(s)) { var g = J('arjunaHUD_gamification', {}), xp = +g.xp || 0; return say('Aapke ' + xp + ' XP, Level ' + (Math.floor(xp / 500) + 1) + ', aur ' + (g.streak || 0) + ' day streak.'); }
+            var today = parseDate(s), lab = today === ld(new Date()) ? 'Today' : 'That day', tl = allTasks().filter(function (x) { return x.date === today && !x.t.completed; });
+            return say(tl.length ? lab + ' ' + tl.length + ' tasks left: ' + tl.slice(0, 3).map(function (x) { return String(x.t.text).replace(/^\[[^\]]*\]\s*/, ''); }).join(', ') + '.' : lab + ' has all tasks done.');
         }
         var kb = J('arjuna_saathi_kb', []), hit = best(kb, function (x) { return x.q; }, s);
-        say(hit ? hit.a : 'Samajh nahi aaya. Task jodo, hatao, poora karo, ya kuch kholo bolo.');
+        say(hit ? hit.a : 'I didn\'t get that. Say add task, delete, mark done, or open something.');
     }
     function armIdle() { clearTimeout(cmdT); cmdT = setTimeout(function () { state = 'wake'; }, 600000); }
     var STOP = /(^|\b)(bye|chup|so jao|sleep|stop listening|bas karo|bas ab|band karo bas)(\b|$)/;
     var WAKE = /(?:^|\b)(arjun[a]?|arjan[a]?)\s*(a\.?\s?i\b|ai\b|ay\b|eye\b)/i, ALONE = /^\s*(hey |ok |okay )?arjun[a]?\s*$/i;
-    function setUI() { if (!btn) return; btn.classList.toggle('on', on); btn.title = on ? '"Arjuna AI" bolo' : 'Voice assistant band'; }
+    function setUI() { if (!btn) return; btn.classList.toggle('on', on); btn.title = on ? 'Say "Arjuna AI"' : 'Voice assistant off'; }
     function begin() {
         if (!SR || !on || rec || d.visibilityState !== 'visible') return;
         rec = new SR(); rec.lang = 'en-IN'; rec.continuous = true; rec.interimResults = false; rec.maxAlternatives = 1;
@@ -121,18 +121,18 @@
             var t = e.results[e.results.length - 1][0].transcript.trim(); if (!t) return;
             if (state === 'wake') {
                 var m = t.match(WAKE);
-                if (m || ALONE.test(t)) { var rest = m ? t.slice(t.search(WAKE) + m[0].length).replace(/^[\s,.]+/, '') : ''; if (rest.split(' ').length > 2) { state = 'active'; armIdle(); return handle(rest); } state = 'active'; toast('Haan, bolo… (ab baar baar bolna nahi padega)'); try { navigator.vibrate && navigator.vibrate(60); } catch (x) {} armIdle(); }
-            } else { armIdle(); var tt = t.replace(WAKE, '').trim() || t; if (STOP.test(norm(tt))) { state = 'wake'; clearTimeout(cmdT); return say('Theek hai. Jab chahiye, Arjuna AI bolna.'); } handle(tt); }
+                if (m || ALONE.test(t)) { var rest = m ? t.slice(t.search(WAKE) + m[0].length).replace(/^[\s,.]+/, '') : ''; if (rest.split(' ').length > 2) { state = 'active'; armIdle(); return handle(rest); } state = 'active'; toast('Yes, go ahead… (no need to say it again)'); try { navigator.vibrate && navigator.vibrate(60); } catch (x) {} armIdle(); }
+            } else { armIdle(); var tt = t.replace(WAKE, '').trim() || t; if (STOP.test(norm(tt))) { state = 'wake'; clearTimeout(cmdT); return say('OK. Say Arjuna AI whenever you need it.'); } handle(tt); }
         };
-        rec.onerror = function (e) { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { on = false; localStorage.setItem(K, '0'); setUI(); toast('Mic ki permission do (browser settings).'); } };
+        rec.onerror = function (e) { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { on = false; localStorage.setItem(K, '0'); setUI(); toast('Allow mic access (browser settings).'); } };
         rec.onend = function () { rec = null; if (on) { fails++; setTimeout(begin, Math.min(5000, 250 * fails)); } };
         rec.onstart = function () { fails = 0; };
         try { rec.start(); } catch (e) { rec = null; }
     }
     function toggle() {
-        if (!SR) return toast('Is browser me voice nahi chalta. Chrome use karo.');
+        if (!SR) return toast('Voice doesn\'t work in this browser. Use Chrome.');
         on = !on; localStorage.setItem(K, on ? '1' : '0'); setUI(); state = 'wake';
-        if (on) { toast('Ab "Arjuna AI" bolo'); begin(); } else if (rec) { try { rec.stop(); } catch (e) {} }
+        if (on) { toast('Ab Say "Arjuna AI"'); begin(); } else if (rec) { try { rec.stop(); } catch (e) {} }
     }
     function mk() {
         btn = d.createElement('button'); btn.id = 'imWake'; btn.type = 'button'; btn.setAttribute('aria-label', 'Arjuna AI voice on/off'); btn.innerHTML = '<i class="fas fa-microphone"></i>'; btn.onclick = toggle; d.body.appendChild(btn);

@@ -32,14 +32,14 @@
         var old = $('focusDone'); if (old) old.remove();
         var brk = mode === 'Short Break', o = document.createElement('div'); o.id = 'focusDone'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Session complete');
         o.innerHTML = '<canvas class="fd-cv" aria-hidden="true"></canvas><div class="fd-card"><svg class="fd-check" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"></circle><path d="M25 41 l10 10 l21 -22"></path></svg><div class="fd-title"></div><div class="fd-sub"></div><div class="fd-total"></div><button class="fd-go" type="button"></button><button class="fd-sec" type="button">Band karo</button></div>';
-        o.querySelector('.fd-title').textContent = brk ? 'Break khatam' : 'Session complete';
-        o.querySelector('.fd-sub').textContent = brk ? 'Charge ho gaye. Ab wapas padhai.' : mins + ' minute ka poora focus. Shabash!';
-        var go = o.querySelector('.fd-go'); go.textContent = brk ? 'Wapas padhai (25 min)' : '5 min ka break lo';
+        o.querySelector('.fd-title').textContent = brk ? 'Break over' : 'Session complete';
+        o.querySelector('.fd-sub').textContent = brk ? 'Recharged. Back to studying.' : mins + ' minutes of full focus. Well done!';
+        var go = o.querySelector('.fd-go'); go.textContent = brk ? 'Back to study (25 min)' : 'Take a 5 min break';
         function close() { o.remove(); }
         go.onclick = function () { close(); if (brk) { window.setTimerMode(25, 'Pomodoro'); } else { window.setTimerMode(5, 'Short Break'); } window.toggleTimer(); };
         o.querySelector('.fd-sec').onclick = close;
         document.body.appendChild(o); confetti(o.querySelector('.fd-cv'));
-        setTimeout(function () { var s = window.focusStats; if (s && !brk) o.querySelector('.fd-total').textContent = 'Aaj tak: ' + s.minutes + ' min, ' + s.sessions + ' sessions'; }, 50);
+        setTimeout(function () { var s = window.focusStats; if (s && !brk) o.querySelector('.fd-total').textContent = 'Today so far: ' + s.minutes + ' min, ' + s.sessions + ' sessions'; }, 50);
         if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
     };
 })();

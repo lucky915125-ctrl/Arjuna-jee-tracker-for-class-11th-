@@ -80,7 +80,7 @@
     </div>
 
     <p class="pw-subtext">
-      Apne study dashboard, daily plan aur test tracker mein enter karne ke liye sign in karo.
+      Sign in to open your study dashboard, daily plan and test tracker.
     </p>
 
     <!-- Continue with Google (PW Style Primary Social Auth) -->
@@ -94,7 +94,7 @@
       <span>Continue with Google</span>
     </button>
 
-    <div class="pw-divider"><span>ya Email / Mobile se</span></div>
+    <div class="pw-divider"><span>or with Email / Mobile</span></div>
 
     <!-- Sign In vs New Account Switch -->
     <div class="pw-tabs" role="tablist">
@@ -121,11 +121,11 @@
 
       <!-- Name field: Sirf New Account tab par dikhega -->
       <div class="pw-field" id="pwNameGroup" hidden>
-        <label for="studentNameInput">Student Poora Naam</label>
+        <label for="studentNameInput">Student full name</label>
         <input
           type="text"
           id="studentNameInput"
-          placeholder="Apna poora naam likho"
+          placeholder="Enter your full name"
           autocomplete="name"
         />
       </div>
@@ -136,7 +136,7 @@
           <input
             type="password"
             id="studentPassInput"
-            placeholder="Apna password ya PIN enter karo"
+            placeholder="Enter your password or PIN"
             autocomplete="current-password"
             required
           />
@@ -158,7 +158,7 @@
     </form>
 
     <div class="pw-footer">
-      <span><i class="fas fa-lock"></i> Data sirf aapke phone me saved rehta hai</span>
+      <span><i class="fas fa-lock"></i> Your data stays saved on your phone only</span>
       <button type="button" class="pw-guest-link" onclick="handleQuickGuestLogin()">Guest Entry →</button>
     </div>
   </div>
@@ -288,7 +288,7 @@
 
             <div class="hud-card" style="text-align: center; border-color: var(--cyan-glow);">
                 <div class="card-header-sm" style="color: var(--cyan-glow);">STUDY ANALYTICS & SCREEN TIME</div>
-                <div style="font-size: 0.75rem; color: var(--text-sub); margin-bottom: 12px;">Apne daily, weekly, aur monthly study hours aur subject-wise progress yahan dekhein!</div>
+                <div style="font-size: 0.75rem; color: var(--text-sub); margin-bottom: 12px;">See your daily, weekly and monthly study hours and subject-wise progress here!</div>
                 <button class="btn-action" style="border-color: var(--cyan-glow); color: var(--cyan-glow); margin: 0;" onclick="switchTab('analytics')">OPEN STUDY ANALYTICS</button>
             </div>
 
@@ -411,7 +411,7 @@
     <div class="card-header-sm" style="color: var(--cyan-glow); font-size: 0.78rem; font-weight: bold; margin-bottom: 6px;">
         <i class="fas fa-plus-circle"></i> QUICK LECTURE TO-DO & TASK ADDER
     </div>
-    <div style="font-size: 0.68rem; color: var(--text-sub); margin-bottom: 10px;">Target date, subject aur chapter select karein (L-D-N included):</div>
+    <div style="font-size: 0.68rem; color: var(--text-sub); margin-bottom: 10px;">Pick a target date, subject and chapter:</div>
     
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
         <div>
@@ -458,7 +458,7 @@
         <input type="date" id="customTaskDate" class="input-box" style="margin-bottom:0; width:100%; box-sizing:border-box; font-size:0.75rem; padding:6px;">
     </div>
 
-    <input type="text" id="taskInputText" placeholder="Task ka naam likhein (e.g., Rotational Motion)..." style="width: 100%; padding: 7px 10px; margin-bottom: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 6px; box-sizing: border-box; font-size: 0.75rem; outline: none;">
+    <input type="text" id="taskInputText" placeholder="Enter a task name (e.g., Rotational Motion)..." style="width: 100%; padding: 7px 10px; margin-bottom: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 6px; box-sizing: border-box; font-size: 0.75rem; outline: none;">
     
     <div style="display: flex; gap: 8px; margin-bottom: 8px;">
         <select id="taskCategorySelect" onchange="handleCustomCategoryChange()" style="flex: 1; padding: 7px; background: #0f172a; border: 1px solid #ffcc00; color: #fff; border-radius: 6px; font-size: 0.72rem; outline: none;">
@@ -740,7 +740,7 @@
             </div>
             <div class="hud-card" style="border-color: var(--cyan-glow);">
                 <div class="card-header-sm" style="color: var(--cyan-glow);">CHAPTER-WISE FORMULA VIEWER</div>
-                <div style="font-size: 0.75rem; color: var(--text-sub); margin-bottom: 12px;">Subject aur specific chapter select karke formulas dekhein:</div>
+                <div style="font-size: 0.75rem; color: var(--text-sub); margin-bottom: 12px;">Pick a subject and chapter to see its formulas:</div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;">
                     <select id="filterFormSub" class="input-box" onchange="updateFilterChapters(); renderChapterFormulas();" style="margin-bottom:0;">
                         <option value="all">All Subjects</option>
@@ -761,7 +761,7 @@
         <div id="view-flashcards" class="section-view" style="display: none;">
             <div class="hud-card" style="border-color: var(--cyan-glow); text-align: center; padding: 20px;">
                 <div class="card-header-sm" style="color: var(--cyan-glow); margin-bottom: 10px;">ACTIVE RECALL FLASHCARDS</div>
-                <div style="font-size: 0.75rem; color: var(--text-sub); margin-bottom: 20px;">Card par click karke answer dekhein aur apni memory test karein!</div>
+                <div style="font-size: 0.75rem; color: var(--text-sub); margin-bottom: 20px;">Tap a card to see the answer and test your memory!</div>
                 <div id="flashcardWrapper" onclick="flipFlashcard()" style="perspective: 1000px; width: 100%; height: 180px; cursor: pointer; margin-bottom: 15px;">
                     <div id="flashcardInner" style="position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-style; background: rgba(3, 7, 18, 0.8); border: 1px solid var(--cyan-glow); border-radius: 14px; display: flex; align-items: center; justify-content: center; padding: 15px; box-shadow: 0 0 20px rgba(0,240,255,0.1);">
                         <div id="cardFront" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 10px;">
@@ -787,7 +787,7 @@
         <div id="view-heatmap" class="section-view" style="display: none;">
             <div class="hud-card" style="border-color: var(--danger-color); margin-bottom: 15px;">
                 <div class="card-header-sm" style="color: var(--danger-color); margin-bottom: 6px;">WEAK TOPIC HEATMAP & ANALYTICS</div>
-                <div style="font-size: 0.75rem; color: var(--text-sub); margin-bottom: 15px;">Aapke Error Book aur test performance ke adhar par chapters ki status:</div>
+                <div style="font-size: 0.75rem; color: var(--text-sub); margin-bottom: 15px;">Chapter status based on your Mistake Book and test performance:</div>
                 <div class="subject-selector" style="margin-bottom: 15px;">
                     <button class="sub-btn active" id="btn-heat-physics" onclick="renderHeatmap('physics')">PHYSICS</button>
                     <button class="sub-btn" id="btn-heat-chemistry" onclick="renderHeatmap('chemistry')">CHEMISTRY</button>
@@ -817,7 +817,7 @@
         <div id="view-analytics" class="section-view" style="display: none;">
             <div class="hud-card" style="border-color: var(--cyan-glow); position: relative; z-index: 10; clear: both;">
                 <div class="card-header-sm" style="color: var(--cyan-glow);">STUDY ANALYTICS & USAGE DASHBOARD</div>
-                <div style="font-size: 0.75rem; color: var(--text-sub); margin-bottom: 15px;">Daily, Weekly, aur Monthly apna study time aur question/lecture progress track karein!</div>
+                <div style="font-size: 0.75rem; color: var(--text-sub); margin-bottom: 15px;">Track your study time and question/lecture progress daily, weekly and monthly!</div>
                 <div class="subject-selector" style="margin-bottom: 15px;">
                     <button class="sub-btn active" id="btn-anal-daily" onclick="switchAnalyticsMode('daily')">DAILY</button>
                     <button class="sub-btn" id="btn-anal-weekly" onclick="switchAnalyticsMode('weekly')">WEEKLY</button>
@@ -868,7 +868,7 @@
             </div>
             <div class="hud-card" style="border-color: var(--purple-glow); position: relative; z-index: 10; clear: both;">
                 <div class="card-header-sm" style="color: var(--purple-glow);">SUBJECT & CHAPTER ACTIVITY LOG & GAUGES</div>
-                <div style="font-size: 0.75rem; color: var(--text-sub); margin-bottom: 12px;">Daily, Weekly, ya Monthly ke adhar par subject-wise activity aur progress meters:</div>
+                <div style="font-size: 0.75rem; color: var(--text-sub); margin-bottom: 12px;">Subject-wise activity and progress meters, daily, weekly or monthly:</div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; text-align: center; margin-bottom: 15px; background: rgba(3,7,18,0.4); padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
                     <div>
                         <div style="font-size: 0.6rem; color: var(--cyan-glow); font-weight: bold; margin-bottom: 4px;">PHYSICS</div>
@@ -887,7 +887,7 @@
                     </div>
                 </div>
                 <div id="analyticsDetailsContainer" style="display: flex; flex-direction: column; gap: 10px;">
-                    <div style="text-align: center; color: var(--text-sub); font-size: 0.75rem; padding: 20px;">Koyi data uplabdh nahi hai.</div>
+                    <div style="text-align: center; color: var(--text-sub); font-size: 0.75rem; padding: 20px;">No data available.</div>
                 </div>
             </div>
         </div>
@@ -1007,7 +1007,7 @@
     <!-- 1. ARJUNA BATTLE PASS CARD (Jo gayab ho gaya tha) -->
     <div class="hud-card" style="border-color: #ffcc00; margin-bottom: 15px; padding: 16px; text-align: center;">
         <div style="font-size: 0.85rem; font-weight: bold; color: #ffcc00; margin-bottom: 4px;">ARJUNA ELITE BATTLE PASS (XP & STREAK)</div>
-        <div style="font-size: 0.7rem; color: var(--text-sub); margin-bottom: 12px;">Padhai karo, XP earn karo aur IIT Bombay ka safar tay karo!</div>
+        <div style="font-size: 0.7rem; color: var(--text-sub); margin-bottom: 12px;">Study, earn XP and take the road to IIT Bombay!</div>
 
         <!-- CURRENT RANK DISPLAY -->
         <div style="background: rgba(255, 204, 0, 0.08); border: 1px solid rgba(255, 204, 0, 0.3); border-radius: 12px; padding: 12px; margin-bottom: 12px;">
@@ -1037,7 +1037,7 @@
     <!-- 2. LEADERBOARD TABLE CARD -->
     <div class="hud-card" style="border-color: #ec4899; padding: 16px;">
         <div style="font-size: 0.85rem; font-weight: bold; color: #ec4899; margin-bottom: 4px;">🏆 ARJUNA ELITE LEADERBOARD</div>
-        <div style="font-size: 0.7rem; color: var(--text-sub); margin-bottom: 12px;">Dosto aur doosre aspirants ke sath apni rank aur XP compare karein:</div>
+        <div style="font-size: 0.7rem; color: var(--text-sub); margin-bottom: 12px;">Compare your rank and XP with friends and other aspirants:</div>
 
         <!-- LEADERBOARD LIST CONTAINER -->
         <div id="leaderboardListContainer" style="display: flex; flex-direction: column; gap: 8px;">
@@ -1117,7 +1117,7 @@
             <button id="timerToggleBtn" class="focus-go" onclick="toggleTimer()">START</button>
             <button class="focus-reset" onclick="resetTimer()">Reset</button>
         </div>
-        <div class="focus-tip">Phone door rakho. Ek hi kaam, poora dhyan.</div>
+        <div class="focus-tip">Keep your phone away. One task, full focus.</div>
     </div>
     <div class="focus-stats">
         <div><b id="totalFocusMinutes">0 Mins</b><span>Total focus</span></div>
@@ -1128,8 +1128,8 @@
 <!-- PW STYLE APP HUB DASHBOARD VIEW -->
 <div id="view-app-hub" class="section-view active">
     
-    <!-- Aaj ka mission -->
-    <section class="hud-card home-hero" aria-label="Aaj ka mission">
+    <!-- Today's mission -->
+    <section class="hud-card home-hero" aria-label="Today's mission">
         <svg class="rings" viewBox="0 0 120 120" width="116" height="116" aria-hidden="true">
             <g fill="none" stroke-linecap="round">
                 <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,.12)" stroke-width="7"/>
@@ -1138,12 +1138,12 @@
                 <circle cx="60" cy="60" r="24" stroke="rgba(255,255,255,.06)" stroke-width="3"/>
             </g>
             <text id="heroDays" x="60" y="62" text-anchor="middle" font-size="30" font-weight="700" fill="#F4F6FF" font-family="Plus Jakarta Sans,Hind,sans-serif">0</text>
-            <text x="60" y="82" text-anchor="middle" font-size="13" fill="#8E98C0">din baaki</text>
+            <text x="60" y="82" text-anchor="middle" font-size="13" fill="#8E98C0">days left</text>
         </svg>
         <div class="hero-text">
             <div class="hero-name" id="heroName">Namaste</div>
             <div class="hero-line" id="heroLine"></div>
-            <div class="hero-actions"><button class="hero-chip" id="heroDone" onclick="switchTab('todo')">Aaj ka plan banao</button><button class="hero-chip hero-go" id="heroGo" onclick="switchTab('focus')" hidden>Focus shuru karo</button></div>
+            <div class="hero-actions"><button class="hero-chip" id="heroDone" onclick="switchTab('todo')">Make today's plan</button><button class="hero-chip hero-go" id="heroGo" onclick="switchTab('focus')" hidden>Start focus</button></div>
         </div>
     </section>
 
@@ -1155,7 +1155,7 @@
 
     <button class="more-head" type="button" aria-expanded="false" onclick="toggleMoreFeatures(this)"><span> All  features</span><i class="fas fa-chevron-down"></i></button>
     <div class="more-list" hidden>
-        <button class="more-item" type="button" onclick="openSectionWithBack('todo')">Aaj ka Plan</button>
+        <button class="more-item" type="button" onclick="openSectionWithBack('todo')">Today's Plan</button>
         <button class="more-item" type="button" onclick="openSectionWithBack('backlog')">Backlog Clear</button>
         <button class="more-item" type="button" onclick="openSectionWithBack('flashcards')">Flashcards</button>
         <button class="more-item" type="button" onclick="openSectionWithBack('practice')">Practice Zone</button>

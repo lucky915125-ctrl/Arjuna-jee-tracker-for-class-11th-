@@ -13,23 +13,23 @@
     var canSolution = st.firstHintAt && (Date.now() - st.firstHintAt) > 120000;
     var left = st.firstHintAt ? Math.max(0, 120 - Math.round((Date.now() - st.firstHintAt) / 1000)) : 120;
     b.innerHTML =
-      '<div class="ds-top"><div><h1>Doubt Scanner</h1><div class="ds-sub">Sawal ki photo lo, pehle khud try karo</div></div><button class="ds-ico" data-ds="clear">↺</button></div>' +
-      '<label class="ds-drop">' + (st.image ? '<img src="' + st.image.preview + '">' : '📷 Sawal ki photo chuno') +
+      '<div class="ds-top"><div><h1>Doubt Scanner</h1><div class="ds-sub">Take a photo of the question, try it yourself first</div></div><button class="ds-ico" data-ds="clear">↺</button></div>' +
+      '<label class="ds-drop">' + (st.image ? '<img src="' + st.image.preview + '">' : '📷 Choose question photo') +
         '<input type="file" accept="image/*" id="ds-file" style="display:none"></label>' +
-      '<textarea class="ds-q" id="ds-q" placeholder="Ya sawal yahan likho">' + esc(st.question) + '</textarea>' +
+      '<textarea class="ds-q" id="ds-q" placeholder="Or type the question here">' + esc(st.question) + '</textarea>' +
       '<div class="ds-chips">' +
         ['Physics', 'Chemistry', 'Maths'].map(function (s) { return '<button class="ds-chip' + (st.subject === s ? ' on' : '') + '" data-ds="sub" data-v="' + s + '">' + s + '</button>'; }).join('') +
       '</div>' +
-      '<div class="ds-lbl">Hint ladder · ek ek karke</div>' +
+      '<div class="ds-lbl">Hint ladder · one at a time</div>' +
       (st.hint1 ? '<div class="ds-card g"><b>💡 Hint 1 · Free</b><div>' + esc(st.hint1) + '</div></div>' :
-        '<button class="ds-card g ds-btn" data-ds="hint1">💡 Hint 1 · Free <small>(sochne ke liye)</small></button>') +
+        '<button class="ds-card g ds-btn" data-ds="hint1">💡 Hint 1 · Free <small>(to think it through)</small></button>') +
       (st.hint1 && !st.hint2 ? '<button class="ds-card g ds-btn" data-ds="hint2">💡 Hint 2 <small>(thoda aur)</small></button>' : '') +
       (st.hint2 ? '<div class="ds-card g"><b>💡 Hint 2</b><div>' + esc(st.hint2) + '</div></div>' : '') +
-      (st.solution ? '<div class="ds-card y"><b>✅ Poora solution</b><div>' + esc(st.solution) + '</div></div>' :
-        '<div class="ds-card dim"><b>🔒 Poora solution</b><div>' + (st.firstHintAt ? (canSolution ? '<button class="ds-link" data-ds="solution">Ab dekho</button>' : left + ' sec khud try karne ke baad khulega') : '2 min khud try karne ke baad khulega') + '</div></div>') +
-      (st.busy ? '<div class="ds-note">AI soch raha hai…</div>' : '') +
+      (st.solution ? '<div class="ds-card y"><b>✅ Full solution</b><div>' + esc(st.solution) + '</div></div>' :
+        '<div class="ds-card dim"><b>🔒 Full solution</b><div>' + (st.firstHintAt ? (canSolution ? '<button class="ds-link" data-ds="solution">Show now</button>' : left + ' sec after you try it yourself') : 'Unlocks after 2 min of trying it yourself') + '</div></div>') +
+      (st.busy ? '<div class="ds-note">AI is thinking…</div>' : '') +
       (st.err ? '<div class="ds-err">' + esc(st.err) + '</div>' : '') +
-      '<button class="ds-main" data-ds="save"' + (st.question || st.image ? '' : ' disabled') + '>📕 Galti Book me save karo</button>';
+      '<button class="ds-main" data-ds="save"' + (st.question || st.image ? '' : ' disabled') + '>📕 Save to Mistake Book</button>';
     var f = $('ds-file');
     if (f) f.onchange = function () { pick(f.files[0]); };
   }
@@ -53,29 +53,29 @@
     return out.text || '';
   }
 
-  var BASE = 'Tum ek JEE tutor ho. Student ko poora solution MAT do. ';
+  var BASE = 'You are a JEE tutor. Do NOT give the full solution. ';
   async function run(kind) {
     st.err = ''; st.busy = true; render();
     try {
       st.question = (($('ds-q') || {}).value || st.question || '').trim();
-      var subj = st.subject + '. Sawal: ' + (st.question || '(photo me dekho)');
+      var subj = st.subject + '. Sawal: ' + (st.question || '(see the photo)');
       if (kind === 'hint1') {
         st.hint1 = await ask(BASE + 'Sirf ek chhota HINT do (2 line): kaunsa concept/formula lagega. Subject: ' + subj, true);
         st.firstHintAt = Date.now();
       } else if (kind === 'hint2') {
-        st.hint2 = await ask(BASE + 'Ab ek aur HINT do (2-3 line): pehla step kaise shuru karein, lekin answer nahi. Subject: ' + subj, true);
+        st.hint2 = await ask(BASE + 'Give one more HINT (2-3 lines): how to start the first step, but not the answer. Subject: ' + subj, true);
       } else if (kind === 'solution') {
-        st.solution = await ask('Is sawal ka step-by-step solution Hindi/Hinglish me do, clear steps me. Subject: ' + subj, true);
+        st.solution = await ask('Give a clear step-by-step solution in simple English. Subject: ' + subj, true);
       }
-    } catch (e) { st.err = 'AI jawab nahi de paya: ' + e.message; }
+    } catch (e) { st.err = 'AI couldn\'t answer: ' + e.message; }
     st.busy = false; render();
   }
 
   function saveToBook() {
     var book = []; try { book = JSON.parse(localStorage.getItem('arjunaHUD_errorbook') || '[]'); } catch (e) {}
-    book.unshift({ id: Date.now(), sub: st.subject.toUpperCase(), chap: st.topic, desc: (st.question || 'Photo wala sawal') + (st.hint1 ? ' | Hint: ' + st.hint1 : ''), level: 'JEE Main', image: null, resolved: false });
+    book.unshift({ id: Date.now(), sub: st.subject.toUpperCase(), chap: st.topic, desc: (st.question || 'Question from photo') + (st.hint1 ? ' | Hint: ' + st.hint1 : ''), level: 'JEE Main', image: null, resolved: false });
     localStorage.setItem('arjunaHUD_errorbook', JSON.stringify(book.slice(0, 300)));
-    alert('Galti Book me save ho gaya.');
+    alert('Saved to Mistake Book.');
   }
 
   function onClick(e) {

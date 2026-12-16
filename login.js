@@ -54,20 +54,20 @@
     window.submitPwAuth = function (ev) {
         if (ev && ev.preventDefault) ev.preventDefault();
         var id = (($('pwEmailInput') || {}).value || '').trim(), pass = (($('studentPassInput') || {}).value || '').trim(), nm = (($('studentNameInput') || {}).value || '').trim();
-        if (!id) return say('Pehle Email ID ya 10-digit Mobile Number likho.');
-        if (mode === 'signup' && nm.length < 2) return say('New Account ke liye apna poora naam likho.');
-        if (pass.length < 4) return say('Password ya PIN kam se kam 4 characters ka hona chahiye.');
+        if (!id) return say('First enter an email ID or a 10-digit mobile number.');
+        if (mode === 'signup' && nm.length < 2) return say('Enter your full name for a new account.');
+        if (pass.length < 4) return say('Password or PIN must be at least 4 characters.');
         var known = names()[id.toLowerCase()], a = auth();
-        if (!a) { if (mode === 'signup') return complete(nm, id); if (known) return complete(known, id); if (nm.length >= 2) return complete(nm, id); return say('Internet ya Firebase load nahi hua. Dobara try karo.'); }
+        if (!a) { if (mode === 'signup') return complete(nm, id); if (known) return complete(known, id); if (nm.length >= 2) return complete(nm, id); return say('Internet or Firebase didn\'t load. Try again.'); }
         var email = toEmail(id), pw = pass + '_arjuna';
-        say('Ruko, sign-in ho raha hai...');
+        say('Please wait, signing in...');
         function fail(err) {
             var c = (err && err.code) || '';
-            say(c === 'auth/email-already-in-use' ? 'Ye ID pehle se bani hai. "Sign In" tab se login karo.' :
-                (c === 'auth/invalid-credential' || c === 'auth/wrong-password' || c === 'auth/user-not-found') ? 'ID ya password galat hai. Naya ho to "Create Account" karo.' :
-                c === 'auth/operation-not-allowed' ? 'Firebase me Email/Password login on nahi hai (Console > Authentication > Sign-in method).' :
-                c === 'auth/network-request-failed' ? 'Internet check karo.' :
-                c === 'auth/too-many-requests' ? 'Bahut baar try kiya. Thodi der baad dobara karo.' : 'Login nahi ho paya (' + c + ').');
+            say(c === 'auth/email-already-in-use' ? 'This ID already exists. Log in from the "Sign In" tab.' :
+                (c === 'auth/invalid-credential' || c === 'auth/wrong-password' || c === 'auth/user-not-found') ? 'Wrong ID or password. If you are new, tap "Create Account".' :
+                c === 'auth/operation-not-allowed' ? 'Email/Password sign-in is off in Firebase (Console > Authentication > Sign-in method).' :
+                c === 'auth/network-request-failed' ? 'Check your internet connection.' :
+                c === 'auth/too-many-requests' ? 'Too many attempts. Try again later.' : 'Login failed (' + c + ').');
         }
         function create() { return a.createUserWithEmailAndPassword(email, pw).then(function (r) { return r.user.updateProfile({ displayName: nm || known || nameFrom(id) }).catch(function () {}).then(function () { return r; }); }); }
         var p = mode === 'signup' ? create() : a.signInWithEmailAndPassword(email, pw).catch(function (err) {
@@ -86,17 +86,17 @@
     }
     window.handleGoogleSignIn = function () {
         say('');
-        if (isWebView()) return say('APK ke andar Google login nahi chalta (Google ki policy). Email se sign-in karo, ya browser me website kholke Google se aao.');
+        if (isWebView()) return say('Google login doesn\'t work inside the APK (Google policy). Sign in with email, or open the website in a browser and sign in with Google.');
         var a = auth();
-        if (!a || !firebase.auth.GoogleAuthProvider) return say('Google login abhi available nahi hai. Email ya Guest se aa jao.');
+        if (!a || !firebase.auth.GoogleAuthProvider) return say('Google login isn\'t available right now. Use email or continue as guest.');
         var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
         a.signInWithPopup(p).then(function (r) { var u = (r && r.user) || {}; afterAuth(u, u.displayName, u.email || ''); }).catch(function (err) {
             var c = (err && err.code) || '';
             if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment') { a.signInWithRedirect(p).catch(function () { say('Google login redirect fail hua.'); }); return; }
             if (c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request') return;
-            if (c === 'auth/unauthorized-domain') return say('Firebase Console me is website ka domain authorize karo.');
-            if (c === 'auth/operation-not-allowed' || c === 'auth/configuration-not-found') return say('Firebase Console me Google Sign-In enable karo.');
-            say('Google login nahi ho paya. Email ya Guest se aa jao.');
+            if (c === 'auth/unauthorized-domain') return say('Authorize this website\'s domain in the Firebase Console.');
+            if (c === 'auth/operation-not-allowed' || c === 'auth/configuration-not-found') return say('Enable Google Sign-In in the Firebase Console.');
+            say('Google login failed. Use email or continue as guest.');
         });
     };
     window.logoutArjunaSession = function () {

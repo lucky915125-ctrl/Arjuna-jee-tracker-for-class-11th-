@@ -15,8 +15,8 @@
     for (var i = 1; i < p.length; i++) if (p[i] <= p[i - 1]) p[i] = p[i - 1] + 1;
     return p;
   }
-  var M5 = ['Pehle 5 minute: dhyan se suno, phone door rakho', 'Koi concept samajh na aaye to abhi note kar lo', 'Aadha lecture ho gaya. Ab tak ka ek point apne words mein likh lo', 'Ab tak ke doubts ki list bana lo', 'Lecture khatam hone wala hai. Notes poore karo'];
-  var M4 = ['Focus check: dhyan se suno aur notes banate raho', 'Aadha lecture ho gaya. Ek point apne words mein likh lo', 'Aakhri hissa: doubts ki list bana lo', 'Lecture khatam hone wala hai. Notes poore karo'];
+  var M5 = ['First 5 minutes: listen carefully, keep your phone away', 'If a concept isn\'t clear, note it down now', 'Half the lecture is done. Write one point so far in your own words', 'Make a list of your doubts so far', 'The lecture is ending. Complete your notes'];
+  var M4 = ['Focus check: keep listening and keep taking notes', 'Half the lecture is done. Write one point in your own words', 'Final stretch: make your doubt list', 'The lecture is ending. Complete your notes'];
   /* aaj se agle 3 din ke saare lecture ke alerts */
   function plan(days) {
     var out = [], now = new Date();
@@ -29,7 +29,7 @@
         var id = t.id != null ? String(t.id) : date + '-' + ti;
         pts.forEach(function (m, i) {
           var at = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, s[0] + m).getTime(), left = D - m;
-          out.push({ key: id + '|L' + (i + 1), task: t, done: isDone(t), at: at, title: '\uD83D\uDCD6 ' + name + (left > 0 ? ' \u00B7 ' + left + ' min baaki' : ''), body: M[i] });
+          out.push({ key: id + '|L' + (i + 1), task: t, done: isDone(t), at: at, title: '\uD83D\uDCD6 ' + name + (left > 0 ? ' \u00B7 ' + left + ' min left' : ''), body: M[i] });
         });
       });
     }

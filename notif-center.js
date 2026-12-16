@@ -55,23 +55,23 @@
   /* panel */
   function dayLabel(ts) {
     var d = new Date(ts), t = new Date(), y = new Date(t.getFullYear(), t.getMonth(), t.getDate() - 1);
-    if (d.toDateString() === t.toDateString()) return 'Aaj'; if (d.toDateString() === y.toDateString()) return 'Kal';
+    if (d.toDateString() === t.toDateString()) return 'Today'; if (d.toDateString() === y.toDateString()) return 'Yesterday';
     return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   }
   function tm(ts) { return new Date(ts).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function paint() {
     var box = document.getElementById('arNtBody'); if (!box) return;
-    if (!items.length) { box.innerHTML = '<div class="ntE">Abhi koi notification nahi.<br><small>Reminder, class alert aur lecture ke alerts yahan save hote hain.</small></div>'; return; }
+    if (!items.length) { box.innerHTML = '<div class="ntE">No notifications yet.<br><small>Reminders, class alerts and lecture alerts are saved here.</small></div>'; return; }
     var h = '', cur = '';
     items.forEach(function (i) { var l = dayLabel(i.ts); if (l !== cur) { cur = l; h += '<div class="ntD">' + esc(l) + '</div>'; } h += '<div class="ntI' + (i.read ? '' : ' un') + '"><div class="ntT"><b>' + esc(i.title) + '</b><time>' + tm(i.ts) + '</time></div>' + (i.body ? '<p>' + esc(i.body) + '</p>' : '') + '</div>'; });
     box.innerHTML = h;
   }
   function open() {
     var p = document.getElementById('arNt');
-    if (!p) { p = document.createElement('div'); p.id = 'arNt'; p.innerHTML = '<div class="ntH"><button type="button" id="arNtX" aria-label="Band karo">&#8592;</button><b>Notifications</b><button type="button" id="arNtC">Clear</button></div><div id="arNtBody"></div>'; document.body.appendChild(p);
+    if (!p) { p = document.createElement('div'); p.id = 'arNt'; p.innerHTML = '<div class="ntH"><button type="button" id="arNtX" aria-label="Close">&#8592;</button><b>Notifications</b><button type="button" id="arNtC">Clear</button></div><div id="arNtBody"></div>'; document.body.appendChild(p);
       p.querySelector('#arNtX').onclick = function () { p.classList.remove('on'); };
-      p.querySelector('#arNtC').onclick = function () { if (confirm('Saari notifications hata dein?')) { delN(items.map(function (i) { return i.id; })); items = []; badge(); paint(); } }; }
+      p.querySelector('#arNtC').onclick = function () { if (confirm('Delete all notifications?')) { delN(items.map(function (i) { return i.id; })); items = []; badge(); paint(); } }; }
     p.classList.toggle('dh', !!document.querySelector('#ar2.dh')); load().then(function () { paint(); p.classList.add('on'); setTimeout(function () { var ch = items.filter(function (i) { return !i.read; }); ch.forEach(function (i) { i.read = true; putN(i); }); badge(); }, 1200); });
   }
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.arbell')) { e.preventDefault(); open(); } });

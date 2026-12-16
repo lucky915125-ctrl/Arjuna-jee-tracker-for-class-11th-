@@ -16,17 +16,17 @@
     var SUBJ = [['phy', 'Physics', '125,243,255'], ['chem', 'Chemistry', '255,90,95'], ['math', 'Maths', '255,217,138']];
     function say(k, s) {
         var n = Math.floor(Date.now() / 864e5) % 2;
-        if (k === 'phy') return s.left > 0 ? ['Aaj ' + s.left + ' task baaki hain. Chalo, speed pakdo!', 'Force lagao, ' + s.left + ' task nikal do!'][n] : (s.total ? 'Sab done! Ek DPP bonus ho jaye?' : 'Aaj ka plan banao, main saath hoon.');
-        if (k === 'chem') return s.pend > 0 ? [s.pend + ' backlog pending. Ek-ek reaction ki tarah clear karte hain.', 'Backlog ' + s.pend + ' hai. Aaj thoda kam karein?'][n] : 'Backlog zero! Ab Galti Book dekh lo.';
-        return s.q > 0 ? [s.q + ' questions ho chuke. Aaj 5 aur?', 'Ab tak ' + s.q + ' solve! Streak mat todna.'][n] : 'Pehla question solve karo, baaki khud ban jayenge.';
+        if (k === 'phy') return s.left > 0 ? ['Today ' + s.left + ' tasks left. Let\'s go, build speed!', 'Push on, ' + s.left + ' task nikal do!'][n] : (s.total ? 'All done! One bonus DPP?' : 'Make today\'s plan, I\'m with you.');
+        if (k === 'chem') return s.pend > 0 ? [s.pend + ' backlog pending. Let\'s clear them one by one.', 'Backlog ' + s.pend + ' is high. Shall we cut back a bit today?'][n] : 'Backlog zero! Now check your Mistake Book.';
+        return s.q > 0 ? [s.q + ' questions done. 5 more today?', 'Ab tak ' + s.q + ' solve! Streak mat todna.'][n] : 'Solve the first question, the rest will follow.';
     }
 
     function build() {
         var b = $('widgetBoard'); if (!b || b.dataset.on) return; b.dataset.on = '1';
         b.innerHTML =
-            '<button class="widget" style="--w:242,184,75" type="button" onclick="openSectionWithBack(\'todo\')"><span class="w-label">Aaj ka task</span><span class="w-big" id="wTasks">0</span><span class="w-sub" id="wTasksSub">Plan banao</span><span class="w-bar"><i id="wTasksBar"></i></span></button>' +
-            '<button class="widget" style="--w:255,90,95" type="button" onclick="openSectionWithBack(\'backlog\')"><span class="w-label">Total backlog</span><span class="w-big" id="wBack">0</span><span class="w-sub" id="wBackSub">Koi pending nahi</span></button>' +
-            '<button class="widget w-focus" style="--w:125,243,255" type="button" onclick="openSectionWithBack(\'focus\')"><span class="w-label">Focus timer</span><span class="w-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="r-bg" cx="32" cy="32" r="28"/><circle id="wFocusRing" class="r-fg" cx="32" cy="32" r="28" stroke-dasharray="175.9" stroke-dashoffset="0" transform="rotate(-90 32 32)"/></svg><b id="wFocusTime">25:00</b></span><span class="w-sub" id="wFocusSub">Start karo</span></button>' +
+            '<button class="widget" style="--w:242,184,75" type="button" onclick="openSectionWithBack(\'todo\')"><span class="w-label">Today ka task</span><span class="w-big" id="wTasks">0</span><span class="w-sub" id="wTasksSub">Plan banao</span><span class="w-bar"><i id="wTasksBar"></i></span></button>' +
+            '<button class="widget" style="--w:255,90,95" type="button" onclick="openSectionWithBack(\'backlog\')"><span class="w-label">Total backlog</span><span class="w-big" id="wBack">0</span><span class="w-sub" id="wBackSub">Nothing pending</span></button>' +
+            '<button class="widget w-focus" style="--w:125,243,255" type="button" onclick="openSectionWithBack(\'focus\')"><span class="w-label">Focus timer</span><span class="w-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="r-bg" cx="32" cy="32" r="28"/><circle id="wFocusRing" class="r-fg" cx="32" cy="32" r="28" stroke-dasharray="175.9" stroke-dashoffset="0" transform="rotate(-90 32 32)"/></svg><b id="wFocusTime">25:00</b></span><span class="w-sub" id="wFocusSub">Start</span></button>' +
             '<button class="widget" style="--w:255,217,138" type="button" onclick="openSectionWithBack(\'practice\')"><span class="w-label">Questions solved</span><span class="w-big" id="wQs">0</span><span class="w-sub">Practice Zone kholo</span></button>';
         var sq = $('squad'), M = window.ArjunaMascots || {};
         if (sq) sq.innerHTML = SUBJ.map(function (s) {
@@ -41,14 +41,14 @@
         if (s.left + s.pend !== lastBadge) { lastBadge = s.left + s.pend; badge(lastBadge); }
         var h = $('view-app-hub'); if (!h || h.style.display === 'none' || !$('wTasks')) return;
         $('wTasks').textContent = s.left;
-        $('wTasksSub').textContent = s.total ? s.done + ' of ' + s.total + ' ho gaye' : 'Plan banao';
+        $('wTasksSub').textContent = s.total ? s.done + ' of ' + s.total + ' done' : 'Plan banao';
         $('wTasksBar').style.width = (s.total ? 100 * s.done / s.total : 0) + '%';
         $('wBack').textContent = s.pend;
-        $('wBackSub').textContent = s.pend ? 'chapters pending' : 'Koi pending nahi';
+        $('wBackSub').textContent = s.pend ? 'chapters pending' : 'Nothing pending';
         $('wQs').textContent = s.q;
         var td = $('timerDisplay'), btn = $('timerToggleBtn'), ring = $('timerProgressRing'), run = !!(btn && /pause/i.test(btn.textContent));
         $('wFocusTime').textContent = td ? td.textContent : '25:00';
-        $('wFocusSub').textContent = run ? (window.currentModeName || 'Focus') + ' chal raha hai' : 'Start karo';
+        $('wFocusSub').textContent = run ? (window.currentModeName || 'Focus') + ' running' : 'Start';
         var off = ring ? (parseFloat(ring.style.strokeDashoffset || ring.getAttribute('stroke-dashoffset')) || 0) / 264 : 0;
         $('wFocusRing').setAttribute('stroke-dashoffset', (175.9 * Math.min(Math.max(off, 0), 1)).toFixed(1));
         SUBJ.forEach(function (x) { var p = s.pc[x[0]]; $('sq_' + x[0] + 'Pct').textContent = p + '%'; $('sq_' + x[0] + 'Bar').style.width = p + '%'; $('sq_' + x[0] + 'Say').textContent = say(x[0], s); });

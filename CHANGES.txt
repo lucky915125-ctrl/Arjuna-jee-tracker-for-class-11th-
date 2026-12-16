@@ -61,3 +61,14 @@ Status server se aata hai (gemini-proxy action "status"). Lock band hone par sab
 Home se purana bada "Arjuna AI" pill hata diya. AI ab sirf chhote gol AI button se khulta hai.
 
 AI BADGE INTRO FIX: AI gol button intro (splash) ke dauran chhupa rehta hai, aur intro khatam hote hi home par turant dikhta hai.
+
+FIX: Rewards aur Leaderboard ka streak ab ek hi source (activity) se hai. Hours mein focus timer bhi shamil hai.
+NEW: Planner header mein "🗑 Clear" button (School wale jagah par). Date range chuno, us range ke sab tasks delete.
+FIX: notif-center.js quotes theek kiye.
+TRANSLATION (partial): ui2.js, index.html, login.js, leaderboard.js, notification, lecture alerts ka Hinglish English mein. Baaki files pending.
+
+PLANNER HEADER: School (🏫), Clear (🗑) aur Cards/Timeline (🃏/⏱) ab sirf icon hain.
+ENGLISH: ui2.js ka zyada hissa English mein. Baaki files pending (arjuna-features, app, home, focus-lock, saathi, voice-assistant, alarm, widgets, weekly-exam, doubt-scanner, galti-pakdo, revision).
+
+ENGLISH: App ka saara visible text English mein kar diya gaya hai (screens, buttons, messages, AI prompts, voice replies, notifications).
+Voice commands mein Hinglish bolne par bhi kaam karta hai (command parsing nahi badla).

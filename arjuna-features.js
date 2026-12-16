@@ -33,15 +33,15 @@
   // =========================================================
   var CA_KEY = 'arjunaHUD_calcarena';
   var CA_TYPES = {
-    sign: { label: 'Sign galti', rule: 'Bracket ke andar minus ka square hamesha +. Bracket nahi ho to sirf number ka square.' },
-    calc: { label: 'Calculation', rule: 'Pehle × aur ÷, phir + aur −. Har step alag likho.' },
+    sign: { label: 'Sign error', rule: 'Square of a negative inside a bracket is always +. Without a bracket, square only the number.' },
+    calc: { label: 'Calculation', rule: 'First × and ÷, then + and −. Write each step separately.' },
     unit: { label: 'Unit', rule: 'Prefix yaad rakho: k = 1000, m = 0.001, c = 0.01.' }
   };
   var UNIT_Q = [
-    { q: '2.5 km ko m me', v: 2500 }, { q: '450 g ko kg me', v: 0.45 },
-    { q: '36 km/h ko m/s me', v: 10 }, { q: '3 kJ ko J me', v: 3000 },
-    { q: '20 cm ko m me', v: 0.2 }, { q: '0.8 kg ko g me', v: 800 },
-    { q: '72 km/h ko m/s me', v: 20 }, { q: '5 MJ ko kJ me', v: 5000 }
+    { q: '2.5 km to m', v: 2500 }, { q: '450 g to kg', v: 0.45 },
+    { q: '36 km/h to m/s', v: 10 }, { q: '3 kJ to J', v: 3000 },
+    { q: '20 cm to m', v: 0.2 }, { q: '0.8 kg to g', v: 800 },
+    { q: '72 km/h to m/s', v: 20 }, { q: '5 MJ to kJ', v: 5000 }
   ];
 
   function caData() {
@@ -129,25 +129,25 @@
     var weak = weakestType(d);
     var drillLabel = weak ? CA_TYPES[weak].label : 'Sign Sniper';
     body.innerHTML =
-      '<div class="af-topline"><div class="af-title">Calc Arena</div><span class="af-pill">🔥 ' + streak + ' din</span></div>' +
-      '<div class="af-sub">Calculation ki galti sudharo</div>' +
+      '<div class="af-topline"><div class="af-title">Calc Arena</div><span class="af-pill">🔥 ' + streak + ' days</span></div>' +
+      '<div class="af-sub">Fix calculation mistakes</div>' +
       '<div class="af-card">' +
-        '<div class="af-row"><span>Har sawal ka time</span><select onchange="AF.caSetLimit(this.value)">' +
+        '<div class="af-row"><span>Time per question</span><select onchange="AF.caSetLimit(this.value)">' +
           [10, 20, 30, 45].map(function (v) { return '<option value="' + v + '"' + (v === caLimit() ? ' selected' : '') + '>' + v + ' sec</option>'; }).join('') +
         '</select></div>' +
-        '<div class="af-section-label">Tumhari galtiyon ka naksha</div>' + bars +
-        '<div class="af-note">' + (weak ? 'Sabse zyada galti: ' + esc(CA_TYPES[weak].label) : 'Pehle ek round khelo, naksha banega.') + '</div>' +
+        '<div class="af-section-label">Your mistake map</div>' + bars +
+        '<div class="af-note">' + (weak ? 'Most mistakes: ' + esc(CA_TYPES[weak].label) : 'Play one round to build your map.') + '</div>' +
       '</div>' +
       '<div class="af-card af-drill">' +
-        '<div class="af-section-label" style="color:#ff8fa3">Aaj ka drill · tumhari sabse badi kamzori</div>' +
+        '<div class="af-section-label" style="color:#ff8fa3">Today\'s drill · your biggest weakness</div>' +
         '<div class="af-title small">🎯 ' + esc(drillLabel) + '</div>' +
-        '<div class="af-sub">8 sawal · chhota round · minus aur bracket ki galti pakdna</div>' +
-        '<button class="af-btn" onclick="AF.caStart(\'' + (weak || '') + '\', 8)">Shuru karo</button>' +
+        '<div class="af-sub">8 questions · short round · catch sign and bracket mistakes</div>' +
+        '<button class="af-btn" onclick="AF.caStart(\'' + (weak || '') + '\', 8)">Start</button>' +
       '</div>' +
       '<div class="af-grid2">' +
         '<button class="af-tile" onclick="AF.caStart(null, 20)"><b>⚡ Speed Round</b><span>Tez aur sahi</span></button>' +
         '<button class="af-tile" onclick="AF.caStart(\'unit\', 8)"><b>📏 Unit Convert</b><span>m/s, kJ, kg, cm</span></button>' +
-        '<button class="af-tile" onclick="AF.gpStart()"><b>🕵️ Galti Pakdo</b><span>Dusre ka solution me galat step</span></button>' +
+        '<button class="af-tile" onclick="AF.gpStart()"><b>🕵️ Spot the Mistake</b><span>Find the wrong step in someone else\'s solution</span></button>' +
         '<button class="af-tile dis" disabled><b>🏆 Duel</b><span>Jaldi</span></button>' +
       '</div>' +
       (d.rounds.length ? '<div class="af-section-label">Pichle rounds</div>' +
@@ -175,8 +175,8 @@
     if (s.feedback) {
       fb = '<div class="af-feedback ' + (s.feedback.ok ? 'ok' : 'bad') + '">' +
         (s.feedback.ok ? 'Sahi! +' + s.feedback.pts :
-          (s.feedback.timeout ? 'Time khatam! ' : 'Galat. ') + 'Sahi jawab: <b>' + esc(s.feedback.ans) + '</b><br>' + esc(CA_TYPES[q.type].rule)) +
-        '</div><button class="af-btn" onclick="AF.caNext()">Agla sawal →</button>';
+          (s.feedback.timeout ? 'Time\'s up! ' : 'Galat. ') + 'Sahi jawab: <b>' + esc(s.feedback.ans) + '</b><br>' + esc(CA_TYPES[q.type].rule)) +
+        '</div><button class="af-btn" onclick="AF.caNext()">Next question →</button>';
     }
     var keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '±', '0', '⌫'];
     if (q.type === 'unit') keys.splice(10, 0, '.');
@@ -190,10 +190,10 @@
       '<div class="af-progress"><i style="width:' + Math.round(s.i / s.qs.length * 100) + '%"></i></div>' +
       '<div class="af-meta">Sawal ' + (s.i + 1) + ' / ' + s.qs.length + ' · ' + esc(CA_TYPES[q.type].label) + '</div>' +
       '<div class="af-qbox">' + esc(q.q) + ' = ?</div>' +
-      '<div class="af-answer">' + (s.input ? esc(s.input) : '<span class="af-ph">jawab likho</span>') + '</div>' +
+      '<div class="af-answer">' + (s.input ? esc(s.input) : '<span class="af-ph">type the answer</span>') + '</div>' +
       (s.feedback ? fb : '<div class="af-ca-timer"><div class="af-bar"><i id="af-ca-bar" style="width:100%"></i></div><span id="af-ca-timer">' + caLimit() + 's</span></div>' + pad +
         '<div class="af-row-btns"><button class="af-ghost" onclick="AF.caHint()">💡 Hint</button>' +
-        '<button class="af-btn" onclick="AF.caCheck()">Check karo ✓</button></div>');
+        '<button class="af-btn" onclick="AF.caCheck()">Check ✓</button></div>');
   }
 
   AF.caKey = function (k) {
@@ -236,7 +236,7 @@
   };
   AF.caQuit = function () {
     if (!caState) return renderCalcHome();
-    if (confirm('Round chhod dein? Ye round save nahi hoga.')) { caStopTimer(); caState = null; renderCalcHome(); }
+    if (confirm('Leave the round? This round won\'t be saved.')) { caStopTimer(); caState = null; renderCalcHome(); }
   };
   AF.caFinish = function () {
     var s = caState; if (!s) return;
@@ -256,7 +256,7 @@
     var body = $('af-calc-body');
     body.innerHTML =
       '<div class="af-card af-result">' +
-        '<div class="af-section-label">Round poora</div>' +
+        '<div class="af-section-label">Round complete</div>' +
         '<div class="af-big">' + s.score + '</div>' +
         '<div class="af-grid3">' +
           '<div><b>' + acc + '%</b><span>accuracy</span></div>' +
@@ -265,8 +265,8 @@
         '</div>' +
         '<div class="af-note">' + correct + ' / ' + s.answers.length + ' sahi</div>' +
       '</div>' +
-      '<button class="af-btn" onclick="AF.caStart(null, 20)">Dobara khelo</button>' +
-      '<button class="af-ghost wide" onclick="AF.caHome()">Game hub par wapas</button>';
+      '<button class="af-btn" onclick="AF.caStart(null, 20)">Play again</button>' +
+      '<button class="af-ghost wide" onclick="AF.caHome()">Back to game hub</button>';
     caState = null;
   };
   AF.caHome = function () { caStopTimer(); caState = null; renderCalcHome(); };
@@ -373,14 +373,14 @@
     } else {
       plan = buildWeak();
       var subs = analyseSubjects().sort(function (a, b) { return b.weak - a.weak; });
-      reasons.push(subs[0].label + ' weak (' + subs[0].pct + '% complete) — chapters chuno to plan unke hisaab se banega');
+      reasons.push(subs[0].label + ' weak (' + subs[0].pct + '% complete) — pick chapters and the plan will be built around them');
     }
     var pendingCount = backlogBlocks().length;
-    if (pendingCount) reasons.push(pendingCount + ' backlog items baaki (har ek 45 min)');
+    if (pendingCount) reasons.push(pendingCount + ' backlog items left (45 min each)');
     var examISO = localStorage.getItem(AP_EXAM);
     if (examISO) {
       var days = Math.ceil((new Date(examISO) - new Date()) / 86400000);
-      reasons.push('Exam me ' + days + ' din baaki');
+      reasons.push('Exam me ' + days + ' days left');
     }
     var data = { createdAt: new Date().toLocaleDateString(), reasons: reasons, plan: plan };
     write(AP_KEY, data);
@@ -405,8 +405,8 @@
     body.innerHTML =
       '<div class="af-card">' +
         '<div class="af-title">Autopilot Plan</div>' +
-        '<div class="af-sub">Chapter chuno, plan apne aap banega. Banaya: ' + esc(data.createdAt) + '</div>' +
-        '<div class="af-section-label">Agle chapters chuno (sab subjects)</div>' + picker +
+        '<div class="af-sub">Pick chapters and the plan builds itself. Built: ' + esc(data.createdAt) + '</div>' +
+        '<div class="af-section-label">Pick next chapters (all subjects)</div>' + picker +
         '<button class="af-btn" onclick="AF.apBuild()">Plan banao</button>' +
       '</div>' +
       '<div class="af-card">' +
@@ -416,11 +416,11 @@
       '</div>' +
       data.plan.map(function (d, i) {
         return '<div class="af-card af-day">' +
-          '<div class="af-row"><b>' + d.day + ' · ' + d.hours + 'h' + (i === 0 ? ' · aaj' : '') + '</b></div>' +
-          (d.blocks.length ? d.blocks.map(function (b) { return '<div class="af-block ' + b.kind + '"><span>' + esc(b.text) + '</span><em>' + (Math.round(b.hrs * 100) / 100) + 'h</em></div>'; }).join('') : '<div class="af-note">Khaali din</div>') +
+          '<div class="af-row"><b>' + d.day + ' · ' + d.hours + 'h' + (i === 0 ? ' · today' : '') + '</b></div>' +
+          (d.blocks.length ? d.blocks.map(function (b) { return '<div class="af-block ' + b.kind + '"><span>' + esc(b.text) + '</span><em>' + (Math.round(b.hrs * 100) / 100) + 'h</em></div>'; }).join('') : '<div class="af-note">Free day</div>') +
         '</div>';
       }).join('') +
-      '<button class="af-btn" onclick="AF.apToTodo()">Aaj ke tasks To-Do me jodo</button>';
+      '<button class="af-btn" onclick="AF.apToTodo()">Add today\'s tasks to To-Do</button>';
   }
 
   AF.apBuild = function () {
@@ -444,7 +444,7 @@
     write('arjunaHUD_todo', todo);
     write('arjunaHUD_tasks', todo);
     if (typeof window.renderTodoList === 'function') window.renderTodoList();
-    alert('Aaj ke ' + data.plan[0].blocks.length + ' tasks To-Do me jud gaye.');
+    alert('Today\'s ' + data.plan[0].blocks.length + ' tasks added to To-Do.');
   };
 
   // =========================================================
@@ -461,7 +461,7 @@
   function chapterSelect(id, sub, selected) {
     var list = chaptersOf(sub);
     return '<select id="' + id + '">' +
-      '<option value="">Poora subject</option>' +
+      '<option value="">Whole subject</option>' +
       list.map(function (c, i) { return '<option value="' + esc(c) + '"' + (c === selected ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') +
       '</select>';
   }
@@ -515,16 +515,16 @@
   AF.pdfSave = async function () {
     var f = $('ts-pdf').files[0];
     var key = parseKey($('ts-key').value || '');
-    if (!f) return alert('Pehle PDF chuno.');
-    if (!key.length) return alert('Answer key likho, jaise 1A 2C 3B 4D.');
+    if (!f) return alert('Choose a PDF first.');
+    if (!key.length) return alert('Write the answer key, e.g. 1A 2C 3B 4D.');
     var dur = Math.max(5, parseInt($('ts-pdf-dur').value, 10) || 30);
     var type = $('ts-pdf-type').value;
     var id = 'pdf' + Date.now();
-    try { await pdfPut(id, f); } catch (e) { return alert('PDF save nahi hua: ' + e.message); }
+    try { await pdfPut(id, f); } catch (e) { return alert('PDF not saved: ' + e.message); }
     var d = tsData();
     d.pdfTests = (d.pdfTests || []).concat([{ id: id, pdfId: id, title: type + ' · ' + f.name, name: f.name, key: key, dur: dur, sub: 'pdf', chap: type }]);
     saveTs(d);
-    alert('PDF test save ho gaya (' + key.length + ' sawal).');
+    alert('PDF test saved (' + key.length + ' sawal).');
     renderTestHome();
   };
 
@@ -533,11 +533,11 @@
     if (!t) return;
     var blob;
     try { blob = await pdfGet(t.pdfId); } catch (e) { blob = null; }
-    if (!blob) return alert('Ye PDF is device par nahi mili.');
+    if (!blob) return alert('This PDF isn\'t on this device.');
     var url = URL.createObjectURL(blob);
     ts.run = {
       title: t.title,
-      qs: t.key.map(function (a, i) { return { q: 'Q' + (i + 1) + ' — PDF me dekho', opts: ['A', 'B', 'C', 'D'], ans: a, sub: t.sub, chap: t.chap }; }),
+      qs: t.key.map(function (a, i) { return { q: 'Q' + (i + 1) + ' — see in PDF', opts: ['A', 'B', 'C', 'D'], ans: a, sub: t.sub, chap: t.chap }; }),
       cur: 0, ans: {}, rev: {}, endAt: Date.now() + t.dur * 60000, started: Date.now(), pdfUrl: url
     };
     renderTsRun(); stopTimer(); ts.timer = setInterval(tickTimer, 1000);
@@ -574,12 +574,12 @@
         '<div><b class="g">' + avg + '%</b><span>AVERAGE</span></div>' +
         '<div><b class="y">' + (hist.length ? Math.max.apply(null, hist.map(function (t) { return parseFloat(t.accuracy) || 0; })) : 0) + '%</b><span>BEST</span></div>' +
       '</div>' +
-      '<div class="af-weak"><span>🎯</span><div><b>Kamzor chapter ka suggestion</b><small>Sawal bank bharne ke baad yahan chapter suggest hoga.</small></div></div>' +
-      '<div class="af-section-label">Subject chuno</div>' +
+      '<div class="af-weak"><span>🎯</span><div><b>Weak chapter suggestion</b><small>After filling the question bank, weak chapters appear hereer suggest hoga.</small></div></div>' +
+      '<div class="af-section-label">Choose subject</div>' +
       subCard('physics', '⚛️ Physics', '#ff5c7a') +
       subCard('chemistry', '🧪 Chemistry', '#5b8cff') +
       subCard('maths', '📐 Maths', '#ffc857') +
-      '<div class="af-card af-dash"><b>🛠️ Apna test banao</b><div class="af-sub">Koi bhi chapters, sawal aur time khud chuno</div></div>' +
+      '<div class="af-card af-dash"><b>🛠️ Build your own test</b><div class="af-sub">Pick any chapters, questions and time yourself</div></div>' +
       '<div class="af-note" style="margin:6px 0 10px">Sawal bank: ' + ALL + '</div>' +
       '<div class="af-card">' +
         '<div class="af-section-label">Test banao</div>' +
@@ -587,36 +587,36 @@
         '<div class="af-row"><span>Chapter</span><span id="ts-chap-wrap">' + chapterSelect('ts-chap', ts.form.sub) + '</span></div>' +
         '<div class="af-row"><span>Type</span><select id="ts-type">' + TYPE_OPTS() + '</select></div>' +
         '<div class="af-row"><span>Time (min)</span><input type="number" id="ts-dur" value="30" min="5" max="180"></div>' +
-        '<button class="af-btn" onclick="AF.tsStart()">Test shuru karo</button>' +
+        '<button class="af-btn" onclick="AF.tsStart()">Start test</button>' +
       '</div>' +
       '<div class="af-card">' +
-        '<div class="af-section-label">PDF se test banao</div>' +
-        '<div class="af-note">PDF upload karo, answer key likho (jaise 1A 2C 3B 4D). Test ke dauran PDF upar dikhega.</div>' +
+        '<div class="af-section-label">Make a test from PDF</div>' +
+        '<div class="af-note">Upload a PDF and write the answer key (e.g. 1A 2C 3B 4D). The PDF shows above during the test.</div>' +
         '<input type="file" id="ts-pdf" accept="application/pdf" class="af-file">' +
         '<div class="af-row"><span>Type</span><select id="ts-pdf-type">' + TYPE_OPTS() + '</select></div>' +
         '<div class="af-row"><span>Time (min)</span><input type="number" id="ts-pdf-dur" value="30" min="5" max="180"></div>' +
         '<textarea id="ts-key" placeholder="1A 2C 3B 4D ..."></textarea>' +
-        '<button class="af-btn" onclick="AF.pdfSave()">PDF test save karo</button>' +
+        '<button class="af-btn" onclick="AF.pdfSave()">Save PDF test</button>' +
         (d.pdfTests && d.pdfTests.length ? '<div class="af-section-label">Saved PDF tests</div>' +
           d.pdfTests.map(function (t, i) {
             return '<div class="af-row"><span>' + esc(t.title) + ' (' + t.key.length + ' Q)</span>' +
-              '<button class="af-ghost" onclick="AF.pdfStart(' + i + ')">Shuru karo</button></div>';
+              '<button class="af-ghost" onclick="AF.pdfStart(' + i + ')">Start</button></div>';
           }).join('') : '') +
       '</div>' +
       '<div class="af-card">' +
-        '<div class="af-section-label">Sawal add karo</div>' +
+        '<div class="af-section-label">Add question</div>' +
         '<div class="af-row"><span>Subject</span>' + subSelect('ts-add-sub', 'physics') + '</div>' +
         '<div class="af-row"><span>Chapter</span>' + chapterSelect('ts-add-chap', 'physics') + '</div>' +
-        '<textarea id="ts-q" placeholder="Sawal likho"></textarea>' +
+        '<textarea id="ts-q" placeholder="Write question"></textarea>' +
         '<div class="af-opts">' + [0, 1, 2, 3].map(function (i) { return '<input id="ts-o' + i + '" placeholder="Option ' + letter(i) + '">'; }).join('') + '</div>' +
         '<div class="af-row"><span>Sahi option</span><select id="ts-ans">' + [0, 1, 2, 3].map(function (i) { return '<option value="' + i + '">' + letter(i) + '</option>'; }).join('') + '</select></div>' +
-        '<button class="af-btn" onclick="AF.tsAddQ()">Bank me jodo</button>' +
+        '<button class="af-btn" onclick="AF.tsAddQ()">Add to bank</button>' +
       '</div>' +
       '<div class="af-card">' +
-        '<div class="af-section-label">JSON se import karo</div>' +
+        '<div class="af-section-label">Import from JSON</div>' +
         '<div class="af-note">Format: [{"sub":"physics","chap":"Laws of Motion","q":"...","opts":["a","b","c","d"],"ans":"B"}]. Apne sawal/answers khud daalo.</div>' +
-        '<textarea id="ts-json" placeholder="JSON paste karo"></textarea>' +
-        '<button class="af-ghost wide" onclick="AF.tsImport()">Import karo</button>' +
+        '<textarea id="ts-json" placeholder="Paste JSON"></textarea>' +
+        '<button class="af-ghost wide" onclick="AF.tsImport()">Import</button>' +
       '</div>';
     // sub change handlers (subject -> chapter list)
     var s1 = $('ts-sub'); if (s1) s1.onchange = function () { ts.form.sub = s1.value; $('ts-chap-wrap').innerHTML = chapterSelect('ts-chap', s1.value); };
@@ -627,19 +627,19 @@
   AF.tsAddQ = function () {
     var q = ($('ts-q').value || '').trim();
     var opts = [0, 1, 2, 3].map(function (i) { return ($('ts-o' + i).value || '').trim(); });
-    if (!q || opts.some(function (o) { return !o; })) return alert('Sawal aur chaaron options bharo.');
+    if (!q || opts.some(function (o) { return !o; })) return alert('Fill the question and all four options.');
     var d = tsData();
     d.bank.push({ id: Date.now(), sub: $('ts-add-sub').value, chap: $('ts-add-chap').value, q: q, opts: opts, ans: parseInt($('ts-ans').value, 10) });
     saveTs(d);
-    alert('Sawal bank me add ho gaya.');
+    alert('Question added to bank.');
     renderTestHome();
   };
 
   AF.tsImport = function () {
     var raw = ($('ts-json').value || '').trim();
     var arr;
-    try { arr = JSON.parse(raw); } catch (e) { return alert('JSON sahi nahi hai.'); }
-    if (!Array.isArray(arr)) return alert('JSON ek array hona chahiye.');
+    try { arr = JSON.parse(raw); } catch (e) { return alert('JSON is invalid.'); }
+    if (!Array.isArray(arr)) return alert('JSON must be an array.');
     var d = tsData(), added = 0;
     arr.forEach(function (x) {
       if (!x || !x.q || !Array.isArray(x.opts) || x.opts.length !== 4) return;
@@ -649,7 +649,7 @@
       added++;
     });
     saveTs(d);
-    alert(added + ' sawal import ho gaye.');
+    alert(added + ' questions imported.');
     renderTestHome();
   };
 
@@ -657,7 +657,7 @@
     var sub = $('ts-sub').value, chap = $('ts-chap').value;
     var dur = Math.max(5, parseInt($('ts-dur').value, 10) || 30);
     var pool = tsData().bank.filter(function (q) { return q.sub === sub && (!chap || q.chap === chap); });
-    if (!pool.length) return alert('Is chapter/subject ke liye sawal bank me nahi hain. Pehle sawal add ya import karo.');
+    if (!pool.length) return alert('No questions in the bank for this chapter/subject. Add or import questions first.');
     var qs = pool.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 25);
     var type = $('ts-type') ? $('ts-type').value : 'Practice questions';
     var title = type + ' · ' + (SUBS.filter(function (s) { return s[0] === sub; })[0] || [0, sub])[1] + (chap ? ' · ' + chap : ' · Full');
@@ -699,7 +699,7 @@
       '<div class="af-pal-grid">' + pal + '</div>' +
       '<div class="af-row-btns"><button class="af-ghost" onclick="AF.tsGo(' + (r.cur - 1) + ')">‹ Pichla</button>' +
         '<button class="af-ghost" onclick="AF.tsSubmit(false)">Submit</button>' +
-        '<button class="af-btn" onclick="AF.tsGo(' + (r.cur + 1) + ')">Agla ›</button></div>';
+        '<button class="af-btn" onclick="AF.tsGo(' + (r.cur + 1) + ')">Next ›</button></div>';
     tickTimer();
   }
 
@@ -709,12 +709,12 @@
   AF.tsGo = function (i) { var r = ts.run; if (!r || i < 0 || i >= r.qs.length) return; r.cur = i; renderTsRun(); };
   AF.tsQuit = function () {
     if (!ts.run) return renderTestHome();
-    if (confirm('Test chhod dein? Ye test save nahi hoga.')) { endRun(); renderTestHome(); }
+    if (confirm('Leave the test? This test won\'t be saved.')) { endRun(); renderTestHome(); }
   };
 
   AF.tsSubmit = function (auto) {
     var r = ts.run; if (!r) return;
-    if (!auto && !confirm('Test submit karein?')) return;
+    if (!auto && !confirm('Submit the test?')) return;
     stopTimer();
     if (r.pdfUrl) URL.revokeObjectURL(r.pdfUrl);
     var correct = 0, wrong = 0, wrongList = [];
@@ -741,7 +741,7 @@
     var rows = x.wrongList.map(function (w) {
       return '<div class="af-wrong"><div>' + esc(w.q.q) + '</div>' +
         '<small>Tumhara: ' + letter(w.picked) + ' · Sahi: <b>' + letter(w.q.ans) + '</b>' + (w.q.opts[w.q.ans] !== letter(w.q.ans) ? ' ' + esc(w.q.opts[w.q.ans]) : '') + '</small></div>';
-    }).join('') || '<div class="af-note">Koi galat sawal nahi. Shabash!</div>';
+    }).join('') || '<div class="af-note">No wrong questions. Well done!</div>';
     body.innerHTML =
       '<div class="af-card af-result">' +
         '<div class="af-section-label">Result · ' + esc(x.r.title) + '</div>' +
@@ -753,7 +753,7 @@
         '</div>' +
       '</div>' +
       '<div class="af-card"><div class="af-section-label">Galat sawal</div>' + rows + '</div>' +
-      (x.wrongList.length ? '<button class="af-btn" onclick="AF.tsToBook()">Galti Book me daalo (' + x.wrongList.length + ')</button>' : '') +
+      (x.wrongList.length ? '<button class="af-btn" onclick="AF.tsToBook()">Add to Mistake Book (' + x.wrongList.length + ')</button>' : '') +
       '<button class="af-ghost wide" onclick="AF.tsHome()">Test Series home</button>';
   }
 
@@ -768,7 +768,7 @@
       });
     });
     write('arjunaHUD_errorbook', book);
-    alert(x.wrongList.length + ' galti Galti Book me save ho gayi.');
+    alert(x.wrongList.length + ' mistakes saved to Mistake Book.');
   };
   AF.tsHome = function () { ts.result = null; renderTestHome(); };
 

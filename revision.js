@@ -81,7 +81,7 @@
       Object.keys(byDay).forEach(function (slot) {
         var list = byDay[slot];
         rows.push({ id: 'rev|' + slot + '|' + new Date(when).toISOString().slice(0, 10), endpoint: ep, send_at: new Date(when).toISOString(),
-          title: 'Revision ka time', body: list.length + ' chapter revise karne hain: ' + list.slice(0, 3).join(', ') + (list.length > 3 ? '…' : ''), url: './?go=revision', sent: false });
+          title: 'Revision time', body: list.length + ' chapters to revise: ' + list.slice(0, 3).join(', ') + (list.length > 3 ? '…' : ''), url: './?go=revision', sent: false });
       });
       if (rows.length) await fetch(SUPA_URL + '/rest/v1/reminders?on_conflict=id', { method: 'POST', headers: Object.assign({ Prefer: 'resolution=merge-duplicates' }, HEAD), body: JSON.stringify(rows) });
     } catch (e) {}
@@ -102,15 +102,15 @@
         var st2 = slotState(c.key, slot, s);
         var label = OFF[slot] + ' din';
         if (st2.done) return '<span class="rv-chip ok">✓ ' + label + '</span>';
-        if (st2.due && now >= st2.due) return '<button class="rv-chip due" data-rv="done" data-k="' + c.key + '" data-s="' + slot + '">Aaj: ' + label + ' · Done</button>';
+        if (st2.due && now >= st2.due) return '<button class="rv-chip due" data-rv="done" data-k="' + c.key + '" data-s="' + slot + '">Today: ' + label + ' · Done</button>';
         var left = st2.due ? Math.max(1, Math.ceil((st2.due - now) / DAY)) : OFF[slot];
-        return '<span class="rv-chip wait">' + label + ' · ' + left + ' din baad</span>';
+        return '<span class="rv-chip wait">' + label + ' · ' + left + ' days later</span>';
       }).join('');
       return '<div class="rv-card"><div class="rv-h"><b>' + (c.idx + 1) + '. ' + esc(c.name) + '</b>' +
         '<button class="rv-notes" data-rv="notes" data-i="' + c.idx + '">Notes ›</button></div><div class="rv-chips">' + slots + '</div></div>';
-    }).join('') || '<div class="rv-empty">Is subject me abhi koi chapter ki theory complete nahi hai. Chapter ki Theory complete karoge, to yahan revision aayega.</div>';
-    b.innerHTML = '<div class="rv-top"><h1>Revision</h1><div class="rv-sub">Theory complete hone ke 1, 3, 7 din baad yaad dilaya jayega</div></div>' +
-      (dueCount ? '<div class="rv-banner">🔔 Aaj ' + dueCount + ' revision baaki hai</div>' : '<div class="rv-ok">Aaj ka revision poora ✓</div>') +
+    }).join('') || '<div class="rv-empty">This subject has no chapter with completed theory yet. Once you complete a chapter\'s theory, it yahan revision aayega.</div>';
+    b.innerHTML = '<div class="rv-top"><h1>Revision</h1><div class="rv-sub">Reminders come 1, 3 and 7 days after theory is complete</div></div>' +
+      (dueCount ? '<div class="rv-banner">🔔 Today ' + dueCount + ' revision left</div>' : '<div class="rv-ok">Today\'s revision done ✓</div>') +
       '<div class="rv-tabs">' + tabs + '</div>' + rows;
   };
   function onClick(e) {

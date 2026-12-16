@@ -20,7 +20,7 @@
       var ep = await endpoint(); if (!ep) return;
       await fetch(SUPA_URL + '/rest/v1/reminders?on_conflict=id', {
         method: 'POST', headers: Object.assign({ Prefer: 'resolution=merge-duplicates' }, HEAD),
-        body: JSON.stringify([{ id: 'focus|' + target, endpoint: ep, send_at: new Date(target).toISOString(), title: 'Focus complete', body: (mode || 'Focus') + ' poora hua. Shabash, break lo!', url: './?go=focus', sent: false }])
+        body: JSON.stringify([{ id: 'focus|' + target, endpoint: ep, send_at: new Date(target).toISOString(), title: 'Focus complete', body: (mode || 'Focus') + ' complete. Well done, take a break!', url: './?go=focus', sent: false }])
       });
     } catch (e) {}
   }
@@ -79,17 +79,17 @@
     var b = document.createElement('button'); b.id = 'modeCustom'; b.className = 'stage-chip';
     b.innerHTML = '✎ Custom<small>apna time</small>';
     b.onclick = function () {
-      var v = parseInt(prompt('Kitne minute ka focus? (1 se 480)', '45'), 10);
+      var v = parseInt(prompt('How many minutes of focus? (1 to 480)', '45'), 10);
       if (v >= 1 && v <= 480) window.setTimerMode(v, 'Custom');
     };
     marathon.parentNode.insertBefore(b, marathon.nextSibling);
     var n = document.createElement('button'); n.id = 'notifOn'; n.className = 'stage-chip';
-    n.innerHTML = '🔔 Notification<small>on karo</small>';
+    n.innerHTML = '🔔 Notification<small>turn on</small>';
     n.onclick = function () {
-      if (!('Notification' in window)) return alert('Is browser me notification support nahi hai.');
+      if (!('Notification' in window)) return alert('This browser doesn\'t support notifications.');
       Notification.requestPermission().then(function (p) {
-        if (p === 'granted') { if (window.arjunaPushSync) window.arjunaPushSync(); alert('Notification on ho gaya. Ab timer khatam hone par bataya jaayega.'); }
-        else alert('Notification ki permission nahi mili. Browser settings me allow karo.');
+        if (p === 'granted') { if (window.arjunaPushSync) window.arjunaPushSync(); alert('Notifications on. You\'ll be told when the timer ends.'); }
+        else alert('Notification permission not granted. Allow it in browser settings.');
       });
     };
     marathon.parentNode.insertBefore(n, b.nextSibling);

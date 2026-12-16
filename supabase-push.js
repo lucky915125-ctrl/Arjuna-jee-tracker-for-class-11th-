@@ -73,7 +73,7 @@
         if (!at) return;
         var name = String(t.chap || t.text || t.title || 'Study Task').replace(/^\[[^\]]*\]\s*/, '');
         var sub2 = t.sub ? t.sub + ': ' : '';
-        [[at - 10 * 60000, '10m', '10 minute baad shuru hoga'], [at, 'exact', 'ka time ho gaya']].forEach(function (p) {
+        [[at - 10 * 60000, '10m', 'Starts in 10 minutes'], [at, 'exact', 'time is up']].forEach(function (p) {
           if (p[0] <= now || p[0] > now + 72 * 3600000) return;
           rows.push({ id: t.id + '|' + p[1], endpoint: endpoint, send_at: new Date(p[0]).toISOString(),
             title: 'Arjuna JEE', body: sub2 + name + ' ' + p[2], url: './?go=todo', sent: false });

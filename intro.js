@@ -7,7 +7,7 @@
     function boot() {
         try { sessionStorage.setItem('arjunaIntro', '1'); } catch (e) {}
         var wrap = document.createElement('div'); wrap.id = 'introWrap';
-        wrap.innerHTML = '<canvas id="introCv"></canvas><div class="intro-title"><div class="intro-name">Arjuna</div><div class="intro-tag">Har din ek kadam upar.</div></div><button class="intro-skip" type="button">Skip</button>';
+        wrap.innerHTML = '<canvas id="introCv"></canvas><div class="intro-title"><div class="intro-name">Arjuna</div><div class="intro-tag">Every day, one step up.</div></div><button class="intro-skip" type="button">Skip</button>';
         document.body.appendChild(wrap);
         var R; try { R = new THREE.WebGLRenderer({ canvas: wrap.querySelector('#introCv'), antialias: true, alpha: true }); } catch (e) { wrap.remove(); return; }
         R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));

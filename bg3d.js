@@ -28,8 +28,8 @@
         c.className = 'hud-card';
         c.innerHTML = '<div class="card-header-sm">Background</div>' +
             '<select id="bgSelect" style="width:100%;padding:12px;border-radius:10px;background:rgba(255,255,255,.08);color:inherit;border:1px solid rgba(255,255,255,.2);font-size:16px">' +
-            '<option value="all">Sab subjects</option><option value="phy">Physics</option><option value="chem">Chemistry</option><option value="math">Maths</option><option value="off">Band (low graphics)</option></select>' +
-            '<div style="font-size:.78rem;opacity:.7;margin-top:8px">Phone garam ya slow ho to Band chuno.</div>';
+            '<option value="all">All subjects</option><option value="phy">Physics</option><option value="chem">Chemistry</option><option value="math">Maths</option><option value="off">Band (low graphics)</option></select>' +
+            '<div style="font-size:.78rem;opacity:.7;margin-top:8px">If the phone gets hot or slow, choose Off.</div>';
         v.appendChild(c);
         var s = c.querySelector('select'); s.value = get();
         s.addEventListener('change', function () { put(s.value); apply(s.value); });

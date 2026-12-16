@@ -6,7 +6,7 @@ setTimeout(function(){s.classList.add('x');setTimeout(function(){s.remove()},600
 function ai(){var w=d.getElementById('arjunaAIRobotWidget');if(!w||w.classList.contains('im-ai'))return;
 w.classList.add('im-ai');w.innerHTML='<img src="arjuna-ai-fab.svg" alt="Arjuna AI">';0}
 new MutationObserver(ai).observe(d.body,{childList:true});setTimeout(ai,800);
-d.addEventListener('visibilitychange',function(){if(d.hidden)try{sessionStorage.setItem('imBye','1')}catch(e){}else if(sessionStorage.getItem('imBye')){sessionStorage.removeItem('imBye');say('Welcome back! Chalo padhai karein.',3000)}});
+d.addEventListener('visibilitychange',function(){if(d.hidden)try{sessionStorage.setItem('imBye','1')}catch(e){}else if(sessionStorage.getItem('imBye')){sessionStorage.removeItem('imBye');say('Welcome back! Let\'s study.',3000)}});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 if(true)return;
 var o=d.createElement('div');o.id='imIntro';
@@ -29,7 +29,7 @@ var me=rows.findIndex(function(r){return r.me})+1||1,n=rows.length,lvEl=d.getEle
 var days=7-new Date().getDay()||7,pos=n>1?(n-me)/(n-1)*100:50;
 c.innerHTML=rows.map(function(r,i){return'<div class="im-row'+(r.me?' me':'')+(i==0?' t1':'')+'"><span class="rk">'+(i+1)+'</span><div class="nm">'+r.n.replace(/\s*\(.*\)\s*$/,'')+'<small>'+((r.n.match(/\((.*)\)/)||['',''])[1]?(r.n.match(/\((.*)\)/)[1])+' · ':'')+r.s+'</small></div><span class="xp">'+r.x+'</span></div>'}).join('');
 var v=d.getElementById('view-leaderboard');if(v&&!d.getElementById('imRankHead')){var h=d.createElement('div');h.id='imRankHead';
-h.innerHTML='<div class="lv"><div class="hex"><b>'+lv+'</b></div><div style="font-weight:800;font-size:15px;color:#FFC247;margin-top:8px">LEVEL '+lv+'</div></div><div class="z"><div style="color:var(--text-sub)">Leaderboard update hoga</div><div style="font-weight:800;font-size:18px">'+days+' DIN</div><div style="display:flex;justify-content:space-between;margin-top:12px;font-size:13px"><span style="color:#FF3B54">Demotion zone</span><span style="color:#FFC247">Safety zone</span></div><div class="bar"><i style="left:'+pos+'%"></i></div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-sub)"><span>'+n+'</span><span>Ranks</span><span>1</span></div><div style="margin-top:8px;color:var(--cyan-glow);font-weight:700;font-size:16px">Aapka rank: '+me+'</div></div>';v.insertBefore(h,v.firstChild)}}
+h.innerHTML='<div class="lv"><div class="hex"><b>'+lv+'</b></div><div style="font-weight:800;font-size:15px;color:#FFC247;margin-top:8px">LEVEL '+lv+'</div></div><div class="z"><div style="color:var(--text-sub)">Leaderboard update hoga</div><div style="font-weight:800;font-size:18px">'+days+' DAYS</div><div style="display:flex;justify-content:space-between;margin-top:12px;font-size:13px"><span style="color:#FF3B54">Demotion zone</span><span style="color:#FFC247">Safety zone</span></div><div class="bar"><i style="left:'+pos+'%"></i></div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-sub)"><span>'+n+'</span><span>Ranks</span><span>1</span></div><div style="margin-top:8px;color:var(--cyan-glow);font-weight:700;font-size:16px">Aapka rank: '+me+'</div></div>';v.insertBefore(h,v.firstChild)}}
 
 })();
 (function(){var d=document;
@@ -52,9 +52,9 @@ function head(id,view,html){var v=d.getElementById(view),h=d.getElementById(id);
 if(h.dataset.k!==html){h.dataset.k=html;h.innerHTML=html}}
 function upd(){q=0;
 var pt=d.getElementById('todoProgressText');if(pt){hide(pt,'todoListContainer');var p=pct(pt),tc=d.getElementById('todoTaskCountText');
-head('imPlanHead','view-todo','<div class="im-ring" style="--p:'+p+'"><span>'+Math.round(p)+'%</span></div><div><b>Aaj ka mission</b><div class="t">'+(tc?tc.textContent.trim():'')+'</div></div>')}
+head('imPlanHead','view-todo','<div class="im-ring" style="--p:'+p+'"><span>'+Math.round(p)+'%</span></div><div><b>Today\'s mission</b><div class="t">'+(tc?tc.textContent.trim():'')+'</div></div>')}
 var bp=d.getElementById('backlogProgressText');if(bp){hide(bp,'backlogContainer');var n=0;try{n=JSON.parse(localStorage.getItem('arjunaHUD_backlog')||'[]').filter(function(b){return b.status==='pending'}).reduce(function(s,b){return s+(parseInt(b.count)||1)},0)}catch(e){}
-var p2=pct(bp);head('imBacklogHead','view-backlog','<div class="big">'+n+'</div><div style="flex:1"><b>Item baaki</b><div class="bar"><i style="width:'+p2+'%"></i></div><div class="t">'+Math.round(p2)+'% clear</div></div>')}}
+var p2=pct(bp);head('imBacklogHead','view-backlog','<div class="big">'+n+'</div><div style="flex:1"><b>Items left</b><div class="bar"><i style="width:'+p2+'%"></i></div><div class="t">'+Math.round(p2)+'% clear</div></div>')}}
 setInterval(upd,1500);upd();
 })();
 (function(){var d=document;
@@ -65,9 +65,9 @@ function t12(s){return String(s||'').replace(/(\d{1,2}):(\d{2})/g,function(_,h,m
 function subOf(s){s=String(s||'').toUpperCase();return/PHY/.test(s)?'Physics':/CHEM/.test(s)?'Chemistry':/MATH/.test(s)?'Maths':''}
 function plan(){var c=d.getElementById('todoListContainer');if(!c)return;var all=typeof window.getTodoList==='function'?window.getTodoList():J('arjunaHUD_todo'),today=ds(),sel=localStorage.getItem('arjuna_selected_date')||today;
 var list=all.filter(function(t){return t.date===sel||!t.date||(sel===today&&t.date<today&&!(t.completed||t.done))});
-if(!list.length){c.innerHTML='<div class="im-empty">Is din ka koi task nahi hai</div>';return}
+if(!list.length){c.innerHTML='<div class="im-empty">No tasks this day</div>';return}
 c.innerHTML=list.map(function(t){var l=t.ldn||{},n=(l.l?1:0)+(l.d?1:0)+(l.n?1:0),dn=t.completed||t.done||n===3;
-return'<div class="im-card'+(dn?' done':'')+'"><h4>'+esc(t.text)+'</h4><div class="im-chips"><span class="im-chip">'+esc(t.category||subOf(t.text)||'Task')+'</span>'+(t.time?'<span class="im-chip t">'+esc(t30(t.time))+'</span>':'')+'</div><div class="im-nodes">'+['l','d','n'].map(function(k){return'<button class="im-n'+(l[k]?' on':'')+'" data-tid="'+esc(t.id)+'" data-s="'+k+'">'+k.toUpperCase()+'</button>'}).join('')+'<em>'+(dn?'Mission complete':n?n+' of 3 steps':'Abhi shuru nahi')+'</em></div></div>'}).join('')}
+return'<div class="im-card'+(dn?' done':'')+'"><h4>'+esc(t.text)+'</h4><div class="im-chips"><span class="im-chip">'+esc(t.category||subOf(t.text)||'Task')+'</span>'+(t.time?'<span class="im-chip t">'+esc(t30(t.time))+'</span>':'')+'</div><div class="im-nodes">'+['l','d','n'].map(function(k){return'<button class="im-n'+(l[k]?' on':'')+'" data-tid="'+esc(t.id)+'" data-s="'+k+'">'+k.toUpperCase()+'</button>'}).join('')+'<em>'+(dn?'Mission complete':n?n+' of 3 steps':'Not started yet')+'</em></div></div>'}).join('')}
 function t30(x){return t12(x)}
 function bl(){var cn=d.getElementById('backlogContainer'),sm=d.getElementById('backlogSummaryContainer');if(!cn)return;var all=J('arjunaHUD_backlog').filter(function(b){return b.status!=='done'}),f='';
 ['physics','chemistry','maths'].forEach(function(s){var b=d.getElementById('btn-backlog-'+s);if(b&&b.classList.contains('active'))f=s});
@@ -76,7 +76,7 @@ all.forEach(function(b){var s=subOf(b.sub);if(cnt[s]!=null)cnt[s]+=q(b)});
 if(sm){sm.innerHTML='<div class="im-tiles">'+Object.keys(cnt).map(function(k){return'<div class="im-tile'+(cnt[k]?' p':'')+'">'+k+'<b>'+cnt[k]+'</b></div>'}).join('')+'</div>';sm.style.cssText='display:block!important;width:100%!important'}
 var list=all.filter(function(b){return!f||subOf(b.sub).toLowerCase()===f});
 cn.innerHTML=list.length?list.map(function(b){var n=(b.lecDone?1:0)+(b.notesDone?1:0)+(b.dppDone?1:0);
-return'<div class="im-card"><div style="display:flex;justify-content:space-between;gap:8px"><div><h4>'+esc(b.chap||b.task)+'</h4><div class="sb">'+esc(subOf(b.sub)||b.sub)+' · '+esc(b.task||'')+'</div></div><div class="im-act" style="margin:0"><button class="g" data-b="today" data-bid="'+esc(b.id)+'">+ Aaj</button></div></div><div class="im-line"><i style="width:'+Math.round(n/3*100)+'%"></i></div><div class="im-nodes">'+[['L','lecDone'],['N','notesDone'],['D','dppDone']].map(function(p){return'<button class="im-n'+(b[p[1]]?' on':'')+'" data-b="trk" data-f="'+p[1]+'" data-bid="'+esc(b.id)+'">'+p[0]+'</button>'}).join('')+'<em>Qty '+q(b)+'</em></div><div class="im-act"><button data-b="done" data-bid="'+esc(b.id)+'">Mark complete</button><button class="g" data-b="del" data-bid="'+esc(b.id)+'">Hatao</button></div></div>'}).join(''):'<div class="im-empty">Koi backlog pending nahi hai!</div>'}
+return'<div class="im-card"><div style="display:flex;justify-content:space-between;gap:8px"><div><h4>'+esc(b.chap||b.task)+'</h4><div class="sb">'+esc(subOf(b.sub)||b.sub)+' · '+esc(b.task||'')+'</div></div><div class="im-act" style="margin:0"><button class="g" data-b="today" data-bid="'+esc(b.id)+'">+ Today</button></div></div><div class="im-line"><i style="width:'+Math.round(n/3*100)+'%"></i></div><div class="im-nodes">'+[['L','lecDone'],['N','notesDone'],['D','dppDone']].map(function(p){return'<button class="im-n'+(b[p[1]]?' on':'')+'" data-b="trk" data-f="'+p[1]+'" data-bid="'+esc(b.id)+'">'+p[0]+'</button>'}).join('')+'<em>Qty '+q(b)+'</em></div><div class="im-act"><button data-b="done" data-bid="'+esc(b.id)+'">Mark complete</button><button class="g" data-b="del" data-bid="'+esc(b.id)+'">Hatao</button></div></div>'}).join(''):'<div class="im-empty">No pending backlog!</div>'}
 d.addEventListener('click',function(e){var x=e.target.closest('[data-tid],[data-bid]');if(!x)return;
 if(x.dataset.tid!=null){var t=(window.getTodoList?window.getTodoList():[]).find(function(a){return String(a.id)===x.dataset.tid});if(t)window.toggleLdnSubTask(t.id,x.dataset.s);return}
 var b=J('arjunaHUD_backlog').find(function(a){return String(a.id)===x.dataset.bid});if(!b)return;var k=x.dataset.b;
@@ -85,12 +85,12 @@ function blc(){var c=d.getElementById('backlogContainer');if(!c)return;c.querySe
 function wrap(){[['renderTodoList',plan],['renderBacklog',bl],['updateBacklogProgressHUD',blc]].forEach(function(p){var o=window[p[0]];if(typeof o!=='function'||o.im)return;var w=function(){var r=o.apply(this,arguments);try{p[1]()}catch(e){console.error(e)}return r};w.im=1;window[p[0]]=w;try{w()}catch(e){}})}
 addEventListener('load',function(){setTimeout(wrap,300);setTimeout(wrap,1500)});
 })();
-(function(){var d=document,T={roadmap:'Roadmap',dashboard:'Progress','chapter-deep':'Chapter',module:'Module',practice:'Practice Zone',todo:'Aaj ka Plan',backlog:'Backlog Clear',flashcards:'Flashcards',formulas:'Formula Vault',leaderboard:'Leaderboard',analytics:'Study Analytics','smart-hud':'Auto Planner',errorbook:'Error Book',testanalysis:'Test Analysis',school:'School Work',revision:'Revision',settings:'Settings',heatmap:'Weak Topics',lofi:'Lo-fi',focus:'Focus Timer','app-hub':'Sab Features'};
+(function(){var d=document,T={roadmap:'Roadmap',dashboard:'Progress','chapter-deep':'Chapter',module:'Module',practice:'Practice Zone',todo:'Today\'s Plan',backlog:'Backlog Clear',flashcards:'Flashcards',formulas:'Formula Vault',leaderboard:'Leaderboard',analytics:'Study Analytics','smart-hud':'Auto Planner',errorbook:'Error Book',testanalysis:'Test Analysis',school:'School Work',revision:'Revision',settings:'Settings',heatmap:'Weak Topics',lofi:'Lo-fi',focus:'Focus Timer','app-hub':'All features'};
 var bar,last='';
 function mk(){var w=d.querySelector('.header-wrapper');if(!w||d.getElementById('imTopBar'))return;bar=d.createElement('div');bar.id='imTopBar';bar.innerHTML='<button type="button">&larr; Home</button><b></b>';
 bar.firstChild.addEventListener('click',function(){var v=last;if(typeof window.switchTab==='function')(v==='chapter-deep'||v==='module')?window.switchTab('roadmap'):(typeof window.goBackToHub==='function'?window.goBackToHub():window.switchTab('app-hub'))});w.insertBefore(bar,w.firstChild)}
 function fc(){var f=Object.keys(window).filter(function(k){return/flashcard/i.test(k)&&typeof window[k]==='function'&&!/flip|rate/i.test(k)});f.forEach(function(k){try{window[k]()}catch(e){}});
-var q=d.getElementById('cardQuestionText');if(q&&/Loading/.test(q.textContent))q.textContent='Pehle Formula Vault me formula jodo, phir yahan practice karo'}
+var q=d.getElementById('cardQuestionText');if(q&&/Loading/.test(q.textContent))q.textContent='First add formulas to the Formula Vault, then practice here'}
 function tick(){mk();var a=null,vis=[].filter.call(d.querySelectorAll('.section-view'),function(v){return getComputedStyle(v).display!=='none'});a=vis.filter(function(v){return v.id==='view-app-hub'})[0]||vis[0]||null;
 var id=a?a.id.replace('view-',''):'app-hub';if(id===last)return;last=id;var sub=id!=='app-hub'&&id!=='login';d.body.classList.toggle('im-sub',sub);
 if(bar||(bar=d.getElementById('imTopBar'))){bar.querySelector('b').textContent=T[id]||id.replace(/-/g,' ')}
@@ -102,7 +102,7 @@ setTimeout(function(){d.querySelectorAll('.hud-card').forEach(function(c){if(/Ma
 function act(){var v=[].filter.call(d.querySelectorAll('.section-view'),function(x){return getComputedStyle(x).display!=='none'});var a=v.filter(function(x){return x.id==='view-app-hub'})[0]||v[0];return a?a.id.replace('view-',''):'app-hub'}
 function leaf(root,txt){return[].filter.call(root.querySelectorAll('*'),function(e){return e.children.length===0&&e.textContent.trim().indexOf(txt)===0})[0]}
 function card(el){var n=el,i=0;while(n&&i<8&&parseFloat(getComputedStyle(n).borderTopLeftRadius)<12){n=n.parentElement;i++}return n}
-function find(){var v=d.getElementById('view-todo');if(!v)return[];return[leaf(v,'Lecture jodo'),leaf(v,'Custom task jodo')].map(function(e){return e&&card(e)})}
+function find(){var v=d.getElementById('view-todo');if(!v)return[];return[leaf(v,'Add lecture'),leaf(v,'Add custom task')].map(function(e){return e&&card(e)})}
 function mkSheet(){if(sheet)return;sheet=d.createElement('div');sheet.id='imAddSheet';sheet.innerHTML='<div class="box"><div class="tabs"><button type="button">Lecture (L-D-N)</button><button type="button">Custom task</button></div><div class="cs"></div></div>';d.body.appendChild(sheet);
 var tb=sheet.querySelectorAll('.tabs button');tb[0].onclick=function(){pick(0)};tb[1].onclick=function(){pick(1)};sheet.addEventListener('click',function(e){if(e.target===sheet)close()})}
 function pick(i){cur=i;sheet.querySelectorAll('.tabs button').forEach(function(b,j){b.classList.toggle('on',j===i)});cards.forEach(function(c,j){if(!c)return;c.style.display=j===i?'':'none';if(j===i){var b=c.children[1];if(b&&getComputedStyle(b).display==='none'&&c.children[0])c.children[0].click()}})}
@@ -128,7 +128,7 @@ pods.forEach(function(e){var on=cur&&(e.getAttribute('onclick')||'').indexOf(cur
 function rank(){return;var c=d.getElementById('leaderboardListContainer');if(!c||!c.children.length||c.firstElementChild.classList.contains('im-row'))return;
 var rows=[].slice.call(c.children).map(function(r){try{var i=r.children[0].children[1],raw=i.children[0].textContent,me=/YOU/.test(raw),nm=raw.replace(/[⭐]|\[YOU\]/g,'').trim(),m=nm.match(/^(.*?)\s*\((.*)\)$/);
 return{n:m?m[1]:nm,city:m?m[2]:'',me:me,s:i.children[1].textContent.replace(/[^\x20-\x7E•]/g,'').replace(/\s+/g,' ').trim(),x:r.children[1].textContent.trim()}}catch(e){return null}}).filter(Boolean);
-if(!rows.length)return;c.innerHTML=rows.map(function(r,i){return'<div class="im-row'+(r.me?' me':'')+(i==0?' t1':'')+'"><span class="rk">'+(i+1)+'</span><div class="nm">'+r.n+(r.me?' (Aap)':'')+'<small>'+(r.city?r.city+' · ':'')+r.s+'</small></div><span class="xp">'+r.x+'</span></div>'}).join('')}
+if(!rows.length)return;c.innerHTML=rows.map(function(r,i){return'<div class="im-row'+(r.me?' me':'')+(i==0?' t1':'')+'"><span class="rk">'+(i+1)+'</span><div class="nm">'+r.n+(r.me?' (You)':'')+'<small>'+(r.city?r.city+' · ':'')+r.s+'</small></div><span class="xp">'+r.x+'</span></div>'}).join('')}
 function run(){q=0;try{hist();rank()}catch(e){}}
 setInterval(run,2000);
 })();
@@ -142,16 +142,16 @@ function reply(t,r){var c=d.getElementById('aiChatMessages'),i=d.getElementById(
 function handle(){var i=d.getElementById('aiChatUserInput');if(!i)return false;var t=i.value.trim();if(!t)return false;
 var m=t.match(/^(?:yaad rakho|seekho|sikho|learn)\s*[:\-]?\s*(.+?)\s*(?:=|->|\|)\s*(.+)$/i);
 if(m){var a=kb();a.push({q:m[1],a:m[2]});sv(a);reply(t,'Yaad kar liya. Ab "'+m[1]+'" puchoge to bataunga.');return true}
-if(/kya.*yaad hai|gyaan list|padh ke sunao|data padho/i.test(t)){var a2=kb();reply(t,a2.length?a2.map(function(x,n){return(n+1)+'. '+x.q+' = '+x.a}).join(' | '):'Abhi kuch yaad nahi hai. Likho: yaad rakho: sawaal = jawab');return true}
+if(/kya.*yaad hai|gyaan list|padh ke sunao|data padho/i.test(t)){var a2=kb();reply(t,a2.length?a2.map(function(x,n){return(n+1)+'. '+x.q+' = '+x.a}).join(' | '):'Nothing saved yet. Write: remember: question = answer');return true}
 var qt=tok(t);if(qt.length){var best=null,bs=0;kb().forEach(function(x){var kt=tok(x.q);if(!kt.length)return;var c=kt.filter(function(w){return qt.indexOf(w)>-1}).length,s=c/Math.max(kt.length,qt.length>kt.length?kt.length+1:kt.length);if(s>bs){bs=s;best=x}});if(best&&bs>=0.6){reply(t,best.a);return true}}
 return false}
 function hook(){var o=window.sendAIChatMessage;if(typeof o!=='function'||o.imk)return;var w=function(){if(handle())return;return o.apply(this,arguments)};w.imk=1;window.sendAIChatMessage=w}
 function panel(){var p=d.getElementById('imKb');if(!p){p=d.createElement('div');p.id='imKb';d.body.appendChild(p)}
-var a=kb();p.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><h3>Saathi Gyaan</h3><button class="b" style="padding:6px 14px" id="imKbX">Band</button></div><p>Yahan likho jo Saathi ko sikhana hai. Phir chat me sawaal puchho, wo yahi se jawab dega.</p><input id="imKbQ" placeholder="Sawaal (jaise: Newton ka 2nd law)"><textarea id="imKbA" rows="3" placeholder="Jawab (chhota aur simple)"></textarea><button class="b" id="imKbS">Save karo</button><div>'+(a.length?a.map(function(x,n){return'<div class="it"><b>'+esc(x.q)+'</b><small>'+esc(x.a)+'</small><button data-r="'+n+'">Padho</button><button data-d="'+n+'">Hatao</button></div>'}).join(''):'<div class="it">Abhi kuch save nahi hai.</div>')+'</div>';
+var a=kb();p.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><h3>Saathi Knowledge</h3><button class="b" style="padding:6px 14px" id="imKbX">Band</button></div><p>Yahan likho jo Saathi ko sikhana hai. Phir chat me sawaal puchho, wo yahi se jawab dega.</p><input id="imKbQ" placeholder="Sawaal (jaise: Newton ka 2nd law)"><textarea id="imKbA" rows="3" placeholder="Jawab (chhota aur simple)"></textarea><button class="b" id="imKbS">Save karo</button><div>'+(a.length?a.map(function(x,n){return'<div class="it"><b>'+esc(x.q)+'</b><small>'+esc(x.a)+'</small><button data-r="'+n+'">Padho</button><button data-d="'+n+'">Hatao</button></div>'}).join(''):'<div class="it">Nothing saved yet.</div>')+'</div>';
 p.classList.add('open');p.querySelector('#imKbX').onclick=function(){p.classList.remove('open')};
 p.querySelector('#imKbS').onclick=function(){var q=p.querySelector('#imKbQ').value.trim(),an=p.querySelector('#imKbA').value.trim();if(q&&an){var x=kb();x.push({q:q,a:an});sv(x);panel()}};
 p.onclick=function(e){var b=e.target;if(b.dataset.d!=null){var x=kb();x.splice(+b.dataset.d,1);sv(x);panel()}if(b.dataset.r!=null){var y=kb()[+b.dataset.r];if(y)say(y.q+'. '+y.a)}}}
-function mic(btn){if(!SR){var c=d.getElementById('aiChatMessages');if(c)bub(c,0,'Is browser me voice support nahi hai. Chrome use karo.');return}
+function mic(btn){if(!SR){var c=d.getElementById('aiChatMessages');if(c)bub(c,0,'This browser doesn\'t support voice. Use Chrome.');return}
 if(rec){rec.stop();return}rec=new SR();rec.lang='hi-IN';rec.interimResults=false;btn.classList.add('rec');
 rec.onresult=function(e){var i=d.getElementById('aiChatUserInput');i.value=e.results[0][0].transcript;window.sendAIChatMessage()};
 rec.onend=function(){rec=null;btn.classList.remove('rec')};rec.onerror=function(){rec=null;btn.classList.remove('rec')};try{rec.start()}catch(e){rec=null;btn.classList.remove('rec')}}
@@ -162,11 +162,11 @@ if(localStorage.getItem(V)!=='off')sp.classList.add('on');else sp.firstChild.cla
 setInterval(function(){inject();var c=d.getElementById('aiChatMessages');if(c&&!c.dataset.imv){c.dataset.imv='1';new MutationObserver(function(){var l=c.lastElementChild;if(l&&!/flex-end/.test(l.getAttribute('style')||'')&&l.textContent!==last&&l.textContent.length<400){last=l.textContent;say(last)}}).observe(c,{childList:true})}},1500);
 })();
 (function(){var d=document,box,tm,vb,kind='';
-var MSG={lecture:'Jaldi karo! Aaj class hai. JEE aspirant ki padhai me mehnat karni padti hai.',backlog:'Jaldi karo! Backlog clear karo. JEE ki padhai me mehnat karni padti hai.'};
+var MSG={lecture:'Hurry! You have class today. JEE study takes hard work.',backlog:'Hurry! Clear your backlog. JEE study takes hard work.'};
 function speak(){if(!box||!box.classList.contains('open')||!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(MSG[kind]);u.lang='hi-IN';u.rate=1;u.onend=function(){if(box.classList.contains('open'))tm=setTimeout(speak,1200)};speechSynthesis.speak(u)}catch(e){}}
 function stop(){clearTimeout(tm);clearInterval(vb);try{speechSynthesis.cancel()}catch(e){}if(box)box.classList.remove('open');try{var u=new URL(location.href);u.searchParams.delete('alarm');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}}
 function show(k){if(!MSG[k])return;kind=k;if(!box){box=d.createElement('div');box.id='imVA';box.innerHTML='<img src="arjuna-ai-fab.svg" alt=""><h2></h2><p></p><button type="button" id="imVAok">I am attending</button><small>Jab tak ye button nahi dabaoge, awaaz chalti rahegi</small>';d.body.appendChild(box);box.querySelector('#imVAok').onclick=stop;box.addEventListener('click',function(e){if(e.target.id!=='imVAok'&&!box.dataset.s){box.dataset.s='1';speak()}})}
-box.dataset.s='';box.querySelector('h2').textContent=k==='backlog'?'Backlog ka time!':'Class ka time!';box.querySelector('p').textContent=MSG[k];box.classList.add('open');speak();
+box.dataset.s='';box.querySelector('h2').textContent=k==='backlog'?'Backlog time!':'Class time!';box.querySelector('p').textContent=MSG[k];box.classList.add('open');speak();
 clearInterval(vb);vb=setInterval(function(){try{navigator.vibrate&&navigator.vibrate([500,250,500])}catch(e){}},3000)}
 var p=new URLSearchParams(location.search).get('alarm');if(p)addEventListener('load',function(){setTimeout(function(){show(p)},400)});
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.type==='arjuna-go'&&e.data.kind)show(e.data.kind)});

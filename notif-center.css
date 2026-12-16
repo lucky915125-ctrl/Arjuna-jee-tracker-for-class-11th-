@@ -32,3 +32,4 @@
 #ar2 .arbell{margin-left:10px}
 #ar2 .sheet:has(button.chip.on[data-v="School"]):not(:has(button.chip.on[data-v="Lecture"],button.chip.on[data-v="DPP"],button.chip.on[data-v="Questions"],button.chip.on[data-v="Notes"],button.chip.on[data-v="Revision"],button.chip.on[data-v="Backlog"])) .fld:has(#pfChap),
 #ar2 .sheet:has(button.chip.on[data-v="School"]):not(:has(button.chip.on[data-v="Lecture"],button.chip.on[data-v="DPP"],button.chip.on[data-v="Questions"],button.chip.on[data-v="Notes"],button.chip.on[data-v="Revision"],button.chip.on[data-v="Backlog"])) .fld:has(.pl-stp){display:none}
+#ar2 .chip.ico{width:40px;height:40px;padding:0;display:inline-grid;place-items:center;font-size:17px;border-radius:50%;flex:none}

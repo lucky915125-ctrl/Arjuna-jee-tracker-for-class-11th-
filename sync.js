@@ -22,7 +22,7 @@
     Storage.prototype.removeItem = function (k) { rawRem.apply(this, arguments); if (this === localStorage && ok(k)) mark(); };
     function push() {
         if (!uid || !ready || !init() || busy) return Promise.resolve();
-        var d = collect(); if (!d) { console.warn('sync: data bahut bada hai'); return Promise.resolve(); }
+        var d = collect(); if (!d) { console.warn('sync: data is too large'); return Promise.resolve(); }
         busy = true; var at = Date.now();
         return db.collection('users').doc(uid).set({ v: 1, updatedAt: at, data: d }).then(function () {
             put('arjuna_sync_at', String(at)); put('arjuna_sync_uid', uid); del('arjuna_sync_dirty'); busy = false;

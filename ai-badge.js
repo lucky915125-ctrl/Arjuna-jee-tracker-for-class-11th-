@@ -10,7 +10,7 @@
     var lk = allowed === false;
     b.className = lk ? 'locked' : (allowed ? 'open' : 'wait');
     b.querySelector('.lk').style.display = lk ? 'grid' : 'none';
-    b.setAttribute('aria-label', lk ? 'Arjuna AI band hai' : 'Arjuna AI');
+    b.setAttribute('aria-label', lk ? 'Arjuna AI is off' : 'Arjuna AI');
   }
   function check() {
     return token().then(function (t) {
@@ -29,7 +29,7 @@
     var b = document.createElement('button'); b.id = 'aiBadge'; b.type = 'button'; b.className = 'wait';
     b.innerHTML = '<span class="ai">AI</span><span class="lk" aria-hidden="true">🔒</span>';
     b.onclick = function () {
-      if (allowed === false) { toast('Is account par Arjuna AI band hai. Access ke liye owner se kaho.'); return; }
+      if (allowed === false) { toast('Is account par Arjuna AI is off. Access ke liye owner se kaho.'); return; }
       if (window.arjunaGo) { window.arjunaGo('ai'); return; }
       var go = document.querySelector('[data-a=go][data-v=ai]'); if (go) go.click();
     };

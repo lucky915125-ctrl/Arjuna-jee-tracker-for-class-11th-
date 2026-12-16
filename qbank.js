@@ -16,7 +16,7 @@
   function loadBank(sub, chap) {
     var key = sub + '|' + chap;
     if (cache[key]) return Promise.resolve(cache[key]);
-    return fetch(fileFor(sub, chap)).then(function (r) { if (!r.ok) throw new Error('nahi mila'); return r.json(); })
+    return fetch(fileFor(sub, chap)).then(function (r) { if (!r.ok) throw new Error('not found'); return r.json(); })
       .then(function (d) { cache[key] = d; return d; });
   }
 
@@ -46,7 +46,7 @@
       '<div class="qb-lvls">' + LEVELS.map(function (l) {
         return '<button class="qb-lvl' + (st.level === l[0] ? ' on' : '') + '" style="--c:' + l[2] + '" data-qb="level" data-v="' + l[0] + '">' + l[1] + '</button>';
       }).join('') + '</div>' +
-      (st.loading ? '<div class="qb-note">Load ho raha hai…</div>' : '') +
+      (st.loading ? '<div class="qb-note">Loading…</div>' : '') +
       (st.err ? '<div class="qb-note">' + esc(st.err) + '</div>' : '') +
       (st.bank ? listQuestions(st.bank.levels[st.level] || [], sub, chap) : '');
   }
@@ -58,7 +58,7 @@
         var key = sub + '|' + chap + '|' + st.level + '|' + q.no;
         var ok = !!d[key];
         return '<div class="qb-q' + (ok ? ' ok' : '') + '"><div class="qb-qh"><b>Q' + q.no + '</b><span class="qb-tp">' + esc(q.type) + '</span>' +
-          '<button class="qb-mark" data-qb="mark" data-v="' + key + '">' + (ok ? '✓ Done' : 'Done karo') + '</button></div>' +
+          '<button class="qb-mark" data-qb="mark" data-v="' + key + '">' + (ok ? '✓ Done' : 'Mark done') + '</button></div>' +
           '<div class="qb-qt">' + esc(q.q) + '</div>' +
           '<details><summary>Answer aur solution</summary><div class="qb-ans">Answer: <b>' + esc(q.ans) + '</b></div><div class="qb-sol">' + esc(q.sol) + '</div></details></div>';
       }).join('');
@@ -80,7 +80,7 @@
   function loadAndRender() {
     st.loading = true; render();
     loadBank(st.sub, st.chap).then(function (d) { st.bank = d; st.loading = false; render(); })
-      .catch(function () { st.loading = false; st.err = 'Is chapter ka question bank abhi nahi bana hai.'; render(); });
+      .catch(function () { st.loading = false; st.err = 'The question bank for this chapter isn\'t ready yet.'; render(); });
   }
   function render() { var b = $('qb-body'); if (!b) return; if (st.chap) renderChapter(b); else renderChapters(b); }
   function renderSafe() { QB.render(); }
