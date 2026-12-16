@@ -1,7 +1,7 @@
 /* Arjuna service worker: offline shell + Firebase push + notification click handling */
-const CACHE = 'arjuna-v38-ai-image';
+const CACHE = 'arjuna-v39-ai-badge';
 const ASSETS = [
-    './', 'index.html', 'notif-center.js', 'ai-guard.js', 'ai-image.css', 'lecture-alerts.js', 'notif-center.css', 'progress-fix.js', 'arjuna-features.js', 'arjuna-features.css', 'focus-lock.js', 'focus-lock.css', 'doubt-scanner.js', 'doubt-scanner.css', 'weekly-exam.js', 'weekly-exam.css', 'qbank.js', 'qbank.css', 'galti-pakdo.js', 'timer-fix.js', 'fixes.css', 'app.js', 'login.js', 'supabase-push.js', 'bg3d.js', 'home.js', 'intro.js', 'alarm.js', 'focus.js', 'mascots.js', 'widgets.js', 'backlog-fix.js',
+    './', 'index.html', 'notif-center.js', 'ai-guard.js', 'ai-badge.js', 'ai-badge.css', 'ai-image.css', 'lecture-alerts.js', 'notif-center.css', 'progress-fix.js', 'arjuna-features.js', 'arjuna-features.css', 'focus-lock.js', 'focus-lock.css', 'doubt-scanner.js', 'doubt-scanner.css', 'weekly-exam.js', 'weekly-exam.css', 'qbank.js', 'qbank.css', 'galti-pakdo.js', 'timer-fix.js', 'fixes.css', 'app.js', 'login.js', 'supabase-push.js', 'bg3d.js', 'home.js', 'intro.js', 'alarm.js', 'focus.js', 'mascots.js', 'widgets.js', 'backlog-fix.js',
     'style.css','arjuna-theme.css','ui2.css','ui2-dhanush.css','ui2-aurora.css','ui2.js','saathi.css','saathi.js','sync.js','leaderboard.js','saathi-voice.js','perf.js','voice-assistant.js','leaderboard.js','formula-intro.js','ai-phy.svg','ai-chem.svg','ai-math.svg','arjuna-ai.svg','arjuna-ai-fab.svg','logo.svg','arjuna-ai.png', 'anime.css', 'backlog-fix.css', 'manifest.json', 'icon-192.png', 'icon-512.png'
 ];
 

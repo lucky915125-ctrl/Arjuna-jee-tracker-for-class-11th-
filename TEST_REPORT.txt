@@ -1,0 +1,24 @@
+ARJUNA: TEST REPORT (browser, mock backend)
+============================================
+PASS  Planner: lecture task add
+PASS  Planner: D marks done, ND unmarks
+PASS  Planner: delete task (confirm)
+PASS  Planner: multi-category add (Lecture+DPP+Notes)
+PASS  Header: Chuno removed, School removed
+PASS  Home shortcuts: rewards, progress, plan, focus, lofi, more, practice, home, cards, rank, me
+PASS  Aur menu: rewards, practice, revision, formulas, progress, errors, tests, focus, lofi,
+      rank, settings, school, calc, focuslock, report, exam, plan, cards, me (all open, no error)
+PASS  Notification panel opens
+PASS  Backlog tab opens
+PASS  AI: badge opens AI screen, message send (mocked Gemini)
+
+NOT TESTED HERE (need your phone / real services)
+- Firebase login (Google/email) with real account
+- Real Supabase calls: leaderboard, sync, lock status (server checked separately: OK)
+- Real Gemini answers, image generation, photo answers
+- Phone notifications (background push), voice mic and wake word
+- Chart.js graphs (CDN blocked in sandbox; works on phone)
+- Lo-fi audio playback
+
+KNOWN OK ERRORS IN SANDBOX ONLY
+- "Chart is not defined": Chart.js CDN not reachable here.

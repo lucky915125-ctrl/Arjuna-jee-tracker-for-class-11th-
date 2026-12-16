@@ -1,6 +1,15 @@
-/* Asli leaderboard: jo students app use karte hain unka XP, streak aur padhai ke ghante Firestore 'leaderboard' collection se. */
+/* Asli leaderboard: students ka XP, streak aur padhai ke ghante Supabase (leaderboard-api) se. Login zaroori hai. */
 (function () {
-    var d = document, TAB = 'xp', rows = [], unsub = null, db = null, lastHash = '', started = false;
+    var d = document, TAB = 'xp', rows = [], poll = null, lastHash = '', started = false;
+    var LB_API = 'https://jrvqowyvcyjmmkcbdgui.supabase.co/functions/v1/leaderboard-api', LB_KEY = 'sb_publishable_ihkj6vC52LESilX72TIMwQ_d24CaOY4';
+    async function api(action, extra) {
+        var u = user(); if (!u) throw new Error('login nahi');
+        var tok = await u.getIdToken();
+        var r = await fetch(LB_API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: LB_KEY, Authorization: 'Bearer ' + LB_KEY, 'x-firebase-token': tok }, body: JSON.stringify(Object.assign({ action: action }, extra || {})) });
+        var j = await r.json().catch(function () { return {}; });
+        if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+        return j;
+    }
     function J(k, f) { try { return JSON.parse(localStorage.getItem(k)) || f; } catch (e) { return f; } }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function wk() { var x = new Date(), t = new Date(Date.UTC(x.getFullYear(), x.getMonth(), x.getDate())), n = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - n); var y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return t.getUTCFullYear() + '-W' + Math.ceil(((t - y) / 864e5 + 1) / 7); }
@@ -13,13 +22,12 @@
         return { name: nm, xp: xp, level: Math.floor(xp / (window.LVL_XP || 5000)) + 1, streak: streak, hoursWeek: hw, focusHours: ft, week: wk(), updatedAt: Date.now() };
     }
     function user() { try { return window.firebase && firebase.auth && firebase.auth().currentUser; } catch (e) { return null; } }
-    function fdb() { if (db) return db; try { if (!firebase.apps.length && window.ARJUNA_FB_CFG) firebase.initializeApp(window.ARJUNA_FB_CFG); db = firebase.firestore(); } catch (e) {} return db; }
     function show() { return localStorage.getItem('arjuna_lb_show') !== '0'; }
     function publish(force) {
-        var u = user(), f = fdb(); if (!u || !f) return;
-        if (!show()) { f.collection('leaderboard').doc(u.uid).delete().catch(function () {}); lastHash = ''; return; }
+        var u = user(); if (!u) return;
+        if (!show()) { api('hide').catch(function () {}); lastHash = ''; return; }
         var s = stats(), h = [s.name, s.xp, s.streak, s.hoursWeek, s.focusHours].join('|'); if (!force && h === lastHash) return;
-        f.collection('leaderboard').doc(u.uid).set(s).then(function () { lastHash = h; }).catch(function (e) { console.warn('leaderboard publish', e && e.code); });
+        api('publish', { data: s }).then(function () { lastHash = h; }).catch(function (e) { console.warn('leaderboard publish', e && e.message); });
     }
     function box() { return d.getElementById('leaderboardListContainer'); }
     function msg(t) { var c = box(); if (c) c.innerHTML = '<div class="im-empty">' + t + '</div>'; }
@@ -49,11 +57,13 @@
         if (idx >= 50) out += '<div class="im-empty">...</div>' + row(L[idx], idx);
         c.innerHTML = tabs + pod + '<div class="lbc">' + n + ' students ne app use kiya</div><div style="display:flex;flex-direction:column;gap:8px">' + (n ? out : '<div class="im-empty">Abhi koi student nahi. Sabse pehle aap bano!</div>') + '</div>' + tg;
     }
+    function fetchList() {
+        return api('list').then(function (j) { rows = j.rows || []; render(); }).catch(function (e) { msg('Leaderboard load nahi hua (' + (e.message || 'error') + ')'); });
+    }
     function subscribe() {
-        if (unsub) return; var f = fdb(), u = user();
-        if (!f || !u) return msg('Real leaderboard ke liye Email ya Google se login karo (Guest ka data online nahi jata).');
-        publish(true);
-        unsub = f.collection('leaderboard').limit(200).onSnapshot(function (s) { rows = s.docs.map(function (x) { var v = x.data(); v.id = x.id; return v; }); render(); }, function (e) { unsub = null; msg('Leaderboard load nahi hua (' + ((e && e.code) || 'error') + '). Firestore rules me leaderboard allow karo.'); });
+        if (poll) return; var u = user();
+        if (!u) return msg('Real leaderboard ke liye Email ya Google se login karo (Guest ka data online nahi jata).');
+        publish(true); fetchList(); poll = setInterval(fetchList, 30000);
     }
     d.addEventListener('click', function (e) { var b = e.target.closest('[data-lt]'); if (b) { TAB = b.dataset.lt; render(); } });
     d.addEventListener('change', function (e) { if (e.target.id === 'lbShow') { localStorage.setItem('arjuna_lb_show', e.target.checked ? '1' : '0'); publish(true); render(); } });
@@ -64,7 +74,7 @@
         if (typeof window.openXpLeaderboardModal === 'function') window.openXpLeaderboardModal = function () { if (window.switchTab) window.switchTab('leaderboard'); };
     }
     var pubT = null; function pubSoon(f) { clearTimeout(pubT); pubT = setTimeout(function () { publish(!!f); }, 1500); }
-    function authHook() { try { var f = fdb(); if (!f || !firebase.auth) return; firebase.auth().onAuthStateChanged(function (u) { if (u) { pubSoon(true); subscribe(); } }); } catch (e) {} }
+    function authHook() { try { if (!window.firebase || !firebase.auth) return; firebase.auth().onAuthStateChanged(function (u) { if (u) { pubSoon(true); subscribe(); } else if (poll) { clearInterval(poll); poll = null; } }); } catch (e) {} }
     function boot() {
         hook(); setTimeout(hook, 800); setTimeout(hook, 2500); authHook(); setTimeout(authHook, 2000);
         setTimeout(function () { publish(true); }, 4000); setInterval(function () { publish(false); }, 60000);

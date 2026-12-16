@@ -20,3 +20,15 @@
 #arToast.on{transform:none}#arToast b{display:block;font-size:14.5px}#arToast span{font-size:13px;opacity:.85}
 #ar2 .arbell{width:40px;height:40px;border-radius:50%;border:1px solid rgba(128,128,128,.4);background:rgba(255,255,255,.08);color:inherit;display:grid;place-items:center;padding:0;margin:0}
 #ar2.dh .arbell{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.18)}
+#ar2 .pl-blk.sel,#ar2 .pl-un.sel{outline:2px solid #ffb347;outline-offset:2px;box-shadow:0 0 0 4px rgba(255,179,71,.18)}
+#ar2 .pbulk{position:sticky;bottom:90px;margin:14px 0 0;display:flex;gap:8px;align-items:center;padding:10px;border-radius:16px;background:rgba(20,22,40,.96);border:1px solid rgba(255,179,71,.5);z-index:5}
+#ar2 .pbulk span{flex:1;font-size:13px;opacity:.85}
+#ar2 .pbulk button{border:0;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:600;background:linear-gradient(135deg,#34d399,#10b981);color:#04130d}
+#ar2 .pbulk button.ghost{background:rgba(128,128,128,.2);color:inherit}
+#ar2 .pbulk button[data-k=nd]{background:rgba(255,59,84,.2);color:#ffb3bb}
+#ar2 .pbulk button[disabled]{opacity:.4}
+#ar2 .ldn{display:flex;gap:10px;flex-wrap:wrap}
+#ar2 .ldn button{width:auto;min-width:132px;height:46px;border-radius:14px;padding:0 16px;font-size:14px;font-weight:700;white-space:nowrap}
+#ar2 .arbell{margin-left:10px}
+#ar2 .sheet:has(button.chip.on[data-v="School"]):not(:has(button.chip.on[data-v="Lecture"],button.chip.on[data-v="DPP"],button.chip.on[data-v="Questions"],button.chip.on[data-v="Notes"],button.chip.on[data-v="Revision"],button.chip.on[data-v="Backlog"])) .fld:has(#pfChap),
+#ar2 .sheet:has(button.chip.on[data-v="School"]):not(:has(button.chip.on[data-v="Lecture"],button.chip.on[data-v="DPP"],button.chip.on[data-v="Questions"],button.chip.on[data-v="Notes"],button.chip.on[data-v="Revision"],button.chip.on[data-v="Backlog"])) .fld:has(.pl-stp){display:none}

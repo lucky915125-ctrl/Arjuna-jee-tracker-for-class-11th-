@@ -30,3 +30,34 @@ Notification ke liye phone mein ek baar Notification Allow karna zaroori hai.
 
 6) AI MEIN PHOTO SE SOLUTION + AI LOCK   (naye: ai-guard.js, ai-image.css, AI_LOCK.txt; badla: ui2.js, sw.js, index.html)
    - Arjuna AI mein photo attach karke step by step solution. Details aur lock ke steps: AI_LOCK.txt padho.
+
+FIX (date click): planner ke date chips ab sahi week badalte hain. School button ka action "schoolsheet" hai.
+
+SCHOOL AB TASK CATEGORY HAI: Add task sheet mein "School" chip. Chapter nahi chahiye, time aur duration daalo.
+Backlog catch-up us time ko block karta hai (School ke time par koi kaam nahi lagta).
+
+D / ND MARKING (planner):
+- Task ki detail mein L/D/N ki jagah "D · Done" aur "ND · Not done". D lagane par task poora (XP bhi milta hai).
+- Planner ke header mein "☑ Chuno": kai tasks select karo, neeche bar mein "D · Done" ya "ND" ek sath lagega. "Band" se select mode band.
+
+FIREBASE RULES: firestore.rules file add hai. Firebase Console > Firestore Database > Rules mein ye paste karke Publish karo.
+(Ya firebase.json ke saath: firebase deploy --only firestore:rules)
+
+LEADERBOARD AB SUPABASE PAR: table leaderboard_entries + Edge Function leaderboard-api (Firebase login check karta hai).
+Firebase Rules ab sirf sync (users) ke liye hain. Leaderboard ke liye Firebase Rules ki zaroorat nahi.
+
+MULTI CATEGORY: Add task sheet mein "Kya" ab ek se zyada chuna ja sakta hai (Lecture + DPP + Notes).
+Har category ka alag task banta hai, ek ke baad ek time par. Backlog akela chuna jata hai.
+Planner header se "☑ Chuno" hata diya gaya. Bulk D/ND ka entry point abhi nahi hai.
+
+Planner header se School button hata diya. School ab sirf Add task sheet ki "Kya" category mein hai.
+
+BACKLOG AUTO-SCHEDULE: har baar auto-schedule dabane par pehle school/holiday ka time poochta hai (din-wise, Saturday alag bhi).
+Uske baad task ke time ke hisaab se khaali slot nikal kar backlog ka schedule banta hai.
+
+AI CIRCLE BUTTON: home par chhota gol "AI" button. Jis account par AI band hai usme 🔒 dikhta hai, allowed account par nahi.
+Status server se aata hai (gemini-proxy action "status"). Lock band hone par sab account khule dikhte hain.
+
+Home se purana bada "Arjuna AI" pill hata diya. AI ab sirf chhote gol AI button se khulta hai.
+
+AI BADGE INTRO FIX: AI gol button intro (splash) ke dauran chhupa rehta hai, aur intro khatam hote hi home par turant dikhta hai.

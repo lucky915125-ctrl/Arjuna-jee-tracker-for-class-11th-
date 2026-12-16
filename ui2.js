@@ -409,6 +409,7 @@
     return '<div class="minipl" style="bottom:' + (S.scr === 'home' ? 168 : 104) + 'px"><button class="mi" data-a="go" data-v="lofi"><span class="disc s' + (L.playing ? ' spin' : '') + '"><i></i></span><b>' + esc(tname(t)) + '</b></button><button data-a="lftoggle" aria-label="Play ya pause">' + (L.playing ? '❚❚' : '▶') + '</button><button data-a="lfnext" aria-label="Agla">⏭</button></div>';
   }
   function aiPill() {
+    return '';
     if (S.scr !== 'home') return '';
     return '<button class="aipill" data-a="go" data-v="ai" aria-label="Arjuna AI kholo"><span class="po"></span><span class="pt"><b>Arjuna AI</b><small>Kuch bhi poocho…</small></span><span class="pm">🎙</span></button>';
   }
@@ -637,7 +638,7 @@
   /* ===== v8: PLANNER (Din / Hafta / Backlog) ===== */
   S.pd = today(); S.pt = 'day'; S.pm = 'time'; S.bf = 'ALL'; S.pw = 0; S.pf = null; S.pdid = null; S.pdd = null; S.cu = { days: 5, sun: true };
   var DAYN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], DAYL = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
-  var CATS = { Lecture: { unit: 'lectures', q: [1, 2, 3, 4], def: 1, dur: 60 }, DPP: { unit: 'DPP', q: [1, 2, 3], def: 1, dur: 45 }, Questions: { unit: 'questions', q: [10, 20, 25, 50], def: 25, dur: 60 }, Notes: { unit: 'notes', q: [1, 2, 3], def: 1, dur: 30 }, Revision: { unit: 'formulas', q: [5, 10, 20], def: 10, dur: 30 }, Backlog: { unit: 'items', q: [1], def: 1, dur: 45 } };
+  var CATS = { Lecture: { unit: 'lectures', q: [1, 2, 3, 4], def: 1, dur: 60 }, DPP: { unit: 'DPP', q: [1, 2, 3], def: 1, dur: 45 }, Questions: { unit: 'questions', q: [10, 20, 25, 50], def: 25, dur: 60 }, Notes: { unit: 'notes', q: [1, 2, 3], def: 1, dur: 30 }, Revision: { unit: 'formulas', q: [5, 10, 20], def: 10, dur: 30 }, Backlog: { unit: 'items', q: [1], def: 1, dur: 45 }, School: { unit: 'school', q: [1], def: 1, dur: 300, noChap: 1 } };
   function toMin(s) { var m = /(\d{1,2}):(\d{2})\s*(AM|PM)?/i.exec(s || ''); if (!m) return null; var h = +m[1], ap = (m[3] || '').toUpperCase(); if (ap === 'PM' && h < 12) h += 12; if (ap === 'AM' && h === 12) h = 0; return h * 60 + (+m[2]); }
   function hhmm(min) { min = ((min % 1440) + 1440) % 1440; return pad(Math.floor(min / 60)) + ':' + pad(min % 60); }
   function slot(t) { if (!t.time) return null; var p = String(t.time).split(/\s*[-–]\s*/), s = toMin(p[0]), e = p[1] ? toMin(p[1]) : null; if (s == null) return null; if (e == null || e <= s) e = s + (t.dur || 45); return [s, e]; }
@@ -733,12 +734,13 @@
       var s = slot(t), sub = tsub(t), c = SC[sub] || 'C', fin = isDone(t), now = cur >= s[0] && cur < s[1] && !fin;
       if (prevEnd != null && s[0] > prevEnd) rows += gapRow(prevEnd, s[0]);
       prevEnd = Math.max(prevEnd || 0, s[1]);
-      rows += '<div class="pl-ti"><div class="pl-tm ' + c + '">' + t12(hhmm(s[0])) + '<small>' + hm(s[1] - s[0]) + '</small></div><div class="pl-ln"><i class="bg' + c + '"></i></div><button class="pl-blk ' + c + (fin ? ' dn' : '') + (now ? ' now' : '') + '" data-a="pdet" data-id="' + t.id + '"><b>' + esc(t.chap || String(t.text || '').replace(/^\[[^\]]*\]\s*/, '')) + '</b><span class="' + c + '">' + esc(NAME[sub] || t.sub) + '</span><div class="pl-bt"><span class="pl-tag">' + esc(qtyLbl(t)) + '</span>' + (fin ? '<span class="G"><b>✓ Ho gaya</b></span>' : now ? '<span class="G"><b>● Abhi chal raha</b></span>' : (t.rem ? '<span class="pl-bell">🔔 ' + t12(hhmm(s[0] - t.rem)) + '</span>' : '')) + '</div></button></div>';
+      rows += '<div class="pl-ti"><div class="pl-tm ' + c + '">' + t12(hhmm(s[0])) + '<small>' + hm(s[1] - s[0]) + '</small></div><div class="pl-ln"><i class="bg' + c + '"></i></div><button class="pl-blk ' + c + (fin ? ' dn' : '') + (now ? ' now' : '') + (S.pmulti && (S.psel || []).indexOf(String(t.id)) >= 0 ? ' sel' : '') + '" data-a="' + (S.pmulti ? 'ptog' : 'pdet') + '" data-id="' + t.id + '"><b>' + esc(t.chap || String(t.text || '').replace(/^\[[^\]]*\]\s*/, '')) + '</b><span class="' + c + '">' + esc(NAME[sub] || t.sub) + '</span><div class="pl-bt"><span class="pl-tag">' + esc(qtyLbl(t)) + '</span>' + (fin ? '<span class="G"><b>✓ Ho gaya</b></span>' : now ? '<span class="G"><b>● Abhi chal raha</b></span>' : (t.rem ? '<span class="pl-bell">🔔 ' + t12(hhmm(s[0] - t.rem)) + '</span>' : '')) + '</div></button></div>';
     });
     if (timed.length) { var last = slot(timed[timed.length - 1])[1], from = d === today() ? Math.max(last, Math.ceil((nowMin() + 10) / 15) * 15) : last; if (1320 - from >= 60) rows += gapRow(from, 1320); }
-    if (un.length) rows += '<div class="lbl" style="margin:14px 2px 8px">Bina time ke</div>' + un.map(function (t) { var c = SC[tsub(t)] || 'C', fin = isDone(t); return '<button class="pl-un ' + c + (fin ? ' dn' : '') + '" data-a="pdet" data-id="' + t.id + '"><b>' + esc(t.chap || t.text) + '</b><span>' + esc(qtyLbl(t)) + (fin ? ' · ✓' : '') + '</span></button>'; }).join('');
+    if (un.length) rows += '<div class="lbl" style="margin:14px 2px 8px">Bina time ke</div>' + un.map(function (t) { var c = SC[tsub(t)] || 'C', fin = isDone(t); return '<button class="pl-un ' + c + (fin ? ' dn' : '') + (S.pmulti && (S.psel || []).indexOf(String(t.id)) >= 0 ? ' sel' : '') + '" data-a="' + (S.pmulti ? 'ptog' : 'pdet') + '" data-id="' + t.id + '"><b>' + esc(t.chap || t.text) + '</b><span>' + esc(qtyLbl(t)) + (fin ? ' · ✓' : '') + '</span></button>'; }).join('');
     if (!tk.length) rows = emp('🗓️', 'Is din ka plan khaali hai', 'Kya karna hai, kitna aur kab, ye batao. Planner baaki sambhalega.', '＋ Plan jodo', 'padd', '');
-    return dayStrip() + sum + '<div class="pl-tl">' + rows + '</div>';
+    var bulk = ''; if (S.pmulti) { var nSel = (S.psel || []).length; bulk = '<div class="pbulk"><span>' + nSel + ' chune</span><button data-a="pbulk" data-k="d"' + (nSel ? '' : ' disabled') + '>D · Done</button><button data-a="pbulk" data-k="nd"' + (nSel ? '' : ' disabled') + '>ND</button><button class="ghost" data-a="pmulti">Band</button></div>'; }
+    return dayStrip() + sum + '<div class="pl-tl">' + rows + '</div>' + bulk;
   }
 
   /* ---- Hafta ---- */
@@ -780,7 +782,7 @@
   function plannerV() {
     var seg = [['day', 'Din'], ['week', 'Hafta'], ['backlog', 'Backlog']].map(function (t) { return '<button class="seg' + (S.pt === t[0] ? ' on' : '') + '" data-a="ptab" data-v="' + t[0] + '">' + t[1] + '</button>'; }).join('');
     var sub = S.pt === 'day' ? dlabel(S.pd) + dtTag(S.pd) : S.pt === 'week' ? 'Hafte ka load' : bPend().length + ' items baaki';
-    var right = '<button class="chip" data-a="pwk">🏫 School</button>' + (S.pt === 'day' ? '<button class="chip" data-a="pmode">' + (S.pm === 'time' ? '🃏 Cards' : '⏱ Timeline') + '</button>' : '');
+    var right = (S.pt === 'day' ? '<button class="chip" data-a="pmode">' + (S.pm === 'time' ? '🃏 Cards' : '⏱ Timeline') + '</button>' : '');
     var body;
     if (S.pt === 'week') body = weekV(); else if (S.pt === 'backlog') body = backlogV2();
     else if (S.pm === 'cards' && S.pd === today()) { body = dayStrip() + plan().replace(/^<div class="top">.*?<\/span><\/div>/s, '').replace(/<div style="margin-top:20px"><button class="pill" data-a="go" data-v="backlog">.*$/s, ''); }
@@ -817,9 +819,9 @@
       '<div class="fld"><span class="lbl">Din</span><div class="chips" style="margin:0"><button class="chip' + (f.date === td ? ' on' : '') + '" data-a="pf" data-k="date" data-v="' + td + '">Aaj</button><button class="chip' + (f.date === tm ? ' on' : '') + '" data-a="pf" data-k="date" data-v="' + tm + '">Kal</button><input id="pfDate" type="date" value="' + f.date + '" class="pl-in"></div></div>' +
       '<div class="chips" style="margin:12px 0 0">' + SUBS.map(function (s) { return '<button class="chip' + (f.sub === s ? ' on' : '') + '" data-a="pf" data-k="sub" data-v="' + s + '">' + NAME[s] + '</button>'; }).join('') + '</div>' +
       '<div class="fld"><span class="lbl">Chapter</span><select id="pfChap">' + ch + '</select></div>' +
-      '<div class="fld"><span class="lbl">Kya</span><div class="chips" style="margin:0">' + Object.keys(CATS).map(function (k) { return '<button class="chip' + (f.cat === k ? ' on' : '') + '" data-a="pf" data-k="cat" data-v="' + k + '">' + k + '</button>'; }).join('') + '</div></div>' +
+      '<div class="fld"><span class="lbl">Kya (ek se zyada chuno)</span><div class="chips" style="margin:0">' + Object.keys(CATS).map(function (k) { return '<button class="chip' + ((f.cats || [f.cat]).indexOf(k) >= 0 ? ' on' : '') + '" data-a="pf" data-k="cat" data-v="' + k + '">' + k + '</button>'; }).join('') + '</div></div>' +
       '<div class="fld"><span class="lbl">Kitna karna hai (' + cc.unit + ')</span><div class="pl-stp"><button data-a="pq" data-d="-1" aria-label="Kam">−</button><div class="v">' + f.qty + ' ' + cc.unit + '</div><button data-a="pq" data-d="1" aria-label="Zyada">+</button></div><div class="chips" style="margin:8px 0 0">' + cc.q.map(function (q) { return '<button class="chip' + (f.qty === q ? ' on' : '') + '" data-a="pf" data-k="qty" data-v="' + q + '">' + q + '</button>'; }).join('') + '</div></div>' +
-      '<div class="fld"><span class="lbl">Kab · kitni der</span><div style="display:flex;gap:8px;align-items:center"><input id="pfTime" type="time" value="' + hhmm(f.start) + '" class="pl-in" style="width:126px"><div class="chips" style="margin:0;flex:1">' + ([30, 45, 60, 90, 120].concat([].indexOf.call([30,45,60,90,120], f.dur) < 0 ? [f.dur] : []).map(function (m) { return '<button class="chip' + (f.dur === m ? ' on' : '') + '" data-a="pf" data-k="dur" data-v="' + m + '">' + (m < 60 ? m + 'm' : m === 60 ? '1h' : m === 90 ? '90m' : m === 120 ? '2h' : m + 'm') + '</button>'; }).join('') + '<button class="chip" data-a="pcust">✎ Custom</button>') + '</div></div></div>' +
+      '<div class="fld"><span class="lbl">Kab · kitni der</span><div style="display:flex;gap:8px;align-items:center"><input id="pfTime" type="time" value="' + hhmm(f.start) + '" class="pl-in" style="width:126px"><div class="chips" style="margin:0;flex:1">' + ((f.cat === 'School' ? [240, 300, 360, 420] : [30, 45, 60, 90, 120]).concat([].indexOf.call(f.cat === 'School' ? [240, 300, 360, 420] : [30, 45, 60, 90, 120], f.dur) < 0 ? [f.dur] : []).map(function (m) { return '<button class="chip' + (f.dur === m ? ' on' : '') + '" data-a="pf" data-k="dur" data-v="' + m + '">' + (m < 60 ? m + 'm' : m === 60 ? '1h' : m === 90 ? '90m' : m === 120 ? '2h' : m + 'm') + '</button>'; }).join('') + '<button class="chip" data-a="pcust">✎ Custom</button>') + '</div></div></div>' +
       (f.id ? '' : '<div class="fld"><span class="lbl">Repeat</span><div class="chips" style="margin:0">' + rep + '</div>' + (f.rep === 'custom' ? '<div class="chips" style="margin:8px 0 0">' + [1, 2, 3, 4, 5, 6, 0].map(function (n) { return '<button class="chip' + (f.days.indexOf(n) >= 0 ? ' on' : '') + '" data-a="pday3" data-v="' + n + '">' + DAYN[n] + '</button>'; }).join('') + '</div>' : '') + '</div>') +
       '<button class="pl-sw" data-a="prem"><span>🔔 10 min pehle yaad dilao</span><i class="' + (f.rem ? 'on' : '') + '"></i></button>' +
       '<div class="pl-conf ' + (hit ? 'bad' : '') + '">' + (hit ? '⚠️ <b>' + t12(hhmm(slot(hit)[0])) + '</b> par "' + esc(hit.chap || hit.text) + '" se takra raha hai. Phir bhi jod sakte ho.' : '<b class="G">✓ Time free hai</b><br>' + dlabel(f.date) + ' · ' + t12(hhmm(f.start)) + ' – ' + t12(hhmm(f.start + f.dur)) + ' · ' + esc(NAME[f.sub]) + ' · ' + f.qty + ' ' + cc.unit) + '</div>' +
@@ -831,7 +833,7 @@
     var s = slot(t), c = SC[tsub(t)] || 'C', ld = t.ldn || { l: false, d: false, n: false };
     return '<div class="sheet" data-a="shx"><div class="box pl-box"><div class="pl-dh"><div><span class="pl-tag ' + c + '">' + esc(NAME[tsub(t)] || t.sub) + '</span><h3 style="margin:8px 0 2px">' + esc(t.chap || t.text) + '</h3><div class="sub" style="margin:0">' + dlabel(S.pdd) + (s ? ' · ' + t12(hhmm(s[0])) + ' – ' + t12(hhmm(s[1])) : '') + '</div></div></div>' +
       '<div class="pl-dq"><span>' + esc(t.category || 'Kaam') + '</span><b>' + esc(qtyLbl(t)) + '</b>' + (t.bid ? '<em>Backlog se</em>' : '') + (t.gid ? '<em>Repeat</em>' : '') + '</div>' +
-      '<div class="ldn" style="margin:6px 0">' + ['l', 'd', 'n'].map(function (k) { return '<button class="' + (ld[k] ? 'd' : '') + '" data-a="pldn" data-k="' + k + '" aria-label="' + k + '">' + k.toUpperCase() + '</button>'; }).join('') + '<span class="sub" style="align-self:center;margin:0 0 0 6px">' + (isDone(t) ? '✓ Poora' : 'L · D · N') + '</span></div>' +
+      '<div class="ldn" style="margin:6px 0"><button class="' + (isDone(t) ? 'd' : '') + '" data-a="pdnd" data-k="d">D · Done</button><button class="' + (isDone(t) ? '' : 'd') + '" data-a="pdnd" data-k="nd">ND · Not done</button></div><div class="sub" style="margin:4px 2px 8px">' + (isDone(t) ? '✓ Ye task poora ho gaya' : 'Abhi baaki hai') + '</div>' +
       '<div class="pl-act"><button class="btn" data-a="pfin">' + (isDone(t) ? '↺ Dobara kholo' : '✓ Poora karo (+20 XP)') + '</button></div><div class="pl-act2"><button class="pill" data-a="pmove" data-d="1">⏭ Kal karo</button><button class="pill" data-a="pedit">✎ Badlo</button><button class="pill r" data-a="pdel" data-all="0">🗑 Hatao</button></div>' + (t.gid ? '<button class="pill r" style="margin-top:8px;width:100%" data-a="pdel" data-all="1">Poori series hatao</button>' : '') + '</div></div>';
   }
 
@@ -890,6 +892,7 @@
 
   var VIEWS = { home: home, plan: plannerV, backlog: backlogScr, cards: cards, progress: progress, rank: rank, me: me, ai: ai, chapter: chapterV3, focus: focusV, practice: practiceV, more: function () { return moreV(); }, school: schoolV, rewards: rewardsV, lofi: lofiV, rewards: rewardsV, errors: errorV, revision: function () { return '<div id="rv-body"></div>'; }, tests: testsV, formulas: formulasV, settings: settingsV };
   window.arjunaStats = { totals: totals, hoursWeek: hoursWeek };
+  window.arjunaGo = function (v) { go(v); };
   window.arjunaPlanner = { cuPlan: cuPlan, dtGet: dtGet, dtSlot: dtSlot, gaps: gaps };
   VIEWS.calc = function () { return '<div id="af-calc-body"></div>'; };
   VIEWS.autopilot = function () { return '<div id="af-auto-body"></div>'; };
@@ -1247,7 +1250,12 @@
     var f = S.pf, k = e.dataset.k, v = e.dataset.v; if (!f) return;
     if (k === 'qty' || k === 'dur') f[k] = +v; else f[k] = v;
     if (k === 'sub') f.chap = ((sd()[v] || [])[0] || {}).name || '';
-    if (k === 'cat') { f.qty = CATS[v].def; f.dur = CATS[v].dur; }
+    if (k === 'cat') {
+      var cs = (f.cats || [f.cat]).slice();
+      if (v === 'Backlog') cs = ['Backlog'];
+      else { cs = cs.filter(function (x) { return x !== 'Backlog'; }); var ix = cs.indexOf(v); if (ix >= 0) { if (cs.length > 1) cs.splice(ix, 1); } else cs.push(v); }
+      f.cats = cs; f.cat = cs[0]; f.qty = CATS[f.cat].def; f.dur = CATS[f.cat].dur;
+    }
     sheetDraw();
   };
   A.pq = function (e) { var f = S.pf; if (!f) return; var st = f.cat === 'Questions' || f.cat === 'Revision' ? 5 : 1; f.qty = Math.max(1, f.qty + (+e.dataset.d) * st); sheetDraw(); };
@@ -1256,8 +1264,9 @@
   A.psave = function () {
     var f = S.pf; if (!f) return; var tv = val('pfTime'), dv = val('pfDate'), cv = val('pfChap'); if (tv) f.start = toMin(tv); if (dv) f.date = dv; if (cv) f.chap = cv;
     if (f.cat === 'Backlog') { var pb = bkPending(f.sub).items.filter(function (b) { return b.chap === (f.chap || '').replace(/ \(\d+ baaki\)$/, ''); })[0]; if (!pb) { alert('Is chapter ka backlog nahi mila'); return; } f.chap = pb.chap; f.bid = pb.id; f.dur = pb.mins ? +pb.mins : 45; }
+    if (f.cat === 'School') f.chap = 'School';
     if (!f.chap) { alert('Chapter chuno'); return; }
-    var opt = function (id, gid) { return { id: id, sub: f.sub, chap: f.chap, cat: f.cat, qty: f.qty, start: f.start, dur: f.dur, rem: f.rem ? 10 : 0, gid: gid, bid: f.bid }; };
+    var opt = function (id, gid, g) { g = g || f; return { id: id, sub: f.sub, chap: f.chap, cat: g.cat, qty: g.qty, start: g.start != null ? g.start : f.start, dur: g.dur, rem: f.rem ? 10 : 0, gid: gid, bid: f.bid }; };
     if (f.id) {
       var r = findT(f.orig || f.date, f.id); if (!r.t) { closeSheet(); return; }
       var nt = mkTask(f.date, opt(r.t.id, r.t.gid)); nt.ldn = r.t.ldn; nt.completed = r.t.completed;
@@ -1266,11 +1275,25 @@
       var dates = [], i;
       if (f.rep === 'once') dates = [f.date]; else for (i = 0; i < 30; i++) { var d = addD(f.date, i), w = dow(d); if (f.rep === 'daily' || (f.rep === 'weekdays' && w >= 1 && w <= 5) || (f.rep === 'custom' && f.days.indexOf(w) >= 0)) dates.push(d); }
       var gid = dates.length > 1 ? 'g' + Date.now() : undefined, base = Date.now();
-      dates.forEach(function (d, k) { addTaskTo(d, mkTask(d, opt(base + k, gid))); });
+      var cats = f.cats && f.cats.length ? f.cats : [f.cat];
+      var nxt = f.start; cats.forEach(function (c, ci) { var g = c === f.cat ? { cat: f.cat, qty: f.qty, dur: f.dur } : { cat: c, qty: CATS[c].def, dur: CATS[c].dur }; if (nxt != null) { g.start = nxt; nxt += g.dur; } dates.forEach(function (d, k) { addTaskTo(d, mkTask(d, opt(base + k + ci * 1000, gid, g))); }); });
     }
     syncGlobal(); S.pd = f.date; S.pt = 'day'; if (S.pm === 'cards') S.pm = 'time'; closeSheet();
   };
   A.pdet = function (e) { S.pdid = e.dataset.id; S.pdd = S.pd; S.sheet = 'pdet'; render(); };
+  function setDone(t, on, d) {
+    var was = isDone(t);
+    if (on) { t.ldn = { l: true, d: true, n: true }; t.completed = true; if (!was) { xp(20); try { syncLectureProgress(t, true); } catch (x) {} } }
+    else { t.ldn = { l: false, d: false, n: false }; t.completed = false; }
+  }
+  A.pdnd = function (e) { var r = findT(S.pdd, S.pdid), t = r.t; if (!t) return; setDone(t, e.dataset.k === 'd'); saveTasks(S.pdd, r.l); render(); };
+  A.pmulti = function () { S.pmulti = !S.pmulti; S.psel = []; render(); };
+  A.ptog = function (e) { S.psel = S.psel || []; var id = String(e.dataset.id), i = S.psel.indexOf(id); if (i >= 0) S.psel.splice(i, 1); else S.psel.push(id); render(); };
+  A.pbulk = function (e) {
+    var sel = S.psel || []; if (!sel.length) return; var d = S.pd, l = tasksOn(d);
+    l.forEach(function (t) { if (sel.indexOf(String(t.id)) >= 0) setDone(t, e.dataset.k === 'd'); });
+    saveTasks(d, l); S.psel = []; S.pmulti = false; render();
+  };
   A.pldn = function (e) {
     var r = findT(S.pdd, S.pdid), t = r.t; if (!t) return; var k = e.dataset.k; t.ldn = t.ldn || { l: false, d: false, n: false }; t.ldn[k] = !t.ldn[k];
     var all = t.ldn.l && t.ldn.d && t.ldn.n; if (all && !t.completed) { t.ldn = { l: false, d: false, n: false }; t.ldn[k] = true; var keep = { l: true, d: true, n: true }; finishTask(t); t.ldn = keep; } else if (!all) t.completed = false;
@@ -1305,8 +1328,8 @@
     var a = backlog(); a.forEach(function (x) { if (String(x.id) === String(b.id)) { x.sd = d; x.st = st == null ? '' : hhmm(st); } }); saveBacklog(a); render();
   };
   A.pbdone = function (e) { var a = backlog(); a.forEach(function (b) { if (String(b.id) === e.dataset.id && b.status !== 'done') { b.status = 'done'; b.lecDone = b.notesDone = b.dppDone = true; xp(15); } }); saveBacklog(a); render(); };
-  A.pcu = function () { S.sheet = dtConfigured() ? 'pcu' : 'pwk'; render(); };
-  A.pwk = function () { S.sheet = 'pwk'; render(); };
+  A.pcu = function () { S.sheet = 'pwk'; render(); };
+  A.schoolsheet = function () { S.sheet = 'pwk'; render(); };
   A.dtt = function (e) { var d = e.dataset.d, v = e.dataset.v, cur = dtGet(d); dtSet(d, cur.type === v && cur.set ? '' : v); sheetDraw(); };
   A.dtdays = function () { var df = dtDef() || { from: '08:00', to: '14:30', days: [1, 2, 3, 4, 5, 6] }; df.on = !df.on; df.from = (document.getElementById('dtDf') || {}).value || df.from; df.to = (document.getElementById('dtDt') || {}).value || df.to; localStorage.setItem('arjuna_school_default', JSON.stringify(df)); sheetDraw(); };
   A.dtgo = function () { localStorage.removeItem('arjuna_dt_skip'); S.sheet = 'pcu'; render(); };
