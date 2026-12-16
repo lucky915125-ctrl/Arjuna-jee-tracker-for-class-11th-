@@ -72,3 +72,9 @@ ENGLISH: ui2.js ka zyada hissa English mein. Baaki files pending (arjuna-feature
 
 ENGLISH: App ka saara visible text English mein kar diya gaya hai (screens, buttons, messages, AI prompts, voice replies, notifications).
 Voice commands mein Hinglish bolne par bhi kaam karta hai (command parsing nahi badla).
+
+LEADERBOARD FIX:
+- Naam ka rang dark background par saaf (podium aur list).
+- AI button Rank screen par chhupa rehta hai (XP ko nahi dhakega).
+- Duplicate entries hata di: "Ujjwal Yadav" ki 3 entries thi (teen login ids), ab 1 hai.
+  Agar aapka account (login method badalne par) dobara dikhe, to wo naye uid se bana hai, purana hata dena.

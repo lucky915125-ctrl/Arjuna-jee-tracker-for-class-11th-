@@ -302,7 +302,7 @@
       var s = String(e.sub).toLowerCase(), c = SC[s] || 'C';
       return '<div class="card bc ' + c + '" style="' + (e.resolved ? 'opacity:.6' : '') + '"><h4 style="padding-right:0">' + esc(e.chap) + '</h4><p>' + esc(NAME[s] || e.sub) + ' · ' + esc(e.level || '') + '</p><div style="font-size:16px;line-height:1.45">' + esc(e.desc) + '</div>' + (e.image ? '<img src="' + e.image + '" alt="" style="width:100%;border-radius:16px;margin-top:10px">' : '') + '<div class="acts" style="margin-top:14px"><button class="pill ' + (e.resolved ? 'g' : '') + '" data-a="errres" data-id="' + e.id + '">' + (e.resolved ? '↺ Reopen' : '✓ Fixed') + '</button><button class="pill r" data-a="errdel" data-id="' + e.id + '">Delete</button></div></div>';
     }).join('') || '<div class="empty">No mistakes logged. Well done!</div>';
-    return '<div class="top"><div><h1>Galti Book</h1><div class="sub">Log your mistakes, don\'t repeat them</div></div><span class="chip st">' + open + ' left</span></div><div class="chips">' + chips + '</div>' + rows + '<button class="fab" data-a="sheet" data-v="err" aria-label="Log a mistake">+</button>';
+    return '<div class="top"><div><h1>Mistake Book</h1><div class="sub">Log your mistakes, don\'t repeat them</div></div><span class="chip st">' + open + ' left</span></div><div class="chips">' + chips + '</div>' + rows + '<button class="fab" data-a="sheet" data-v="err" aria-label="Log a mistake">+</button>';
   }
   function loadTests() {
     try {
@@ -414,7 +414,7 @@
     return '<button class="aipill" data-a="go" data-v="ai" aria-label="Arjuna AI open"><span class="po"></span><span class="pt"><b>Arjuna AI</b><small>Kuch bhi poocho…</small></span><span class="pm">🎙</span></button>';
   }
 
-  /* ===== v5: photo + voice note (Galti Book, Test Analysis), polish ===== */
+  /* ===== v5: photo + voice note (Mistake Book, Test Analysis), polish ===== */
   var SUBSET = ['school', 'rewards', 'focus', 'lofi', 'practice', 'errors', 'tests', 'revision', 'formulas', 'settings', 'more', 'progress'];
   SUBSET.push('calc', 'autopilot', 'testseries');
   SUBSET.push('focuslock', 'doubt', 'report', 'exam', 'qbank');
@@ -476,7 +476,7 @@
   }
   function emp(ic, t, s, lab, act, v) { return '<div class="emp"><div class="ei">' + ic + '</div><b>' + t + '</b><span>' + s + '</span>' + (lab ? '<button class="btn" data-a="' + act + '" data-v="' + v + '">' + lab + '</button>' : '') + '</div>'; }
 
-  /* Galti Book v2 */
+  /* Mistake Book v2 */
   errorV = function () {
     var all = errsAll(), op = all.filter(function (e) { return !e.resolved; }).length;
     var list = all.filter(function (e) { return (S.ef === 'ALL' || String(e.sub).toLowerCase() === S.ef) && (S.es === 'all' || (S.es === 'open' ? !e.resolved : e.resolved)); });
@@ -487,7 +487,7 @@
       return '<div class="card ec ' + c + (e.resolved ? ' ok' : '') + '"><div class="eh"><span class="sc ' + c + '">' + NAME[s] + '</span>' + (e.level ? '<span class="lv">' + esc(e.level) + '</span>' : '') + '<span class="dt">' + dt + '</span></div><h4>' + esc(e.chap) + '</h4>' + (e.desc ? '<p class="ed">' + esc(e.desc) + '</p>' : '') + thumbs(e) + vnChip(e.aud, e.audDur) +
         '<div class="acts"><button class="pill ' + (e.resolved ? 'g' : 'ok') + '" data-a="errres" data-id="' + e.id + '">' + (e.resolved ? '↺ Reopen' : '✓ Fixed') + '</button><button class="pill r" data-a="errdel" data-id="' + e.id + '">Delete</button></div></div>';
     }).join('') || emp('📕', all.length ? 'Nothing in this filter' : 'No mistakes logged', all.length ? 'Try another filter.' : 'Log a mistake, take a photo or record a voice note. You won\'t repeat it.', all.length ? '' : '＋ Log first mistake', 'sheet', 'err');
-    return '<div class="top"><div><h1>Galti Book</h1><div class="sub">Log your mistakes, don\'t repeat them</div></div></div>' +
+    return '<div class="top"><div><h1>Mistake Book</h1><div class="sub">Log your mistakes, don\'t repeat them</div></div></div>' +
       '<div class="stats"><div><b>' + all.length + '</b><span>Total</span></div><div><b class="P">' + op + '</b><span>Left</span></div><div><b class="G">' + (all.length - op) + '</b><span>Theek</span></div></div>' +
       '<div class="chips">' + chips + '</div><div class="segs">' + st + '</div>' + rows + '<button class="fab" data-a="sheet" data-v="err" aria-label="Log a mistake">+</button>';
   };
@@ -1255,7 +1255,7 @@
     var n = 0, cnt = 0, d = f;
     for (var i = 0; i < 400 && d <= t; i++) { var l = tasksOn(d); cnt += l.length; if (l.length) { saveTasks(d, []); n += l.length; } d = addD(d, 1); }
     if (!cnt) { alert('No tasks found in this range.'); return; }
-    if (!confirm(cnt + ' task(s) will be deleted (' + f + ' se ' + t + ' tak). Pakka?')) return;
+    if (!confirm(cnt + ' task(s) will be deleted (' + f + ' to ' + t + '). Sure?')) return;
     S.sheet = null; render();
   };
   A.pwv = function (e) { S.pw += +e.dataset.d; render(); };

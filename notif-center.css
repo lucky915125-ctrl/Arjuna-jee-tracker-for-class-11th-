@@ -33,3 +33,7 @@
 #ar2 .sheet:has(button.chip.on[data-v="School"]):not(:has(button.chip.on[data-v="Lecture"],button.chip.on[data-v="DPP"],button.chip.on[data-v="Questions"],button.chip.on[data-v="Notes"],button.chip.on[data-v="Revision"],button.chip.on[data-v="Backlog"])) .fld:has(#pfChap),
 #ar2 .sheet:has(button.chip.on[data-v="School"]):not(:has(button.chip.on[data-v="Lecture"],button.chip.on[data-v="DPP"],button.chip.on[data-v="Questions"],button.chip.on[data-v="Notes"],button.chip.on[data-v="Revision"],button.chip.on[data-v="Backlog"])) .fld:has(.pl-stp){display:none}
 #ar2 .chip.ico{width:40px;height:40px;padding:0;display:inline-grid;place-items:center;font-size:17px;border-radius:50%;flex:none}
+/* Leaderboard: names dark background par saaf dikhein (night/aurora) */
+#ar2:not(.dh) .ar-lb .pd b, #ar2:not(.dh) .ar-lb .pd strong, #ar2:not(.dh) .ar-lb .pd .nm, #ar2:not(.dh) .ar-lb .im-row .nm, #ar2:not(.dh) .ar-lb .im-row b { color:#f1f5ff !important; }
+#ar2:not(.dh) .ar-lb .pd small, #ar2:not(.dh) .ar-lb .pd span, #ar2:not(.dh) .ar-lb .im-row small { color:#aab6d3 !important; }
+#ar2 .ar-lb ~ *, #ar2 .ar-lb .pd .xp { color: inherit; }
