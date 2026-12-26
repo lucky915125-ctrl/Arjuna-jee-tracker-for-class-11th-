@@ -46,8 +46,8 @@
   function gate() {
     var b = document.getElementById('aiBadge'); if (!b) return;
     var intro = !!document.querySelector('#ar2 .splash');
-    var onRank = !!document.querySelector('#ar2 .ar-lb');
-    b.style.display = (intro || onRank) ? 'none' : '';
+    var onHome = !!document.querySelector('#ar2 .hello');
+    b.style.display = (intro || !onHome) ? 'none' : '';
   }
   function boot2() { build(); check(); gate(); setInterval(gate, 250); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot2); else boot2();

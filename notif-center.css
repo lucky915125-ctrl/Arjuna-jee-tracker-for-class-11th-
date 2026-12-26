@@ -37,3 +37,51 @@
 #ar2:not(.dh) .ar-lb .pd b, #ar2:not(.dh) .ar-lb .pd strong, #ar2:not(.dh) .ar-lb .pd .nm, #ar2:not(.dh) .ar-lb .im-row .nm, #ar2:not(.dh) .ar-lb .im-row b { color:#f1f5ff !important; }
 #ar2:not(.dh) .ar-lb .pd small, #ar2:not(.dh) .ar-lb .pd span, #ar2:not(.dh) .ar-lb .im-row small { color:#aab6d3 !important; }
 #ar2 .ar-lb ~ *, #ar2 .ar-lb .pd .xp { color: inherit; }
+
+/* Streak, rewards aur quests UI se hata diye (code safe hai, sirf dikhte nahi) */
+[data-v="rewards"], .qstrip, .chip.xp, .chip.strk, .chip.streak, .hdr-streak, .chip.lvl, [data-a="rewards"] { display:none !important; }
+.chip.st, #ar2 .chip.st { display:none !important; }
+/* Rank screen ka level card hata diya (streak/XP wala) */
+#ar2 .card.lvc { display:none !important; }
+/* Motivation toast: lamba text wrap ho, screen se bahar na jaye */
+#ar2 .toast { white-space:normal !important; max-width:88% !important; text-align:center; line-height:1.4; padding:10px 14px !important; font-size:13px !important; }
+/* Progress graph (Weekly Report) */
+.pg-card{margin-top:14px;padding:14px;border-radius:18px;background:#111827;border:1px solid #1f2a3f;color:#eef3ff}
+.pg-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.pg-top b{font-size:16px}
+.pg-seg{display:flex;gap:4px;background:#0e1424;border-radius:99px;padding:3px}
+.pg-seg button{border:0;background:transparent;color:#8e9ab8;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.pg-seg button.on{background:linear-gradient(90deg,#4f8dff,#ff5b8a);color:#fff}
+.pg-head{font-size:13px;color:#c9d6f2;margin:8px 0 4px}
+.pg-svg{width:100%;height:auto;margin:6px 0}
+.pg-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.pg-tbl th{color:#8e9ab8;font-weight:600;text-align:left;padding:4px 2px;border-bottom:1px solid #1f2a3f}
+.pg-tbl td{padding:6px 2px;border-bottom:1px solid #151d2e;vertical-align:top}
+.pg-c{font-size:11px;font-weight:700}.pg-c.up{color:#34d399}.pg-c.dn{color:#ff5b6e}.pg-c.eq{color:#8e9ab8}.pg-na{color:#5b6786;font-size:11px}
+.pg-note{font-size:11px;color:#8e9ab8;margin-top:8px}
+/* ===== Lo-fi: Spotify-style player ===== */
+#ar2 .card.np{position:relative;margin:14px 0 0;padding:26px 22px 22px;border-radius:24px;background:linear-gradient(180deg,#2a4b3f 0%,#121826 58%,#0b0f18 100%);border:none;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+#ar2 .card.np .disc{width:min(72vw,280px);height:min(72vw,280px);margin:0 auto 22px;border-radius:14px;background:linear-gradient(135deg,#1db954 0%,#0f5132 48%,#0b1220 100%);box-shadow:0 14px 40px rgba(29,185,84,.28);display:grid;place-items:center;border:none}
+#ar2 .card.np .disc i{width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.18);display:block}
+#ar2 .card.np .disc.spin{animation:none}
+#ar2 .card.np .npt{text-align:left;margin-top:4px}
+#ar2 .card.np .npt b{font-size:22px;font-weight:800;color:#fff;letter-spacing:-.2px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ar2 .card.np .npt small{color:#b3bdd1;font-size:13px}
+#ar2 .card.np .rng{accent-color:#1db954;width:100%;margin-top:14px}
+#ar2 .card.np .tms{display:flex;justify-content:space-between;color:#8e9ab8;font-size:11px;margin-top:-2px}
+#ar2 .card.np .ctl{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;padding:0 6px}
+#ar2 .card.np .ctl button{background:transparent;border:0;color:#e6ecf8;font-size:20px;width:44px;height:44px;border-radius:50%}
+#ar2 .card.np .ctl button.on{color:#1db954}
+#ar2 .card.np .ctl button.pl{width:66px;height:66px;background:#fff;color:#0b0f18;font-size:24px;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+#ar2 .card.np .vol{display:flex;align-items:center;gap:8px;color:#8e9ab8;font-size:14px}
+#ar2 .card.np .vol .rng{margin:0}
+#ar2 .tl2{margin-top:18px;display:flex;flex-direction:column;gap:2px}
+#ar2 .trk{border-radius:10px;padding:2px 4px}
+#ar2 .trk:hover{background:rgba(255,255,255,.05)}
+#ar2 .trk.on{background:rgba(29,185,84,.12)}
+#ar2 .trk .tp{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border:0;padding:10px 6px;color:#eef3ff;text-align:left}
+#ar2 .trk .ti{width:22px;color:#8e9ab8;font-size:13px;text-align:center}
+#ar2 .trk.on .ti{color:#1db954}
+#ar2 .trk .tn{font-size:15px;font-weight:600;color:#eef3ff}
+#ar2 .trk.on .tn{color:#1db954}
+#ar2 .pl-btn-grn{background:#1db954;color:#07130c;border:0;border-radius:99px;padding:12px 22px;font-weight:800}
+/* AI button sirf home par (JS bhi yahi karta hai) */

@@ -3549,7 +3549,8 @@ function claimDailyBonusXP() {
     }
 
     arjunaGamification.lastCheckIn = today;
-    arjunaGamification.streak = (arjunaGamification.streak || 0) + 1;
+    (function(){try{var _d=new Date();if(window.arjunaProgress)arjunaProgress.markDay(_d.getFullYear()+'-'+String(_d.getMonth()+1).padStart(2,'0')+'-'+String(_d.getDate()).padStart(2,'0'));}catch(e){}})();
+    arjunaGamification.streak = (arjunaGamification.streak || 0);
     
     addXP(50);
     alert(`🔥 SHABAASH!\n\nDaily Bonus Claimed!\n+50 XP added & Daily Streak updated to ${arjunaGamification.streak} Days!`);
@@ -4103,7 +4104,8 @@ window.claimDailyCheckIn = function() {
     }
 
     data.xp += 50;
-    data.streak += 1;
+    (function(){try{var _d=new Date();if(window.arjunaProgress)arjunaProgress.markDay(_d.getFullYear()+'-'+String(_d.getMonth()+1).padStart(2,'0')+'-'+String(_d.getDate()).padStart(2,'0'));}catch(e){}})();
+    data.streak = (data.streak || 0);
     data.lastCheckIn = today;
 
     localStorage.setItem('arjunaHUD_gamification', JSON.stringify(data));

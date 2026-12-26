@@ -103,7 +103,7 @@
       var i = nextChap(s), c = (sd()[s] || [])[i], p = subPct(s);
       return '<button class="sq ' + SC[s] + '" data-a="chap" data-s="' + s + '" data-i="' + i + '"><b>' + NAME[s] + '</b><span class="pc ' + SC[s] + '">' + p + '%</span><div class="bar"><i class="bg' + SC[s] + '" style="width:' + p + '%"></i></div><small>' + esc(c ? c.name : '-') + '</small></button>';
     }).join('');
-    var Q = [['focus', '⏱️', 'Focus'], ['lofi', '🎧', 'Lo-fi'], ['rewards', '🎁', 'Rewards'], ['more', '⋯', 'Aur']];
+    var Q = [['focus', '⏱️', 'Focus'], ['lofi', '🎧', 'Lo-fi'], ['more', '⋯', 'Aur']];
     return '<div class="hello"><div class="av">' + esc(nm().charAt(0).toUpperCase()) + '</div><div class="sp"><span>' + greet() + '</span><b>' + esc(nm().split(' ')[0]) + '</b></div>' + (window.arjunaNotif ? window.arjunaNotif.bell() : '') + '<button class="chip xp" data-a="go" data-v="rewards">🏹 ' + R.coins + '</button><button class="chip st" data-a="go" data-v="progress">🔥 ' + streakN() + '</button></div>' +
       '<div class="card hero2"><div class="glow"></div><div class="hl"><div class="lbl">Today\'s mission</div><h2>' + mission + '</h2><button class="btn" data-a="go" data-v="plan">View plan →</button><div class="jee">🎯 JEE Main 2028 · <b>' + days + '</b> din left</div></div>' + ring(pct, 118, 12, '#2f7bff', '<b>' + dn + '/' + tk.length + '</b><small>aaj</small>') + '</div>' +
       (nxt ? '<button class="card nextup" data-a="go" data-v="plan"><span class="dot ' + SC[tsub(nxt)] + '"></span><div><span class="lbl">Next task</span><b>' + esc(nxt.chap || nxt.text) + '</b></div><span class="tm">' + (nxt.time ? t12(String(nxt.time).split('-')[0]) : '→') + '</span></button>' : '') +
@@ -263,10 +263,10 @@
     }).join('');
     return '<div class="top"><div><h1>Questions</h1><div class="sub">Chapter ke hisaab se practice</div></div><span class="chip">' + totals().q + ' solved</span></div><div class="chips">' + SUBS.map(function (s) { return '<button class="chip' + (S.sub === s ? ' on' : '') + '" data-a="sub" data-v="' + s + '">' + NAME[s] + '</button>'; }).join('') + '</div>' + rows;
   }
-  var FM = [[25, 'Pomodoro', '25 min'], [50, 'Deep Work', '50 min'], [90, 'Marathon', '90 min'], [5, 'Short Break', '5 min Break']];
+  var FM = [];
   function focusV() {
     var lab = (document.getElementById('timerStatusLabel') || {}).textContent || 'Pomodoro Mode';
-    return '<div class="top"><div><h1>Focus Mode</h1><div class="sub">One session, full focus</div></div></div><div class="fmodes">' + FM.map(function (f) { return '<button data-a="fmode" data-m="' + f[0] + '" data-n="' + f[1] + '" class="fm2' + (lab.indexOf(f[1]) === 0 ? ' on' : '') + '"><b>' + f[0] + ' min</b><small>' + (f[1] === 'Short Break' ? 'Break' : f[1]) + '</small></button>'; }).join('') + '</div>' +
+    return '<div class="top"><div><h1>Focus Mode</h1><div class="sub">One session, full focus</div></div></div><div class="fmodes">' + FM.map(function (f) { return '<button data-a="fmode" data-m="' + f[0] + '" data-n="' + f[1] + '" class="fm2' + (lab.indexOf(f[1]) === 0 ? ' on' : '') + '"><b>' + f[0] + ' min</b><small>' + (f[1] === 'Short Break' ? 'Break' : f[1]) + '</small></button>'; }).join('') + '<button data-a="fcustom" class="fm2' + (lab.indexOf('Custom') === 0 ? ' on' : '') + '"><b>✎ Custom</b><small>your minutes</small></button></div>' +
       '<div class="fring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="6"/><circle id="fRing" cx="50" cy="50" r="42" fill="none" stroke="#2f7bff" stroke-width="6" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="0" transform="rotate(-90 50 50)"/></svg><div class="fc2"><b id="fTime">25:00</b><small id="fLab">Pomodoro Mode</small></div></div>' +
       '<div class="two2"><button class="btn" id="fBtn" data-a="ftoggle">START</button><button class="btn ghost" data-a="freset">Reset</button></div>' +
       '<div class="two" style="margin-top:18px"><div class="card"><div class="lbl">Total focus</div><div class="big" id="fMin" style="font-size:26px">0 Mins</div></div><div class="card"><div class="lbl">Sessions</div><div class="big" id="fSes" style="font-size:26px">0</div></div></div><p class="sub" style="text-align:center;margin-top:16px">Phone door rakho. Ek hi kaam, poora dhyan.</p>';
@@ -459,7 +459,7 @@
     return '<div class="sheet" data-a="shx"><div class="box"><h3 style="margin:0">Log a mistake</h3><select id="shSub" data-a="shsub">' + SUBS.map(function (s) { return '<option value="' + s + '">' + NAME[s] + '</option>'; }).join('') + '</select><select id="shChap">' + chOpts('physics') + '</select><select id="shLvl"><option>Concept gap</option><option>Silly mistake</option><option>Calculation</option><option>Time pressure</option></select><textarea id="shDesc" rows="3" placeholder="Kya galti hui? (likho, photo lo ya bolke record karo)"></textarea>' + mediaBlock() + '<button class="btn" data-a="errsave">Save</button></div></div>';
   }
   function testSheet() {
-    return '<div class="sheet" data-a="shx"><div class="box"><h3 style="margin:0">Add test</h3><input id="tName" placeholder="Test name (jaise JEE Mock 3)"><div class="row2b"><input id="tScore" type="number" inputmode="decimal" placeholder="Tumhare marks"><input id="tTotal" type="number" inputmode="decimal" placeholder="Total marks"></div><textarea id="tMis" rows="3" placeholder="Kahan galti hui? Kya seekha?"></textarea>' + mediaBlock() + '<button class="btn" data-a="testsave">Save</button></div></div>';
+    return '<div class="sheet" data-a="shx"><div class="box"><h3 style="margin:0">Add test</h3><input id="tName" placeholder="Test name (jaise JEE Mock 3)"><label class="lbl" style="margin-top:8px">Test date</label><input id="tDate" type="date" value="' + new Date().toISOString().slice(0,10) + '"><div class="row2b"><input id="tScore" type="number" inputmode="decimal" placeholder="Tumhare marks"><input id="tTotal" type="number" inputmode="decimal" placeholder="Total marks"></div><textarea id="tMis" rows="3" placeholder="Kahan galti hui? Kya seekha?"></textarea>' + mediaBlock() + '<button class="btn" data-a="testsave">Save</button></div></div>';
   }
   sheet = function () { return S.sheet === 'err' ? errSheet() : S.sheet === 'test' ? testSheet() : sheetOld(); };
 
@@ -525,7 +525,7 @@
   };
 
   /* More features (groups) */
-  var GRP = [['Rewards', [['rewards', '🎁', 'Rewards', 'Quests, badges, shop']]], ['Study', [['practice', '📚', 'Questions', 'Chapter-wise practice'], ['revision', '🔁', 'Revision', '1-3-7 days'], ['formulas', '∑', 'Formulas', 'Search'], ['progress', '📊', 'Progress', 'How far you have come']]], ['Mistakes & tests', [['errors', '📕', 'Mistake Book', 'Photo + voice note'], ['tests', '📝', 'Test Analysis', 'Score, trend, notes']]], ['Tools', [['focus', '⏱️', 'Focus', 'Pomodoro timer'], ['lofi', '🎧', 'Lo-fi', 'Your songs']]], ['Rewards', [['rewards', '🎁', 'Rewards', 'Quests, badges, shop']]], ['Account', [['rank', '🏆', 'Leaderboard', 'Level and rank'], ['settings', '⚙️', 'Settings', 'Name, batch, theme'], ['school', '🏫', 'School', 'Board syllabus tracker']]]];
+  var GRP = [['Study', [['practice', '📚', 'Questions', 'Chapter-wise practice'], ['revision', '🔁', 'Revision', '1-3-7 days'], ['formulas', '∑', 'Formulas', 'Search'], ['progress', '📊', 'Progress', 'How far you have come']]], ['Mistakes & tests', [['errors', '📕', 'Mistake Book', 'Photo + voice note'], ['tests', '📝', 'Test Analysis', 'Score, trend, notes']]], ['Tools', [['focus', '⏱️', 'Focus', 'Pomodoro timer'], ['lofi', '🎧', 'Lo-fi', 'Your songs']]], ['Rewards', [['rewards', '🎁', 'Rewards', 'Quests, badges, shop']]], ['Account', [['rank', '🏆', 'Leaderboard', 'Level and rank'], ['settings', '⚙️', 'Settings', 'Name, batch, theme'], ['school', '🏫', 'School', 'Board syllabus tracker']]]];
   GRP.push(['New features', [['calc', '🧮', 'Calc Arena', 'Fix mistakes, game style'], ['focuslock', '🔒', 'Focus Lock', 'Focus, lock the distractions'], ['report', '📤', 'Weekly Report', 'Send to parents'], ['exam', '⏳', 'Exam Mode', 'Plan for exam time']]]);
   moreV = function () {
     return '<div class="more-paper"><div class="top"><div><h1>More</h1><div class="sub">Everything else in one place</div></div></div>' + GRP.map(function (g) {
@@ -578,11 +578,18 @@
   function rwTick() {
     var t = today();
     if (R.day.d !== t) R.day = { d: t, cards: 0, backlog: 0, fb: focusTotal(), claimed: {}, chest: 0 };
-    if (R.last && R.last !== t) {
-      var gap = Math.round((new Date(t) - new Date(R.last)) / 864e5);
-      if (gap >= 2) { var miss = gap - 1; if (R.shields >= miss) { R.shields -= miss; var y = new Date(); y.setDate(y.getDate() - 1); R.last = ds(y); showToast('🛡️ Kavach ne streak bacha li'); } else R.streak = 0; }
-    }
-    if (activeToday() && R.last !== t) { R.streak += 1; R.last = t; R.best = Math.max(R.best, R.streak); if (R.days.indexOf(t) < 0) R.days.push(t); R.days = R.days.slice(-30); }
+    /* Streak ek hi jagah se: activity (planner/focus/check-in). Kavach ek missed din ko active maan leta hai. */
+    try {
+      var yd = addD(t, -1);
+      if (window.arjunaProgress) {
+        if (!arjunaProgress.isActive(yd) && R.shields > 0 && arjunaProgress.isActive(addD(yd, -1))) {
+          R.shields -= 1; arjunaProgress.markDay(yd); showToast('🛡️ Kavach ne streak bacha li');
+        }
+        if (activeToday()) arjunaProgress.markDay(t);
+      }
+    } catch (e) {}
+    R.streak = streakN(); R.last = t; R.best = Math.max(R.best || 0, R.streak);
+    if (activeToday() && R.days.indexOf(t) < 0) { R.days.push(t); R.days = R.days.slice(-30); }
     BADGES.forEach(function (b) { if (!R.badges[b[0]] && b[4]()) { R.badges[b[0]] = t; R.coins += 25; showToast('🏅 Badge: ' + b[2] + ' · +25 Baan'); } });
     lvCheck();
   }
@@ -1191,7 +1198,9 @@
   A.testsave = function () {
     var nmv = val('tName').trim(), sc = val('tScore'), tt = val('tTotal'); if (!nmv || sc === '' || !tt) { alert('Enter name, marks and total'); return; }
     persist(function (m) {
-      try { db.transaction(['testLogs'], 'readwrite').objectStore('testLogs').add({ id: Date.now(), name: nmv, score: sc, total: tt, percentage: ((sc / tt) * 100).toFixed(1), mistakes: val('tMis').trim(), image: '', date: new Date().toLocaleDateString('en-GB'), imgs: m.imgs, aud: m.aud, audDur: m.dur }).onsuccess = function () { loadTests(); }; } catch (x) { alert('Couldn\'t save the test.'); }
+      var tdv = val('tDate') || new Date().toISOString().slice(0,10); var tdd = new Date(tdv + 'T12:00:00');
+      try { var th = JSON.parse(localStorage.getItem('arjunaHUD_testHistory') || '[]'); th.unshift({ title: nmv, date: tdd.toISOString(), score: +sc, totalMarks: +tt, accuracy: ((sc / tt) * 100).toFixed(1) + '%', source: 'manual' }); localStorage.setItem('arjunaHUD_testHistory', JSON.stringify(th.slice(0, 300))); } catch (e) {}
+      try { db.transaction(['testLogs'], 'readwrite').objectStore('testLogs').add({ id: Date.now(), name: nmv, score: sc, total: tt, percentage: ((sc / tt) * 100).toFixed(1), mistakes: val('tMis').trim(), image: '', date: tdd.toLocaleDateString('en-GB'), imgs: m.imgs, aud: m.aud, audDur: m.dur }).onsuccess = function () { loadTests(); }; } catch (x) { alert('Couldn\'t save the test.'); }
       closeSheet();
     });
   };
@@ -1298,19 +1307,36 @@
     }
     syncGlobal(); S.pd = f.date; S.pt = 'day'; if (S.pm === 'cards') S.pm = 'time'; closeSheet();
   };
+  A.fcustom = function () {
+    var v = parseInt(prompt('How many minutes of focus? (1 to 480)', '45'), 10);
+    if (v >= 1 && v <= 480) { try { setTimerMode(v, 'Custom'); } catch (x) {} }
+    setTimeout(function () { render(); syncFocus(); }, 50);
+  };
   A.pdet = function (e) { S.pdid = e.dataset.id; S.pdd = S.pd; S.sheet = 'pdet'; render(); };
+
+  /* Motivation line: har task poora hone par aaj ka hisaab */
+  function motivate() {
+    var l = tasksOn(today()), dn = l.filter(isDone), n = l.length, k = dn.length;
+    var mins = dn.reduce(function (a, t) { return a + (+t.dur || 45); }, 0);
+    var tm = (mins >= 60 ? Math.floor(mins / 60) + 'h ' : '') + (mins % 60) + 'm';
+    var line = k === n ? 'All ' + n + ' tasks done today. You showed up fully.' : k + ' of ' + n + ' done today. ' + tm + ' of focused work.';
+    var tails = ['Keep the momentum.', 'One more step.', 'Consistency beats intensity.', 'Nice pace, stay with it.', 'This is how the rank is built.'];
+    line += ' ' + tails[(k * 7 + n) % tails.length];
+    try { var wk = arjunaProgress.weekHours(); if (wk) line += ' This week: ' + wk + ' h.'; } catch (e) {}
+    showToast(line);
+  }
   function setDone(t, on, d) {
     var was = isDone(t);
-    if (on) { t.ldn = { l: true, d: true, n: true }; t.completed = true; if (!was) { xp(20); try { syncLectureProgress(t, true); } catch (x) {} } }
+    if (on) { t.ldn = { l: true, d: true, n: true }; t.completed = true; if (!was) { try { syncLectureProgress(t, true); } catch (x) {} } }
     else { t.ldn = { l: false, d: false, n: false }; t.completed = false; }
   }
-  A.pdnd = function (e) { var r = findT(S.pdd, S.pdid), t = r.t; if (!t) return; setDone(t, e.dataset.k === 'd'); saveTasks(S.pdd, r.l); render(); };
+  A.pdnd = function (e) { var r = findT(S.pdd, S.pdid), t = r.t; if (!t) return; var was = isDone(t); setDone(t, e.dataset.k === 'd'); saveTasks(S.pdd, r.l); render(); if (!was && isDone(t)) motivate(); };
   A.pmulti = function () { S.pmulti = !S.pmulti; S.psel = []; render(); };
   A.ptog = function (e) { S.psel = S.psel || []; var id = String(e.dataset.id), i = S.psel.indexOf(id); if (i >= 0) S.psel.splice(i, 1); else S.psel.push(id); render(); };
   A.pbulk = function (e) {
     var sel = S.psel || []; if (!sel.length) return; var d = S.pd, l = tasksOn(d);
     l.forEach(function (t) { if (sel.indexOf(String(t.id)) >= 0) setDone(t, e.dataset.k === 'd'); });
-    saveTasks(d, l); S.psel = []; S.pmulti = false; render();
+    saveTasks(d, l); S.psel = []; S.pmulti = false; render(); if (e.dataset.k === 'd') motivate();
   };
   A.pldn = function (e) {
     var r = findT(S.pdd, S.pdid), t = r.t; if (!t) return; var k = e.dataset.k; t.ldn = t.ldn || { l: false, d: false, n: false }; t.ldn[k] = !t.ldn[k];

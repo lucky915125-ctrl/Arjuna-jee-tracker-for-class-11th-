@@ -1,6 +1,6 @@
 /* Asli leaderboard: students ka XP, streak aur padhai ke hours Supabase (leaderboard-api) se. Login zaroori hai. */
 (function () {
-    var d = document, TAB = 'xp', rows = [], poll = null, lastHash = '', started = false;
+    var d = document, TAB = 'hours', rows = [], poll = null, lastHash = '', started = false;
     var LB_API = 'https://jrvqowyvcyjmmkcbdgui.supabase.co/functions/v1/leaderboard-api', LB_KEY = 'sb_publishable_ihkj6vC52LESilX72TIMwQ_d24CaOY4';
     async function api(action, extra) {
         var u = user(); if (!u) throw new Error('not logged in');
@@ -40,16 +40,15 @@
         var L = list(), key = TAB === 'hours' ? 'hw' : TAB, me = u ? u.uid : '';
         L.sort(function (a, b) { return (b[key] - a[key]) || (b.xp - a.xp); });
         var idx = L.findIndex(function (x) { return x.id === me; }), n = L.length, s = stats();
-        function met(x) { return TAB === 'hours' ? x.hw + ' h' : TAB === 'streak' ? x.streak + ' din' : x.xp + ' XP'; }
-        function row(x, i) { return '<div class="im-row' + (x.id === me ? ' me' : '') + (i === 0 ? ' t1' : '') + '"><span class="rk">' + (i + 1) + '</span><div class="nm">' + esc(x.name) + (x.id === me ? ' (You)' : '') + '<small>Level ' + x.level + ' · ' + x.streak + ' day streak · ' + x.hw + ' h this week</small></div><span class="xp">' + met(x) + '</span></div>'; }
+        function met(x) { return x.hw + ' h'; }
+        function row(x, i) { return '<div class="im-row' + (x.id === me ? ' me' : '') + (i === 0 ? ' t1' : '') + '"><span class="rk">' + (i + 1) + '</span><div class="nm">' + esc(x.name) + (x.id === me ? ' (You)' : '') + '<small>This week: ' + x.hw + ' h</small></div><span class="xp">' + met(x) + '</span></div>'; }
         var days = 8 - (new Date().getDay() || 7);
         var pos = n > 1 && idx > -1 ? (n - 1 - idx) / (n - 1) * 100 : 50;
-        var head = '<div class="lv"><div class="hex"><b>' + s.level + '</b></div><div style="font-weight:800;margin-top:8px;color:var(--cyan-glow)">LEVEL ' + s.level + '</div><div style="width:100%;margin-top:8px"><div style="height:6px;border-radius:3px;background:rgba(47,123,255,.25)"><i style="display:block;height:100%;width:' + ((s.xp % (window.LVL_XP || 5000)) / (window.LVL_XP || 5000) * 100) + '%;border-radius:3px;background:linear-gradient(90deg,#2F7BFF,#FF3B54)"></i></div><small style="color:var(--text-sub)">To next level: ' + (500 - s.xp % 500) + ' XP</small></div></div>' +
-            '<div class="z"><div style="color:var(--text-sub)">Weekly ranking reset hogi</div><div style="font-weight:800;font-size:18px">' + days + ' DIN</div><div style="display:flex;justify-content:space-between;margin-top:10px;font-size:13px"><span style="color:#FF3B54">Neeche</span><span style="color:#FFC247">Top</span></div><div class="bar"><i style="left:' + pos + '%"></i></div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-sub)"><span>' + n + '</span><span>Students</span><span>1</span></div><div style="margin-top:8px;color:var(--cyan-glow);font-weight:700">' + (idx > -1 ? 'Aapka rank: ' + (idx + 1) + ' / ' + n + (idx > 0 ? '<div style="font-weight:500;font-size:12px;color:var(--text-sub);margin-top:2px">Rank ' + idx + ' ke liye ' + Math.max(1, Math.ceil(L[idx - 1][key] - L[idx][key])) + (TAB === 'hours' ? ' hours' : TAB === 'streak' ? ' din' : ' XP') + ' aur chahiye</div>' : '<div style="font-weight:500;font-size:12px;color:var(--text-sub);margin-top:2px">You\'re at the top! Keep it up.</div>') : show() ? 'Your rank: loading…' : 'You\'re hidden from the leaderboard') + '</div></div>';
+        var head = '';
         var hd = d.getElementById('imRankHead'), v = d.getElementById('view-leaderboard');
         if (v && !hd) { hd = d.createElement('div'); hd.id = 'imRankHead'; v.insertBefore(hd, v.firstChild); }
         if (hd) hd.innerHTML = head;
-        var tabs = '<div class="lbt">' + [['xp', 'XP'], ['hours', 'Hours this week'], ['streak', 'Streak']].map(function (t) { return '<button type="button" data-lt="' + t[0] + '" class="' + (TAB === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
+        var tabs = '';
         var pod = '';
         if (n >= 3) { pod = '<div class="pod">' + [1, 0, 2].map(function (k) { var x = L[k]; return '<div class="pd p' + (k + 1) + '"><span class="rk">' + (k + 1) + '</span><b>' + esc(x.name.split(' ')[0]) + '</b><small>' + met(x) + '</small></div>'; }).join('') + '</div>'; }
         var tg = '<label class="lbs"><input type="checkbox" id="lbShow" ' + (show() ? 'checked' : '') + '> Show my name on the leaderboard</label>';

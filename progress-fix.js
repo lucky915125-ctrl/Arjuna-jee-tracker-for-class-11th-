@@ -61,7 +61,9 @@
       window.dispatchEvent(new Event('arjuna:progress'));
     } catch (e) { console.warn('progress-fix', e); }
   }
-  window.arjunaProgress = { streak: streak, weekHours: weekHours, apply: apply, focusHoursWeek: function () { var l = J('arjuna_focus_log', {}); return Math.round(weekDates().reduce(function (s, d) { return s + (+l[d] || 0); }, 0) / 6) / 10; } };
+  function isActive(d) { return active(d); }
+  function markDay(d) { var a = J('arjuna_active_days', {}); if (!a[d]) { a[d] = 1; S('arjuna_active_days', a); } apply(); }
+  window.arjunaProgress = { isActive: isActive, markDay: markDay, streak: streak, weekHours: weekHours, apply: apply, focusHoursWeek: function () { var l = J('arjuna_focus_log', {}); return Math.round(weekDates().reduce(function (s, d) { return s + (+l[d] || 0); }, 0) / 6) / 10; } };
 
   var t = null; function soon() { clearTimeout(t); t = setTimeout(apply, 600); }
   function wrap() {

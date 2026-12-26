@@ -78,3 +78,21 @@ LEADERBOARD FIX:
 - AI button Rank screen par chhupa rehta hai (XP ko nahi dhakega).
 - Duplicate entries hata di: "Ujjwal Yadav" ki 3 entries thi (teen login ids), ab 1 hai.
   Agar aapka account (login method badalne par) dobara dikhe, to wo naye uid se bana hai, purana hata dena.
+
+DAY STREAK (ek hi source): din "active" tab ginta hai jab: koi planner task poora ho, focus timer chale, ya daily check-in ho.
+Streak = aaj (ya kal tak) se peeche ke lagatar active din. Aaj abhi tak kuch na kiya ho to streak nahi tootti.
+Rewards, badges, leaderboard sab isi se. Kavach (shield) ek missed din ko active maan leta hai.
+
+FINAL: Leaderboard sirf hours. Day streak, rewards, quests, badges UI se hata diye. Task complete par motivation line (aaj ka hisaab).
+
+FIXES (round 2): Rank screen se level card hata diya. Motivation toast wrap hota hai. Hours publish->list flow verify kiya.
+FOCUS: Custom minutes button (✎ Custom) jodd diya. 1 se 480 minute tak timer set hota hai.
+
+ROUND (AI/focus/lofi/report):
+- AI button sirf home par.
+- Focus: preset buttons hataye, sirf ✎ Custom.
+- Test: date field jodi. Test ab arjunaHUD_testHistory mein real date ke saath save hota hai, isliye weekly report mein dikhta hai.
+- Progress graph (Weekly Report): Day/Week/Month, hours, task %, test average, aur pichle period se % change.
+- Lo-fi: Spotify jaisa player (album art, green accent, controls).
+- To-do/Planner ke liye graph abhi nahi jora (sirf Report mein hai).
+CLEANUP: unused files delete (fcm-sender, push-register, index.js/ts, package.json). Data JSON qbank/ mein (Galti Pakdo aur Question Bank fix).
